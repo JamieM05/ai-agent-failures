@@ -4,6 +4,7 @@ title: Cursor's AI support agent invents a one-device policy, prompting cancella
 date: '2025-04-14'
 date_precision: day
 category: ai_incident
+system_type: chatbot
 model_or_agent: Cursor's AI support assistant for email support (persona 'Sam')
 vendor_or_deployer: Cursor
 sector: software_saas

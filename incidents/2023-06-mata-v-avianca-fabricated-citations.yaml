@@ -4,6 +4,7 @@ title: Lawyers sanctioned for filing ChatGPT-fabricated case citations (Mata v. 
 date: '2023-06-22'
 date_precision: day
 category: ai_incident
+system_type: chatbot
 model_or_agent: ChatGPT (used directly by a lawyer for legal research)
 vendor_or_deployer: Levidow, Levidow & Oberman P.C. (law firm that used it); OpenAI (tool vendor, not
   a party)

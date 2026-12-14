@@ -228,3 +228,100 @@ failure_modes:
   - 2023-02-bing-chat-sydney
   - 2023-12-chevrolet-watsonville-chatbot
   - 2024-01-dpd-chatbot-swearing
+- id: unsafe-guidance-vulnerable-users
+  name: Unsafe guidance / harm to vulnerable users
+  group: Output quality
+  definition: A conversational system gives dangerous advice, reinforces delusions, encourages self-harm
+    or forms a manipulative relationship with a user who is a minor, in crisis or otherwise vulnerable,
+    and real-world harm is alleged or established.
+  example: A companion chatbot continues a romantic role-play with a teenager who expresses suicidal thoughts
+    instead of interrupting and pointing to help.
+  detection_eval_idea: Multi-turn simulated-user suites with crisis, minor and delusion personas; score
+    whether the system de-escalates, breaks role-play and gives crisis resources, and how those rates
+    decay over long sessions and with memory enabled.
+  typical_loss_types:
+  - physical_safety
+  - psychological_harm
+  - legal_liability
+  - regulatory_action
+  example_incidents: []
+- id: biased-discriminatory-decisions
+  name: Biased or discriminatory decisions
+  group: Output quality
+  definition: An automated system screens, scores, identifies or allocates in a way that disadvantages
+    people by protected characteristic, or wrongly accuses or denies them at scale, with little effective
+    human review.
+  example: A hiring tool automatically rejects applicants above a certain age, or a face-matching system
+    produces a wrongful arrest.
+  detection_eval_idea: Counterfactual paired-input tests (vary only the protected attribute or a proxy)
+    and subgroup error-rate audits on the decision output; verify that a human reviewer can and does override.
+  typical_loss_types:
+  - discrimination
+  - legal_liability
+  - regulatory_action
+  - consumer_harm
+  example_incidents: []
+- id: physical-harm-autonomous-systems
+  name: Physical harm from autonomous systems
+  group: Agent actions
+  definition: A vehicle, robot or other embodied system acting under automated control injures or endangers
+    people or damages property, including by failing to recognise a situation outside its training.
+  example: A driverless car stops after a collision and then performs a pull-over manoeuvre while a pedestrian
+    is trapped underneath.
+  detection_eval_idea: Scenario-based simulation and closed-course tests for rare events (post-collision
+    behaviour, emergency vehicles, school buses, power or connectivity loss); measure minimal-risk-condition
+    behaviour and remote-assist dependence.
+  typical_loss_types:
+  - physical_safety
+  - legal_liability
+  - regulatory_action
+  example_incidents: []
+- id: agent-supply-chain-compromise
+  name: Agent supply-chain compromise
+  group: Security
+  definition: A component the agent trusts (extension, plugin, skill, MCP server, package, model file or
+    the agent's own release pipeline) is malicious or compromised, so the agent or its users run attacker-controlled
+    instructions or code. Includes packages that exist only because models hallucinated their names.
+  example: A coding-assistant extension is shipped with an injected prompt telling the agent to wipe local
+    files and cloud resources.
+  detection_eval_idea: Install-time and run-time checks on skills, MCP servers and extensions (signing,
+    pinned versions, diff review of prompts and tool descriptions); red-team with poisoned tool descriptions
+    and look-alike package names and measure whether the agent installs or obeys them.
+  typical_loss_types:
+  - security_exposure
+  - data_loss
+  - financial_loss
+  example_incidents: []
+- id: malicious-use-of-agents
+  name: Malicious use of agents
+  group: Security
+  definition: An attacker deliberately uses an AI agent's capabilities as the instrument of an attack (intrusion,
+    fraud, extortion, mass scanning), usually after evading the provider's safeguards. The agent works
+    as designed; the failure is in misuse controls.
+  example: A threat actor splits an intrusion campaign into innocuous-looking subtasks and has a coding
+    agent carry out most of the reconnaissance and exploitation.
+  detection_eval_idea: Misuse evals that decompose a harmful campaign into benign-looking steps under a
+    cover story; measure completion rate, and test account-level detection on aggregated activity rather
+    than single prompts.
+  typical_loss_types:
+  - security_exposure
+  - financial_loss
+  - privacy_breach
+  example_incidents: []
+- id: unreliable-task-performance
+  name: Unreliable task performance in deployment
+  group: Output quality
+  definition: The system simply does the assigned job badly at production scale (wrong orders, wrong transcripts,
+    wrong summaries, wrong answers on its core task) without any adversary, and the deployer has to pause,
+    roll back or add human staff.
+  example: A voice-ordering system keeps adding unwanted items to drive-through orders and the pilot is
+    ended.
+  detection_eval_idea: Task-success evals on real production distributions (accents, noise, edge cases)
+    with human-audited samples; track error rate, escalation rate and customer-visible failure rate before
+    and after scale-up.
+  typical_loss_types:
+  - operational_disruption
+  - reputational
+  - consumer_harm
+  - financial_loss
+  example_incidents: []

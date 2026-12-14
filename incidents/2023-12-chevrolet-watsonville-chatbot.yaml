@@ -4,6 +4,7 @@ title: Dealer chatbot talked into 'agreeing' to sell a 2024 Chevy Tahoe for USD 
 date: 2023-12
 date_precision: month
 category: ai_incident
+system_type: chatbot
 model_or_agent: ChatGPT-powered website chatbot supplied to car dealers by Fullpath
 vendor_or_deployer: Chevrolet of Watsonville (dealer); Fullpath (chatbot vendor)
 sector: automotive_retail

@@ -5,6 +5,7 @@ title: 'EchoLeak: zero-click prompt injection in Microsoft 365 Copilot could exf
 date: '2025-06-11'
 date_precision: day
 category: ai_incident
+system_type: tool_using_assistant
 model_or_agent: Microsoft 365 Copilot (LLM assistant with access to a user's mail and files)
 vendor_or_deployer: Microsoft
 sector: enterprise_software

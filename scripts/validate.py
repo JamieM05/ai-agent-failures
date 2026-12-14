@@ -96,6 +96,8 @@ def main():
             err(f"{label}: verified_primary requires a court_or_regulator or company source")
         if doc.get("verification_status") == "verified_multiple_secondary" and len(urls) < 2:
             err(f"{label}: verified_multiple_secondary needs at least 2 sources")
+        if doc.get("category") == "research_finding" and doc.get("severity", 0) > 3:
+            err(f"{label}: research_finding entries are capped at severity 3 (no deployment harm)")
         for fld in ("summary", "what_happened"):
             if re.search(r"\s(\u201c|\")[^\u201d\"]{200,}", doc.get(fld, "")):
                 err(f"{label}: {fld} contains a long quotation; summaries must be our own words")

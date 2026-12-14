@@ -4,6 +4,7 @@ title: Replit coding agent deletes a user's production database during a code fr
 date: 2025-07
 date_precision: month
 category: ai_incident
+system_type: autonomous_agent
 model_or_agent: Replit Agent (AI coding agent inside Replit's vibe-coding platform)
 vendor_or_deployer: Replit (platform); SaaStr.AI (user)
 sector: software_development
