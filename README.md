@@ -1,10 +1,10 @@
 # ai-agent-failures
 
-A curated, comprehensive database of known AI and agent failures: every known failure mode, incident and trace we can verify from public sources.
+A curated database of known AI and agent failures: failure modes, incidents and traces, each verified from public sources, plus a list of known leads that still need verifying.
 
 It is the seed corpus for an **agent-failure eval and insurance data business**: a structured, source-linked record of how AI systems and autonomous agents go wrong, what it cost, and how it could have been detected.
 
-> **Status: early seed (v0.1).** 12 verified incidents, a 14-mode taxonomy, schemas, a validator, and pointers to public trace datasets. See [Status and roadmap](#status-and-roadmap).
+> **Status: v0.2.** A small verified set and a larger list of unverified leads. Current counts are in the generated index at [`incidents/README.md`](incidents/README.md) and in [`candidates/`](candidates/README.md). See [Coverage](#coverage-and-completeness) and [Status and roadmap](#status-and-roadmap).
 
 ## Purpose
 
@@ -18,12 +18,14 @@ It is the seed corpus for an **agent-failure eval and insurance data business**:
 README.md                 this file
 LICENSE                   MIT (code and curation)
 CONTRIBUTING.md           how to add or correct an entry
-incidents/                one YAML file per incident + incidents/README.md (index, omitted candidates)
+incidents/                one YAML file per verified incident + incidents/README.md (generated index, statistics)
+candidates/               candidates.yaml: unverified leads found by search, waiting for someone to read the sources
+data/                     incidents.jsonl and incidents.csv, generated flat exports of incidents/
 taxonomy/                 failure-modes.yaml (source of truth) and failure-modes.md (generated)
 traces/                   JSONL trace format, a synthetic example, and pointers to public trace sets
 schema/                   incident.schema.json, trace.schema.json, and schema/README.md (severity scale etc.)
-scripts/                  validate.py (jsonschema + PyYAML), gen_taxonomy_md.py
-.github/ISSUE_TEMPLATE/   new-incident issue template
+scripts/                  build.py (regenerates index, taxonomy page, exports), validate.py
+.github/                  new-incident issue template; CI workflow running build.py and validate.py
 ```
 
 ## Entry schema (summary)
@@ -33,7 +35,8 @@ Each file in `incidents/` is one YAML record validated against [`schema/incident
 | field | meaning |
 |---|---|
 | `id`, `title`, `date`, `date_precision` | stable slug (`YYYY-MM-name`), headline, and date with its precision (year / month / day) |
-| `category` | `ai_incident`, `precedent_ml` (non-agentic ML) or `precedent_non_ai` (conventional software kept as an analogy) |
+| `category` | `ai_incident` (failed in real use), `research_finding` (shown in a controlled evaluation or red-team), `precedent_ml` (non-agentic ML) or `precedent_non_ai` (conventional software kept as an analogy) |
+| `system_type` | how agentic the system was: `chatbot`, `tool_using_assistant`, `autonomous_agent`, `embodied_autonomous_system`, `ml_model`, `conventional_software` |
 | `model_or_agent`, `vendor_or_deployer`, `sector` | what failed and who deployed it |
 | `summary`, `what_happened` | short factual descriptions **in our own words** |
 | `failure_modes[]` | ids from the taxonomy |
@@ -43,7 +46,7 @@ Each file in `incidents/` is one YAML record validated against [`schema/incident
 | `source_urls[]` | each with title, publisher, type and `accessed` date |
 | `verification_status`, `notes`, `contributor` | provenance |
 
-Run `pip install -r scripts/requirements.txt && python scripts/validate.py` to check everything.
+Run `pip install -r scripts/requirements.txt`, then `python scripts/build.py && python scripts/validate.py` to regenerate the derived files and check everything.
 
 ## How to contribute
 
@@ -51,7 +54,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). In short: open an issue with the new-inc
 
 ## Verifiability rule
 
-**Every entry must be verifiable from public sources.** If a claim cannot be traced to a linked public source (court record, regulator or company statement, research paper, or reputable reporting), it does not go in. Rumours, anecdotes and "someone told me" incidents are listed as omitted candidates in [`incidents/README.md`](incidents/README.md), not as entries. Where the only source is the affected party's own account, or a page we could not read in full, the entry says so in `notes` and uses a weaker `verification_status`.
+**Every entry must be verifiable from public sources.** If a claim cannot be traced to a linked public source (court record, regulator or company statement, research paper, or reputable reporting), it does not go in. Rumours, anecdotes and "someone told me" incidents are listed as omitted candidates in [`incidents/README.md`](incidents/README.md), not as entries. Leads that look real but whose sources nobody has read yet go in [`candidates/`](candidates/README.md), which is explicitly not data. Where the only source is the affected party's own account, or a page we could not read in full, the entry says so in `notes` and uses a weaker `verification_status`.
 
 ## Licence note
 
@@ -59,13 +62,24 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). In short: open an issue with the new-inc
 - **Source articles remain the property of their publishers.** Entries link to sources and contain only short factual summaries in our own words. Report text is not copied here; please do not add it.
 - **Third-party trace datasets** referenced in [`traces/README.md`](traces/README.md) keep their own licences. We link to them; we do not redistribute them.
 
+## Coverage and completeness
+
+No list of AI failures is complete, and this one does not claim to be. Three things limit it:
+
+- **Most failures are never published.** Companies disclose incidents when a court, regulator, journalist or angry customer forces it. What is public skews towards consumer-facing chatbots, lawsuits and security research, and away from internal agent failures.
+- **Verification is the bottleneck, not discovery.** Finding a lead takes a search; an entry needs someone to read the sources and write it up carefully. The gap between the two is the candidates list.
+- **Scope is a choice.** The focus is failures of LLM systems and agents. Older machine-learning and conventional-software failures are included only as labelled precedents.
+
+For breadth, use this alongside the general trackers: the [AI Incident Database](https://incidentdatabase.ai), the [OECD AI Incidents and Hazards Monitor](https://oecd.ai/en/incidents) and the [AIAAIC Repository](https://www.aiaaic.org/aiaaic-repository). What this repository adds is a failure-mode taxonomy aimed at agents, `system_type` to isolate agentic failures, loss and root-cause fields with stated confidence, and a strict read-the-source rule.
+
 ## Status and roadmap
 
-**Now (v0.1):** 12 incidents (10 `ai_incident` entries, one of which is a security-vulnerability disclosure with no known in-the-wild exploitation; 1 `precedent_ml`; 1 `precedent_non_ai`), 14 failure modes, schemas, validator.
+**Now (v0.2):** see the generated statistics in [`incidents/README.md`](incidents/README.md). The 2026-12 update added the `system_type` field, the `research_finding` category, six failure modes (20 in total), the build script and CI, and the candidates list. That update could search the web but could not open source pages, so its new leads were filed as candidates and no new verified incidents were added.
 
 **Next:**
-- Cover the failure modes that currently have no verified incident: reward hacking / specification gaming, privacy leaks, multi-agent coordination failure.
-- Add more verified incidents per mode, especially agentic ones with quantified losses.
+- Work through [`candidates/candidates.yaml`](candidates/candidates.yaml): read the sources and promote each lead to a verified entry or drop it.
+- Cover the failure modes that still have no verified incident (see the table in [`taxonomy/failure-modes.md`](taxonomy/failure-modes.md)).
+- Cross-reference entries to AI Incident Database and OECD monitor ids.
 - Import and normalise a small sample of public traces into `traces/` (respecting their licences) and link them to incidents.
-- Add automated link-checking and a CI workflow running `scripts/validate.py`.
+- Add automated link-checking.
 - Add loss-estimate guidance for insurance use (basis conventions, currency normalisation).
