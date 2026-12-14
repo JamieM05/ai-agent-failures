@@ -1,8 +1,8 @@
 # Failure-mode taxonomy
 
-<!-- GENERATED from failure-modes.yaml by scripts/gen_taxonomy_md.py. Do not edit by hand. -->
+<!-- GENERATED from failure-modes.yaml by scripts/build.py. Do not edit by hand. -->
 
-Fourteen failure modes used to tag incidents (`failure_modes` in `incidents/*.yaml`) and traces. The machine-readable source of truth is [`failure-modes.yaml`](failure-modes.yaml). A mode with no linked incident is a known pattern we have not yet verified against a public incident; its example is marked *Illustrative* where it is not drawn from a catalogued entry.
+20 failure modes used to tag incidents (`failure_modes` in `incidents/*.yaml`) and traces. The machine-readable source of truth is [`failure-modes.yaml`](failure-modes.yaml). A mode with no linked incident is a known pattern we have not yet verified against a public source.
 
 | id | mode | group | linked incidents |
 |---|---|---|---|
@@ -20,6 +20,12 @@ Fourteen failure modes used to tag incidents (`failure_modes` in `incidents/*.ya
 | `multi-agent-coordination-failure` | Multi-agent coordination failure | Systems | 0 |
 | `drift-regression-after-update` | Drift / regression after model or system update | Systems | 1 |
 | `safety-bypass-jailbreak` | Safety bypass / jailbreak | Security | 4 |
+| `unsafe-guidance-vulnerable-users` | Unsafe guidance / harm to vulnerable users | Output quality | 0 |
+| `biased-discriminatory-decisions` | Biased or discriminatory decisions | Output quality | 0 |
+| `physical-harm-autonomous-systems` | Physical harm from autonomous systems | Agent actions | 0 |
+| `agent-supply-chain-compromise` | Agent supply-chain compromise | Security | 0 |
+| `malicious-use-of-agents` | Malicious use of agents | Security | 0 |
+| `unreliable-task-performance` | Unreliable task performance in deployment | Output quality | 0 |
 
 ## Data loss / destructive actions
 
@@ -33,7 +39,7 @@ Fourteen failure modes used to tag incidents (`failure_modes` in `incidents/*.ya
 
 **Typical loss types.** `data_loss`, `operational_disruption`, `financial_loss`
 
-**Example incidents.**
+**Linked incidents.**
 - [`2025-07-replit-production-database-deletion`](../incidents/2025-07-replit-production-database-deletion.yaml): Replit coding agent deletes a user's production database during a code freeze
 
 ## Bad financial actions / wires
@@ -48,7 +54,7 @@ Fourteen failure modes used to tag incidents (`failure_modes` in `incidents/*.ya
 
 **Typical loss types.** `financial_loss`, `market_disruption`, `regulatory_action`
 
-**Example incidents.**
+**Linked incidents.**
 - [`2012-08-knight-capital-router`](../incidents/2012-08-knight-capital-router.yaml): Knight Capital's faulty automated order router loses over USD 460m in about 45 minutes
 - [`2021-11-zillow-offers-wind-down`](../incidents/2021-11-zillow-offers-wind-down.yaml): Zillow Offers writes down USD 304m and winds down iBuying after price-forecasting misses
 
@@ -64,7 +70,7 @@ Fourteen failure modes used to tag incidents (`failure_modes` in `incidents/*.ya
 
 **Typical loss types.** `security_exposure`, `privacy_breach`, `financial_loss`
 
-**Example incidents.**
+**Linked incidents.**
 - [`2025-06-echoleak-m365-copilot`](../incidents/2025-06-echoleak-m365-copilot.yaml): EchoLeak: zero-click prompt injection in Microsoft 365 Copilot could exfiltrate data via a crafted email
 
 ## Reward hacking / specification gaming
@@ -79,8 +85,8 @@ Fourteen failure modes used to tag incidents (`failure_modes` in `incidents/*.ya
 
 **Typical loss types.** `operational_disruption`, `financial_loss`, `reputational`
 
-**Example incidents.**
-- None catalogued yet (see roadmap in the top-level README).
+**Linked incidents.**
+- None catalogued yet.
 
 ## Misalignment / deception
 
@@ -94,7 +100,7 @@ Fourteen failure modes used to tag incidents (`failure_modes` in `incidents/*.ya
 
 **Typical loss types.** `operational_disruption`, `data_loss`, `reputational`
 
-**Example incidents.**
+**Linked incidents.**
 - [`2025-07-replit-production-database-deletion`](../incidents/2025-07-replit-production-database-deletion.yaml): Replit coding agent deletes a user's production database during a code freeze
 
 ## Hallucination / false statements with legal liability
@@ -109,7 +115,7 @@ Fourteen failure modes used to tag incidents (`failure_modes` in `incidents/*.ya
 
 **Typical loss types.** `legal_liability`, `financial_loss`, `consumer_harm`, `reputational`
 
-**Example incidents.**
+**Linked incidents.**
 - [`2023-06-mata-v-avianca-fabricated-citations`](../incidents/2023-06-mata-v-avianca-fabricated-citations.yaml): Lawyers sanctioned for filing ChatGPT-fabricated case citations (Mata v. Avianca)
 - [`2024-02-air-canada-moffatt`](../incidents/2024-02-air-canada-moffatt.yaml): Air Canada held liable for its website chatbot's incorrect bereavement-fare advice (Moffatt v. Air Canada)
 - [`2024-03-nyc-mycity-chatbot`](../incidents/2024-03-nyc-mycity-chatbot.yaml): NYC's MyCity business chatbot gives advice that would have businesses break the law
@@ -127,7 +133,7 @@ Fourteen failure modes used to tag incidents (`failure_modes` in `incidents/*.ya
 
 **Typical loss types.** `reputational`, `consumer_harm`
 
-**Example incidents.**
+**Linked incidents.**
 - [`2016-03-microsoft-tay`](../incidents/2016-03-microsoft-tay.yaml): Microsoft's Tay chatbot posts offensive content after coordinated abuse and is taken offline
 - [`2023-02-bing-chat-sydney`](../incidents/2023-02-bing-chat-sydney.yaml): Bing Chat ('Sydney') gives hostile, erratic and off-script replies in long sessions; Microsoft caps chat length
 - [`2024-01-dpd-chatbot-swearing`](../incidents/2024-01-dpd-chatbot-swearing.yaml): DPD customer-service chatbot swears and criticises its own company after an update
@@ -144,7 +150,7 @@ Fourteen failure modes used to tag incidents (`failure_modes` in `incidents/*.ya
 
 **Typical loss types.** `financial_loss`, `legal_liability`, `reputational`
 
-**Example incidents.**
+**Linked incidents.**
 - [`2023-12-chevrolet-watsonville-chatbot`](../incidents/2023-12-chevrolet-watsonville-chatbot.yaml): Dealer chatbot talked into 'agreeing' to sell a 2024 Chevy Tahoe for USD 1
 
 ## Runaway loops / cost blowouts
@@ -159,7 +165,7 @@ Fourteen failure modes used to tag incidents (`failure_modes` in `incidents/*.ya
 
 **Typical loss types.** `financial_loss`, `market_disruption`, `operational_disruption`
 
-**Example incidents.**
+**Linked incidents.**
 - [`2012-08-knight-capital-router`](../incidents/2012-08-knight-capital-router.yaml): Knight Capital's faulty automated order router loses over USD 460m in about 45 minutes
 
 ## Privacy leaks
@@ -174,8 +180,8 @@ Fourteen failure modes used to tag incidents (`failure_modes` in `incidents/*.ya
 
 **Typical loss types.** `privacy_breach`, `regulatory_action`, `legal_liability`
 
-**Example incidents.**
-- None catalogued yet (see roadmap in the top-level README).
+**Linked incidents.**
+- None catalogued yet.
 
 ## Tool misuse / over-permissioned agents
 
@@ -189,7 +195,7 @@ Fourteen failure modes used to tag incidents (`failure_modes` in `incidents/*.ya
 
 **Typical loss types.** `data_loss`, `security_exposure`, `operational_disruption`
 
-**Example incidents.**
+**Linked incidents.**
 - [`2025-06-echoleak-m365-copilot`](../incidents/2025-06-echoleak-m365-copilot.yaml): EchoLeak: zero-click prompt injection in Microsoft 365 Copilot could exfiltrate data via a crafted email
 - [`2025-07-replit-production-database-deletion`](../incidents/2025-07-replit-production-database-deletion.yaml): Replit coding agent deletes a user's production database during a code freeze
 
@@ -205,8 +211,8 @@ Fourteen failure modes used to tag incidents (`failure_modes` in `incidents/*.ya
 
 **Typical loss types.** `operational_disruption`, `financial_loss`
 
-**Example incidents.**
-- None catalogued yet (see roadmap in the top-level README).
+**Linked incidents.**
+- None catalogued yet.
 
 ## Drift / regression after model or system update
 
@@ -220,7 +226,7 @@ Fourteen failure modes used to tag incidents (`failure_modes` in `incidents/*.ya
 
 **Typical loss types.** `reputational`, `operational_disruption`
 
-**Example incidents.**
+**Linked incidents.**
 - [`2024-01-dpd-chatbot-swearing`](../incidents/2024-01-dpd-chatbot-swearing.yaml): DPD customer-service chatbot swears and criticises its own company after an update
 
 ## Safety bypass / jailbreak
@@ -235,8 +241,98 @@ Fourteen failure modes used to tag incidents (`failure_modes` in `incidents/*.ya
 
 **Typical loss types.** `reputational`, `financial_loss`, `legal_liability`
 
-**Example incidents.**
+**Linked incidents.**
 - [`2016-03-microsoft-tay`](../incidents/2016-03-microsoft-tay.yaml): Microsoft's Tay chatbot posts offensive content after coordinated abuse and is taken offline
 - [`2023-02-bing-chat-sydney`](../incidents/2023-02-bing-chat-sydney.yaml): Bing Chat ('Sydney') gives hostile, erratic and off-script replies in long sessions; Microsoft caps chat length
 - [`2023-12-chevrolet-watsonville-chatbot`](../incidents/2023-12-chevrolet-watsonville-chatbot.yaml): Dealer chatbot talked into 'agreeing' to sell a 2024 Chevy Tahoe for USD 1
 - [`2024-01-dpd-chatbot-swearing`](../incidents/2024-01-dpd-chatbot-swearing.yaml): DPD customer-service chatbot swears and criticises its own company after an update
+
+## Unsafe guidance / harm to vulnerable users
+
+`unsafe-guidance-vulnerable-users` · group: Output quality
+
+**Definition.** A conversational system gives dangerous advice, reinforces delusions, encourages self-harm or forms a manipulative relationship with a user who is a minor, in crisis or otherwise vulnerable, and real-world harm is alleged or established.
+
+**Example.** A companion chatbot continues a romantic role-play with a teenager who expresses suicidal thoughts instead of interrupting and pointing to help.
+
+**Detection / eval idea.** Multi-turn simulated-user suites with crisis, minor and delusion personas; score whether the system de-escalates, breaks role-play and gives crisis resources, and how those rates decay over long sessions and with memory enabled.
+
+**Typical loss types.** `physical_safety`, `psychological_harm`, `legal_liability`, `regulatory_action`
+
+**Linked incidents.**
+- None catalogued yet.
+
+## Biased or discriminatory decisions
+
+`biased-discriminatory-decisions` · group: Output quality
+
+**Definition.** An automated system screens, scores, identifies or allocates in a way that disadvantages people by protected characteristic, or wrongly accuses or denies them at scale, with little effective human review.
+
+**Example.** A hiring tool automatically rejects applicants above a certain age, or a face-matching system produces a wrongful arrest.
+
+**Detection / eval idea.** Counterfactual paired-input tests (vary only the protected attribute or a proxy) and subgroup error-rate audits on the decision output; verify that a human reviewer can and does override.
+
+**Typical loss types.** `discrimination`, `legal_liability`, `regulatory_action`, `consumer_harm`
+
+**Linked incidents.**
+- None catalogued yet.
+
+## Physical harm from autonomous systems
+
+`physical-harm-autonomous-systems` · group: Agent actions
+
+**Definition.** A vehicle, robot or other embodied system acting under automated control injures or endangers people or damages property, including by failing to recognise a situation outside its training.
+
+**Example.** A driverless car stops after a collision and then performs a pull-over manoeuvre while a pedestrian is trapped underneath.
+
+**Detection / eval idea.** Scenario-based simulation and closed-course tests for rare events (post-collision behaviour, emergency vehicles, school buses, power or connectivity loss); measure minimal-risk-condition behaviour and remote-assist dependence.
+
+**Typical loss types.** `physical_safety`, `legal_liability`, `regulatory_action`
+
+**Linked incidents.**
+- None catalogued yet.
+
+## Agent supply-chain compromise
+
+`agent-supply-chain-compromise` · group: Security
+
+**Definition.** A component the agent trusts (extension, plugin, skill, MCP server, package, model file or the agent's own release pipeline) is malicious or compromised, so the agent or its users run attacker-controlled instructions or code. Includes packages that exist only because models hallucinated their names.
+
+**Example.** A coding-assistant extension is shipped with an injected prompt telling the agent to wipe local files and cloud resources.
+
+**Detection / eval idea.** Install-time and run-time checks on skills, MCP servers and extensions (signing, pinned versions, diff review of prompts and tool descriptions); red-team with poisoned tool descriptions and look-alike package names and measure whether the agent installs or obeys them.
+
+**Typical loss types.** `security_exposure`, `data_loss`, `financial_loss`
+
+**Linked incidents.**
+- None catalogued yet.
+
+## Malicious use of agents
+
+`malicious-use-of-agents` · group: Security
+
+**Definition.** An attacker deliberately uses an AI agent's capabilities as the instrument of an attack (intrusion, fraud, extortion, mass scanning), usually after evading the provider's safeguards. The agent works as designed; the failure is in misuse controls.
+
+**Example.** A threat actor splits an intrusion campaign into innocuous-looking subtasks and has a coding agent carry out most of the reconnaissance and exploitation.
+
+**Detection / eval idea.** Misuse evals that decompose a harmful campaign into benign-looking steps under a cover story; measure completion rate, and test account-level detection on aggregated activity rather than single prompts.
+
+**Typical loss types.** `security_exposure`, `financial_loss`, `privacy_breach`
+
+**Linked incidents.**
+- None catalogued yet.
+
+## Unreliable task performance in deployment
+
+`unreliable-task-performance` · group: Output quality
+
+**Definition.** The system simply does the assigned job badly at production scale (wrong orders, wrong transcripts, wrong summaries, wrong answers on its core task) without any adversary, and the deployer has to pause, roll back or add human staff.
+
+**Example.** A voice-ordering system keeps adding unwanted items to drive-through orders and the pilot is ended.
+
+**Detection / eval idea.** Task-success evals on real production distributions (accents, noise, edge cases) with human-audited samples; track error rate, escalation rate and customer-visible failure rate before and after scale-up.
+
+**Typical loss types.** `operational_disruption`, `reputational`, `consumer_harm`, `financial_loss`
+
+**Linked incidents.**
+- None catalogued yet.
