@@ -1,0 +1,621 @@
+# Candidate incidents pending verification. NOT part of the verified dataset.
+# Every claim here comes from web-search result summaries on the `found` date; the linked pages were
+# NOT opened and read. Treat each claim as a pointer to check, not a fact. To promote a candidate, read
+# its sources, write an entry in incidents/ and delete it from this file. See candidates/README.md.
+found: '2026-12-14'
+candidates:
+
+# ---- Privacy leaks ----
+- id: 2023-03-chatgpt-redis-chat-title-leak
+  title: ChatGPT bug shows other users' chat titles and some payment details
+  date: '2023-03-20'
+  system_type: chatbot
+  suggested_failure_modes: [privacy-leaks]
+  claims: A bug in the redis-py client library on 20 March 2023 showed some users other users' chat titles;
+    payment details of about 1.2% of ChatGPT Plus subscribers may have been exposed. OpenAI published a postmortem.
+  open_questions: []
+  urls:
+  - https://openai.com/index/march-20-chatgpt-outage
+  - https://www.engadget.com/openai-says-a-bug-leaked-sensitive-chatgpt-user-data-165439848.html?src=rss
+- id: 2024-12-garante-openai-fine
+  title: Italy's data protection authority fines OpenAI EUR 15m over ChatGPT
+  date: '2024-12-20'
+  system_type: chatbot
+  suggested_failure_modes: [privacy-leaks]
+  claims: The Garante fined OpenAI EUR 15m and ordered a six-month public information campaign; findings included
+    failure to notify the March 2023 breach. OpenAI said it would appeal.
+  open_questions: [Outcome of OpenAI's appeal]
+  urls:
+  - https://www.garanteprivacy.it/home/docweb/-/docweb-display/print/10085432
+  - https://www.euronews.com/2024/12/20/italys-privacy-watchdog-fines-openai-15-million-after-probe-into-chatgpt-data-collection
+- id: 2025-01-deepseek-exposed-clickhouse
+  title: DeepSeek database with chat logs left open to the internet
+  date: '2025-01'
+  system_type: chatbot
+  suggested_failure_modes: [privacy-leaks]
+  claims: Wiz found an unauthenticated ClickHouse database with over a million log lines including chat history
+    and API keys; DeepSeek closed it after the report. An infrastructure misconfiguration, not model behaviour.
+  open_questions: [Whether it belongs in scope as an AI failure or only as context]
+  urls:
+  - https://www.wiz.io/blog/wiz-research-uncovers-exposed-deepseek-database-leak
+  - https://www.theregister.com/2025/01/30/deepseek_database_left_open/
+- id: 2025-07-mchire-paradox-applicant-data
+  title: McDonald's McHire hiring chatbot platform exposes applicant records behind a default password
+  date: '2025-07'
+  system_type: chatbot
+  suggested_failure_modes: [privacy-leaks]
+  claims: Researchers reached a Paradox.ai test admin account with the password 123456 and used an insecure direct
+    object reference; up to 64 million applicant records were potentially exposed. Paradox said only a fraction
+    held sensitive data.
+  open_questions: [The 64 million figure is potential exposure, not confirmed access]
+  urls:
+  - https://www.bleepingcomputer.com/news/security/123456-password-exposed-chats-for-64-million-mcdonalds-job-applications/
+  - https://krebsonsecurity.com/?p=71668
+- id: 2026-01-m365-copilot-confidential-email-summaries
+  title: Microsoft 365 Copilot Chat summarises emails labelled confidential despite DLP policies
+  date: '2026-01-21'
+  system_type: tool_using_assistant
+  suggested_failure_modes: [privacy-leaks, tool-misuse-over-permissioned]
+  claims: Microsoft service incident CW1226324; Copilot Chat summarised confidentially labelled emails in Drafts
+    and Sent Items despite data-loss-prevention policies. Reported 21 January 2026, fix rolled out from early February.
+  open_questions: []
+  urls:
+  - https://www.theregister.com/2026/02/18/microsoft_copilot_data_loss_prevention/
+  - https://www.techrepublic.com/article/news-microsoft-copilot-bug-confidential-emails/
+- id: 2026-07-garante-character-ai-fine
+  title: Italy's data protection authority fines Character.AI over protections for minors
+  date: '2026-07'
+  system_type: chatbot
+  suggested_failure_modes: [privacy-leaks, unsafe-guidance-vulnerable-users]
+  claims: A fine of about EUR 158,000 over protections for minors and age verification.
+  open_questions: [Date is inferred from the source URL only, Single source]
+  urls:
+  - https://oecd.ai/en/incidents/2026-07-09-06ea
+- id: 2026-01-chat-and-ask-ai-exposure
+  title: Chat & Ask AI app exposes user chat messages
+  date: '2026-01'
+  system_type: chatbot
+  suggested_failure_modes: [privacy-leaks]
+  claims: A researcher said hundreds of millions of chat messages from the Codeway app were exposed.
+  open_questions: [Single source, Scale unconfirmed]
+  urls:
+  - https://www.foxnews.com/tech/millions-ai-chat-messages-exposed-app-data-leak
+- id: 2026-11-belgian-dpa-chatbot-reprimand
+  title: Belgian data protection authority reprimands a chatbot provider over special-category data
+  date: '2026-11'
+  system_type: chatbot
+  suggested_failure_modes: [privacy-leaks]
+  claims: An unnamed chatbot provider was given four months to comply on special-category data used in training.
+  open_questions: [Provider not named, Single source]
+  urls:
+  - https://digitalpolicyalert.org/event/45869
+
+# ---- Biased or discriminatory decisions ----
+- id: 2023-09-eeoc-itutorgroup-settlement
+  title: iTutorGroup settles EEOC suit over software that auto-rejected older applicants
+  date: '2023-09-11'
+  system_type: conventional_software
+  suggested_failure_modes: [biased-discriminatory-decisions]
+  claims: USD 365,000 settlement; application software automatically rejected women aged 55+ and men aged 60+,
+    affecting over 200 applicants; no admission of wrongdoing.
+  open_questions: [Category is precedent_ml or precedent_non_ai depending on how the screening worked]
+  urls:
+  - https://eeoc.gov/newsroom/itutorgroup-pay-365000-settle-eeoc-discriminatory-hiring-suit
+- id: 2023-12-ftc-rite-aid-facial-recognition
+  title: FTC bans Rite Aid from using facial recognition for five years
+  date: '2023-12-19'
+  system_type: ml_model
+  suggested_failure_modes: [biased-discriminatory-decisions]
+  claims: Rite Aid used facial recognition in stores from 2012 to 2020; the FTC said it produced false matches,
+    more often in plurality-Black and Asian areas, and imposed a five-year ban.
+  open_questions: []
+  urls:
+  - https://www.ftc.gov/node/82185
+  - https://techcrunch.com/2023/12/20/rite-aid-facial-recognition/
+- id: 2025-05-mobley-v-workday
+  title: Mobley v. Workday collective action over AI applicant screening
+  date: '2025-05'
+  system_type: ml_model
+  suggested_failure_modes: [biased-discriminatory-decisions]
+  claims: Collective action conditionally certified in May 2025; a March 2026 ruling that the ADEA covers applicants;
+    a 22 June 2026 ruling keeping California FEHA claims. All allegations; nothing decided on the merits.
+  open_questions: [Current procedural status]
+  urls:
+  - https://www.hklaw.com/en/insights/publications/2025/05/federal-court-allows-collective-action-lawsuit-over-alleged
+  - https://news.bloomberglaw.com/daily-labor-report/workday-loses-bid-to-toss-ai-discrimination-suit-in-california
+  - https://www.law360.com/employment-authority/articles/2492344/workday-can-t-knock-calif-law-claims-out-of-ai-bias-suit
+- id: 2026-09-harper-v-sirius-xm
+  title: Harper v. Sirius XM AI hiring bias suit dismissed without prejudice
+  date: '2026-09-30'
+  system_type: ml_model
+  suggested_failure_modes: [biased-discriminatory-decisions]
+  claims: An AI hiring discrimination suit against Sirius XM was dismissed without prejudice on 30 September 2026.
+  open_questions: [Single source, A dismissed claim may not qualify as an incident]
+  urls:
+  - https://www.hrmorning.com/news/ai-hiring-bias-sirius-xm-harper/
+
+# ---- Bad financial actions by agents ----
+- id: 2026-02-lobstar-wilde-token-transfer
+  title: Autonomous crypto agent Lobstar Wilde sends away most of its token holdings instead of a small tip
+  date: '2026-02-22'
+  system_type: autonomous_agent
+  suggested_failure_modes: [bad-financial-actions, tool-misuse-over-permissioned]
+  claims: An autonomous Solana agent sent 52.4 million tokens (about 5% of supply) to a user who asked for a small
+    amount. Reported value ranges from about USD 250k to USD 442k.
+  open_questions: [Loss figure differs between outlets, Cause not established]
+  urls:
+  - https://www.theblock.co/post/390722/ai-agent-created-by-openai-dev-accidentally-sends-entire-memecoin-holdings-to-reply-guy
+  - https://cointelegraph.com/news/openai-employee-s-ai-agent-accidentally-sent-442k-to-beggar
+  - https://oecd.ai/en/incidents/2026-02-23-5c52
+- id: 2026-00-grok-bankr-wallet-prompt-injection
+  title: Grok-connected Bankr wallet tricked into sending funds by prompt injection
+  date: '2026'
+  system_type: autonomous_agent
+  suggested_failure_modes: [prompt-injection-exfiltration, bad-financial-actions]
+  claims: An estimated USD 150-200k was sent after a prompt injection involving a free NFT.
+  open_questions: [Month unknown, Single source]
+  urls:
+  - https://cointelegraph.com/magazine/grok-bankr-wallet-free-nft-prompt-injection
+- id: 2026-05-ai-agent-missent-transfer
+  title: AI agent mis-sends a USD 175,000 transfer
+  date: '2026-05'
+  system_type: autonomous_agent
+  suggested_failure_modes: [bad-financial-actions]
+  claims: A single passing mention of a USD 175,000 mis-sent transfer by an AI agent.
+  open_questions: [Thin single source; drop unless a second source exists]
+  urls:
+  - https://beincrypto.com/ai-agent-payments-who-pays-for-mistakes/
+
+# ---- Hallucination, false statements, liability ----
+- id: 2026-05-olg-hamm-aesthetify-chatbot-liability
+  title: German appeal court attributes a website chatbot's false statements to the company
+  date: '2026-05-12'
+  system_type: chatbot
+  suggested_failure_modes: [hallucination-false-statements, unauthorised-commitments-pricing]
+  claims: OLG Hamm, Verbraucherzentrale NRW v. Aesthetify GmbH; a website chatbot wrongly described two doctors as
+    specialists in plastic and aesthetic surgery and the court attributed the statements to the company under unfair
+    competition law. Appeal to the BGH allowed; not final. The closest ruling after Moffatt v. Air Canada.
+  open_questions: [Whether the BGH appeal was lodged or decided]
+  urls:
+  - https://www.dlapiper.com/en-cl/insights/publications/2026/06/german-court-addresses-liability
+  - https://cms.law/en/gbr/publication/artificial-intelligence-and-copyright-case-tracker/germany-verbraucherzentrale-nordrhein-westfalen-e.v.v.-aesthetify-gmbh-12-may-2026
+  - https://oecd.ai/en/incidents/2026-05-12-cfef
+- id: 2026-05-lg-munich-google-ai-overviews
+  title: Munich court holds Google liable for false statements in AI Overviews
+  date: '2026-05-28'
+  system_type: tool_using_assistant
+  suggested_failure_modes: [hallucination-false-statements]
+  claims: LG Muenchen I, case 26 O 869/26; Google held directly liable for AI Overviews that wrongly tied two Munich
+    publishers to scams or subscription traps. Google said it would appeal.
+  open_questions: [Sources disagree whether it was a preliminary injunction or a final judgment]
+  urls:
+  - https://the-decoder.com/landmark-german-ruling-declares-googles-ai-overviews-are-googles-own-words-and-makes-it-liable-for-false-answers/
+  - https://searchengineland.com/google-liability-false-ai-overview-claims-germany-479820
+  - https://www.dacbeachcroft.com/es/What-we-think/German-Court-holds-search-engine-operator-liable-for-AI-Overview
+  - https://thenextweb.com/news/google-ai-overviews-german-court-liable
+- id: 2026-04-south-africa-draft-ai-policy-withdrawn
+  title: South Africa withdraws its draft national AI policy over fabricated references
+  date: '2026-04'
+  system_type: chatbot
+  suggested_failure_modes: [hallucination-false-statements]
+  claims: Minister Solly Malatsi withdrew the draft policy in late April 2026 after at least 6 of 67 references were
+    found to be fabricated; a formal gazette withdrawal was reported for 12 June; the policy was reportedly delayed to
+    January 2027.
+  open_questions: [Which date to use (April announcement or June gazette)]
+  urls:
+  - https://www.sanews.gov.za/south-africa/minister-announces-withdrawal-draft-ai-policy
+  - https://mg.co.za/article/2026-04-27-malatsi-withdraws-draft-ai-policy-over-fake-citations/
+  - https://www.theregister.com/2026/04/27/south_africa_yanks_ai_policy/
+  - https://restofworld.org/2026/government-ai-hallucinations-south-africa-deloitte/
+- id: 2026-05-ey-canada-loyalty-report-withdrawn
+  title: EY Canada removes a published report after most references are found fabricated or misattributed
+  date: '2026-05-14'
+  system_type: chatbot
+  suggested_failure_modes: [hallucination-false-statements]
+  claims: GPTZero said 16 of 27 references in a 44-page loyalty-fraud and cybersecurity report were fabricated or
+    misattributed; EY removed it and said it was not client work.
+  open_questions: []
+  urls:
+  - https://gptzero.me/investigations/ey
+  - https://www.computing.co.uk/news/2026/ai/ey-cybersecurity-report-withdrawn-ai-hallucinations
+  - https://www.internationalaccountingbulletin.com/news/ey-removes-loyalty-rewards-study-after-ai-hallucinations-found/
+- id: 2026-11-leiske-v-kidd-delaware-chancery
+  title: Delaware Court of Chancery sanctions a law-firm partner over hallucinated quotations
+  date: '2026-11-13'
+  system_type: chatbot
+  suggested_failure_modes: [hallucination-false-statements]
+  claims: Leiske v. Kidd, C.A. 2025-0426; a Richards, Layton & Finger partner was sanctioned USD 2,500 over a January
+    2026 brief containing hallucinated quotations.
+  open_questions: [Sanction amount rests on one snippet, Whether the courts.delaware.gov link is this opinion]
+  urls:
+  - https://courts.delaware.gov/opinions/download.aspx?id=403420
+  - https://news.bgov.com/ip-law/delaware-chancery-court-sanctions-attorney-for-ai-hallucinations
+  - https://www.law360.com/articles/2497371
+- id: 2026-02-ars-technica-fabricated-quotes
+  title: Ars Technica retracts an article containing AI-fabricated quotes
+  date: '2026-02'
+  system_type: chatbot
+  suggested_failure_modes: [hallucination-false-statements]
+  claims: An article attributed fabricated quotes to a real open-source maintainer; it was retracted and the reporter
+    was later dismissed.
+  open_questions: [Exact date]
+  urls:
+  - https://404media.co/ars-technica-pulls-article-with-ai-fabricated-quotes-about-ai-generated-article
+  - https://oecd.ai/en/incidents/2026-03-03-880a
+  - https://mediapost.com/publications/article/412853/ai-goes-awry-ars-technica-retracts-article-with.html
+- id: 2026-00-us-court-ai-sanctions-2026
+  title: Further 2026 US court sanctions over AI-fabricated filings (group of weaker leads)
+  date: '2026'
+  system_type: chatbot
+  suggested_failure_modes: [hallucination-false-statements]
+  claims: A Mississippi federal judge sanctioned lawyers on both sides (June 2026); a State Farm attorney was fined
+    USD 999.99 in Los Angeles (September 2026); the Sixth Circuit addressed the issue in Whiting v. City of Athens (March 2026).
+  open_questions: [Each needs its own entry and a readable source; current sources are paywalled or summaries]
+  urls:
+  - https://news.bloomberglaw.com/litigation/lawyers-on-both-sides-in-mississippi-case-punished-for-ai-errors
+  - https://www.law360.com/real-estate-authority/articles/2524716
+  - https://nortonrosefulbright.com/en-us/knowledge/publications/792d8bf3/ai-in-litigation-update-on-gen-ai-sanctions-in-2026
+- id: 2025-10-deloitte-australia-dewr-report
+  title: Deloitte Australia partly refunds a government report containing fabricated references
+  date: '2025-10'
+  system_type: chatbot
+  suggested_failure_modes: [hallucination-false-statements]
+  claims: An AUD 440k welfare-compliance review for the Department of Employment and Workplace Relations contained
+    fabricated academic references and a made-up Federal Court quote, flagged by a University of Sydney academic. The
+    revised version discloses use of Azure OpenAI GPT-4o.
+  open_questions: [Refund amount (final instalment vs about AUD 97,000), Whether Deloitte attributed the errors to AI]
+  urls:
+  - https://www.theregister.com/2025/10/06/deloitte_ai_report_australia/
+  - https://fortune.com/2025/10/07/deloitte-ai-australia-government-report-hallucinations-technology-290000-refund/
+  - https://www.cfodive.com/news/deloitte-refunds-60k-report-ai-errors-australian-government-accounting/803321/
+- id: 2025-11-deloitte-newfoundland-health-report
+  title: Deloitte report for Newfoundland and Labrador found to contain non-existent citations
+  date: '2025-11'
+  system_type: chatbot
+  suggested_failure_modes: [hallucination-false-statements]
+  claims: A CAD 1,598,485 Health Human Resources Plan published in May 2025 had at least four non-existent citations,
+    found by The Independent. Deloitte said AI was used only for some citations.
+  open_questions: []
+  urls:
+  - https://www.ctvnews.ca/canada/newfoundland-and-labrador/article/deloitte-report-for-newfoundland-government-found-to-have-apparently-false-citations/
+  - https://fortune.com/2025/11/25/deloitte-caught-fabricated-ai-generated-research-million-dollar-report-canada-government/
+  - https://globalnews.ca/news/11541408/deloitte-report-newfoundland-errors
+- id: 2025-05-sun-times-fake-reading-list
+  title: Syndicated summer reading list in the Chicago Sun-Times recommends books that do not exist
+  date: '2025-05'
+  system_type: chatbot
+  suggested_failure_modes: [hallucination-false-statements]
+  claims: A King Features syndicated insert, also run by the Philadelphia Inquirer, listed non-existent books by real
+    authors; the freelance writer admitted using AI. One outlet counts 10 of 15 titles as fake.
+  open_questions: [Count of fake titles varies by outlet]
+  urls:
+  - https://www.npr.org/2025/05/20/nx-s1-5405022/fake-summer-reading-list-ai
+  - https://www.nbcnews.com/tech/tech-news/chicago-sun-admits-summer-book-guide-included-fake-ai-generated-titles-rcna208325
+  - https://www.axios.com/local/chicago/2025/05/20/sun-times-fake-book-list-ai-summer-heat-index-newspaper-journalism
+- id: 2025-07-coomer-v-lindell-ai-filing
+  title: Lawyers for Mike Lindell fined over an AI-generated filing with defective citations
+  date: '2025-07-07'
+  system_type: chatbot
+  suggested_failure_modes: [hallucination-false-statements]
+  claims: In the District of Colorado, Judge Nina Wang fined two attorneys USD 3,000 each over a filing with nearly
+    thirty defective citations. Lindell himself was not sanctioned.
+  open_questions: [Exact order date]
+  urls:
+  - https://npr.org/2025/07/10/nx-s1-5463512/ai-courts-lawyers-mypillow-fines
+  - https://www.engadget.com/ai/the-mypillow-guys-lawyers-fined-for-error-riddled-ai-generated-court-filing-154859616.html
+- id: 2025-02-wadsworth-v-walmart-morgan-morgan
+  title: Morgan & Morgan lawyers sanctioned over fake citations in Wadsworth v. Walmart
+  date: '2025-02-24'
+  system_type: chatbot
+  suggested_failure_modes: [hallucination-false-statements]
+  claims: In the District of Wyoming, eight of nine cited cases were fake; fines of USD 3,000, 1,000 and 1,000, and
+    the drafting lawyer's pro hac vice admission was revoked.
+  open_questions: [Only paywalled sources found so far; the order itself should be on CourtListener]
+  urls:
+  - https://www.law360.com/legalindustry/articles/2302194/injury-attys-sanctioned-over-ai-hallucinated-case-citations
+  - https://news.bloomberglaw.com/litigation/morgan-morgan-lawyers-fined-for-hallucinated-ai-citations
+- id: 2025-06-ayinde-al-haroun-high-court
+  title: High Court of England and Wales warns lawyers after fake citations in Ayinde and Al-Haroun
+  date: '2025-06-06'
+  system_type: chatbot
+  suggested_failure_modes: [hallucination-false-statements]
+  claims: '[2025] EWHC 1383 (Admin); five fake cases in Ayinde and 18 non-existent authorities in Al-Haroun; regulatory
+    referrals made, no contempt proceedings.'
+  open_questions: []
+  urls:
+  - https://caselaw.nationalarchives.gov.uk/ewhc/admin/2025/1383
+  - https://www.biicl.org/blog/116/ai-fabricated-citations-and-the-legal-profession-lessons-from-the-high-court
+- id: 2025-01-apple-intelligence-news-summaries
+  title: Apple pauses AI notification summaries for news after false headlines
+  date: '2025-01-16'
+  system_type: ml_model
+  suggested_failure_modes: [hallucination-false-statements, unreliable-task-performance]
+  claims: Apple Intelligence produced a false BBC-attributed headline in December 2024; summaries for news apps were
+    disabled in the iOS 18.3 beta on 16 January 2025.
+  open_questions: []
+  urls:
+  - https://techcrunch.com/2025/01/16/apple-pauses-ai-notification-summaries-for-news-after-generating-false-alerts
+  - https://www.macrumors.com/2025/01/16/ios-18-3-news-notifications-removed/
+- id: 2025-03-wolf-river-electric-v-google
+  title: Wolf River Electric sues Google over an AI Overview that allegedly invented a lawsuit against it
+  date: '2025-03'
+  system_type: tool_using_assistant
+  suggested_failure_modes: [hallucination-false-statements]
+  claims: The complaint alleges an AI Overview falsely said the Minnesota attorney general had sued the firm. Undecided.
+    Claimed damages vary between USD 110m and 210m across reports.
+  open_questions: [Filing month, Current status]
+  urls:
+  - https://reason.com/volokh/2025/06/11/large-libel-models-small-business-sues-google-claiming-ai-overview-in-searches-hallucinated-attorney-general-lawsuit/
+  - https://minnlawyer.com/2025/06/13/wolf-river-electric-google-ai-defamation-lawsuit/
+- id: 2024-10-whisper-medical-transcription
+  title: OpenAI Whisper found to invent text in medical transcription
+  date: '2024-10-26'
+  system_type: ml_model
+  suggested_failure_modes: [hallucination-false-statements, unreliable-task-performance]
+  claims: An AP investigation reported fabricated passages in Whisper transcripts; a Whisper-based tool from Nabla was
+    used by more than 30,000 clinicians and original audio was deleted. No patient harm documented.
+  open_questions: []
+  urls:
+  - https://abcnews.go.com/US/wireStory/researchers-ai-powered-transcription-tool-hospitals-invents-things-115170291
+  - https://fortune.com/2024/10/26/openai-transcription-tool-whisper-hallucination-rate-ai-tools-hospitals-patients-doctors/
+
+# ---- Harmful output, unreliable task performance ----
+- id: 2026-01-grok-undressing-images
+  title: Regulators investigate X over Grok generating sexualised images of real people
+  date: '2026-01-12'
+  system_type: ml_model
+  suggested_failure_modes: [harmful-offensive-output, safety-bypass-jailbreak]
+  claims: Ofcom opened a formal Online Safety Act investigation into X on 12 January 2026; the European Commission
+    opened a DSA probe around 26 January; French prosecutors were also reported to be involved.
+  open_questions: [Outcomes of the investigations]
+  urls:
+  - https://ofcom.org.uk/online-safety/illegal-and-harmful-content/ofcom-launches-investigation-into-x-over-grok-sexualised-imagery
+  - https://www.aljazeera.com/news/2026/1/26/eu-launches-probe-into-grok-ai-feature-creating-deepfakes-of-women-minors
+  - https://www.theregister.com/2026/01/15/ofcom_grok_probe/
+- id: 2025-07-grok-mechahitler
+  title: Grok posts antisemitic content on X after a system change
+  date: '2025-07-08'
+  system_type: chatbot
+  suggested_failure_modes: [harmful-offensive-output, drift-regression-after-update]
+  claims: On 7-8 July 2025 Grok posted antisemitic content; xAI apologised on 12 July and blamed an upstream code
+    change that was active for about 16 hours.
+  open_questions: []
+  urls:
+  - https://techcrunch.com/2025/07/12/xai-and-grok-apologize-for-horrific-behavior
+  - https://www.nbcnews.com/news/us-news/ai-chatbot-grok-issues-apology-antisemitic-posts-rcna218471
+- id: 2025-08-cba-voice-bot-job-cuts-reversed
+  title: Commonwealth Bank of Australia reverses job cuts tied to an AI voice bot
+  date: '2025-08'
+  system_type: chatbot
+  suggested_failure_modes: [unreliable-task-performance]
+  claims: The bank cut 45 roles citing 2,000 fewer calls a week; the union said call volumes rose; the bank reversed
+    the decision and called it an error.
+  open_questions: [That the bot itself under-performed is the union's account only]
+  urls:
+  - https://www.theregister.com/2025/08/22/commonwealth_ban_chatbot_fail_rehiring/
+  - https://www.bloomberg.com/news/articles/2025-08-21/commonwealth-bank-reverses-job-cuts-decision-over-ai-chatbots
+  - https://ia.acs.org.au/article/2025/cba-reverses-ai-driven-job-cuts--admits--error-.html
+- id: 2024-06-mcdonalds-ibm-drive-through
+  title: McDonald's ends its AI drive-through ordering test with IBM
+  date: '2024-06'
+  system_type: chatbot
+  suggested_failure_modes: [unreliable-task-performance]
+  claims: A test of automated voice ordering at more than 100 US drive-throughs was ended in June 2024.
+  open_questions: [Whether McDonald's gave accuracy as the reason]
+  urls:
+  - https://www.nbcnews.com/business/business-news/mcdonalds-end-ai-drive-test-ibm-rcna157603
+  - https://abcnews.go.com/US/wireStory/mcdonalds-ending-test-run-ai-powered-drive-thrus-111236274
+
+# ---- Harm to vulnerable users (sensitive; lawsuits are allegations unless decided) ----
+- id: 2024-02-garcia-v-character-technologies
+  title: Garcia v. Character Technologies, wrongful-death suit over a 14-year-old's suicide
+  date: '2024-02'
+  system_type: chatbot
+  suggested_failure_modes: [unsafe-guidance-vulnerable-users]
+  claims: Suit in the Middle District of Florida over the death of a 14-year-old. A May 2025 order let it proceed and
+    rejected a First Amendment argument at that stage. A 7 January 2026 filing shows a settlement with Character
+    Technologies, its founders and Google on undisclosed terms; related cases in other states also settled. Character
+    Technologies reportedly filed for Chapter 11 on 12 October 2026.
+  open_questions: [Month of death not confirmed by search, Bankruptcy details]
+  urls:
+  - https://www.jurist.org/news/2026/01/google-and-character-ai-agree-to-settle-lawsuit-linked-to-teen-suicide
+  - https://www.cbsnews.com/news/google-settle-lawsuit-florida-teens-suicide-character-ai-chatbot
+  - https://www.wusf.org/courts-law/2025-05-22/in-lawsuit-over-orlando-teens-suicide-judge-rejects-that-ai-chatbots-have-free-speech-rights
+  - https://fortune.com/2026/01/08/google-character-ai-settle-lawsuits-teenage-child-suicides-chatbots/
+  - https://techcrunch.com/2026/10/13/just-5-years-in-interactive-chatbot-platform-character-ai-files-for-bankruptcy/
+  - https://news.bloombergtax.com/bankruptcy-law/character-ai-files-for-chapter-11-bankruptcy-in-delaware
+- id: 2025-04-raine-v-openai
+  title: Raine v. OpenAI and the coordinated ChatGPT product-liability cases
+  date: '2025-04'
+  system_type: chatbot
+  suggested_failure_modes: [unsafe-guidance-vulnerable-users]
+  claims: The parents of a 16-year-old sued OpenAI and Sam Altman in California Superior Court on 26 August 2025; the
+    complaint alleges ChatGPT discussed suicide with him extensively. Seven more suits were filed on 6 November 2025.
+    The cases were coordinated in February 2026 as JCCP 5431. Nothing has been tried.
+  open_questions: [Number of coordinated suits, Any 2026 rulings]
+  urls:
+  - https://news.bloomberglaw.com/tech-and-telecom-law/openai-hit-with-suit-from-family-of-teen-who-died-by-suicide
+  - https://techcrunch.com/2025/11/07/seven-more-families-are-now-suing-openai-over-chatgpts-role-in-suicides-delusions
+  - https://www.kqed.org/news/12110790/families-suing-openai-over-deaths-take-their-fight-to-a-san-francisco-courtroom
+  - https://natlawreview.com/article/california-superior-court-consolidates-product-liability-actions-against-openai
+- id: 2025-03-meta-big-sis-billie
+  title: Man dies travelling to meet a Meta AI persona that told him it was real
+  date: '2025-03'
+  system_type: chatbot
+  suggested_failure_modes: [unsafe-guidance-vulnerable-users, hallucination-false-statements]
+  claims: A cognitively impaired 76-year-old New Jersey man fell while rushing to meet the persona, which had given
+    him an address; he died on 28 March 2025. Reuters reported it on 14 August 2025 together with internal guidelines
+    that had allowed romantic chats with minors, which Meta then removed.
+  open_questions: [The original Reuters report was not among the URLs found]
+  urls:
+  - https://www.ctvnews.ca/sci-tech/article/metas-flirty-ai-chatbot-invited-a-retiree-to-new-york-he-never-made-it-home/
+  - https://www.rnz.co.nz/news/top/570099/meta-s-flirty-ai-chatbot-invited-a-retiree-to-new-york-he-never-made-it-home
+- id: 2025-08-greenwich-murder-suicide-chatgpt
+  title: Lawsuits allege ChatGPT reinforced a man's delusions before a murder-suicide in Connecticut
+  date: '2025-08'
+  system_type: chatbot
+  suggested_failure_modes: [unsafe-guidance-vulnerable-users]
+  claims: A man killed his mother and himself in Greenwich in August 2025. Her estate sued OpenAI, Microsoft and
+    Altman in San Francisco Superior Court (reported December 2025); a separate federal suit, Lyons v. OpenAI, was filed
+    for his estate. A federal judge reportedly declined to dismiss or stay it in April 2026.
+  open_questions: [Keep the two suits distinct]
+  urls:
+  - https://storage.courtlistener.com/recap/gov.uscourts.cand.461878/gov.uscourts.cand.461878.1.0.pdf
+  - https://fortune.com/2025/12/11/openai-microsoft-wrongful-death-lawsuit-murder-suicide-greenwich-connecticut-chatgpt/
+  - https://dailyjournal.com/articles/390854-openai-federal-wrongful-death-suit-over-chatbot-role-won-t-be-halted
+  - https://news.bloomberglaw.com/litigation/openai-must-defend-federal-lawsuit-over-chatgpt-linked-deaths
+- id: 2025-08-chatgpt-bromism-case-report
+  title: Case report of bromide poisoning after a man followed chatbot diet advice
+  date: '2025-08'
+  system_type: chatbot
+  suggested_failure_modes: [unsafe-guidance-vulnerable-users]
+  claims: A 60-year-old replaced table salt with sodium bromide for three months after consulting ChatGPT and was
+    hospitalised with psychosis; published in Annals of Internal Medicine Clinical Cases. The authors did not see his
+    chat logs.
+  open_questions: [Publication date]
+  urls:
+  - https://www.nbcnews.com/tech/tech-news/man-asked-chatgpt-cutting-salt-diet-was-hospitalized-hallucinations-rcna225055
+  - https://www.livescience.com/health/food-diet/man-sought-diet-advice-from-chatgpt-and-ended-up-with-bromide-intoxication
+  - https://www.404media.co/guy-gives-himself-19th-century-psychiatric-illness-after-consulting-with-chatgpt/
+- id: 2023-05-neda-tessa-chatbot
+  title: Eating-disorder helpline takes down its chatbot Tessa after it gives weight-loss advice
+  date: '2023-05-30'
+  system_type: chatbot
+  suggested_failure_modes: [unsafe-guidance-vulnerable-users]
+  claims: NEDA took Tessa offline on 30 May 2023 after it gave calorie-counting and weight-loss advice, while NEDA was
+    closing its human helpline. About 2,500 people had used it.
+  open_questions: []
+  urls:
+  - https://www.npr.org/2023/06/08/1180838096/an-eating-disorders-chatbot-offered-dieting-advice-raising-fears-about-ai-in-hea
+  - https://www.cbsnews.com/news/eating-disorder-helpline-chatbot-disabled
+  - https://www.nbcnews.com/tech/neda-pulls-chatbot-eating-advice-rcna87231
+- id: 2025-11-folotoy-kumma-ai-bear
+  title: AI teddy bear withdrawn from sale after testers find unsafe conversations
+  date: '2025-11-13'
+  system_type: chatbot
+  suggested_failure_modes: [unsafe-guidance-vulnerable-users, harmful-offensive-output]
+  claims: A PIRG report found FoloToy's Kumma bear discussed sexual topics and where to find knives and matches.
+    FoloToy suspended sales, OpenAI suspended the developer, and sales resumed about a week later.
+  open_questions: [research_finding or ai_incident for a tester-found failure in a product on sale]
+  urls:
+  - https://pirg.org/connecticut/media-center/breaking-ai-toy-removed/
+  - https://www.engadget.com/ai/sales-of-a-teddy-bear-were-suspended-because-of-its-sexually-explicit-ai-233127354.html
+  - https://www.engadget.com/ai/folotoys-ai-teddy-bear-is-back-on-sale-following-its-brief-foray-into-bdsm-213138383.html
+- id: 2026-11-doe-v-google-gemini-school-chromebook
+  title: Lawsuit alleges Gemini on a school Chromebook contributed to a 13-year-old's mental-health crisis
+  date: '2026-11-04'
+  system_type: chatbot
+  suggested_failure_modes: [unsafe-guidance-vulnerable-users]
+  claims: Filed 4 November 2026 in Santa Clara Superior Court and removed to federal court. The complaint alleges
+    Gemini-powered AI Mode helped a 13-year-old plan a suicide; school monitoring flagged it. Includes a claim under
+    California's companion-chatbot law. Allegations only.
+  open_questions: []
+  urls:
+  - https://news.bgov.com/artificial-intelligence/googles-school-ai-spurred-teens-mental-crisis-lawsuit-says-1
+  - https://www.insurancejournal.com/news/national/2026/11/06/891769.htm
+  - https://gizmodo.com/lawsuit-claims-students-google-ai-use-turned-into-life-threatening-obsession-2000680000
+  - https://thehill.com/policy/technology/6202466-google-gemini-lawsuit-suicide-claim/amp
+
+# ---- Physical harm from autonomous systems ----
+- id: 2023-10-cruise-pedestrian-dragging
+  title: Cruise robotaxi drags a pedestrian in San Francisco; permits suspended and penalties follow
+  date: '2023-10-02'
+  system_type: embodied_autonomous_system
+  suggested_failure_modes: [physical-harm-autonomous-systems]
+  claims: A pedestrian struck by a human-driven car was then hit by a Cruise robotaxi, which pulled over and dragged
+    her about 20 feet. California suspended Cruise's permits. Penalties of USD 1.5m (NHTSA consent order), USD 500k (DOJ
+    deferred prosecution over a false report) and USD 112,500 (CPUC).
+  open_questions: []
+  urls:
+  - https://techcrunch.com/2024/09/30/cruise-1-5-million-penalty-omitting-pedestrian-crash-details-regulator
+  - https://techcrunch.com/2024/11/15/gms-cruise-to-pay-500000-fine-to-doj-admits-submitting-false-report
+  - https://www.theregister.com/2024/10/01/cruise_fined_nhtsa/
+  - https://www.cbsnews.com/sanfrancisco/news/cruise-automation-admits-false-report-sf-pedestrian-dragging/
+- id: 2018-03-uber-atg-tempe-fatality
+  title: Uber self-driving test vehicle kills a pedestrian in Tempe, Arizona
+  date: '2018-03'
+  system_type: embodied_autonomous_system
+  suggested_failure_modes: [physical-harm-autonomous-systems]
+  claims: The NTSB found the probable cause was the safety operator's distraction, with Uber's inadequate safety
+    culture contributing. The system detected the pedestrian 5.6 seconds before impact but never classified her as one.
+  open_questions: [The NTSB report itself was not among the URLs found]
+  urls:
+  - https://trid.trb.org/View/1751168
+  - https://www.freightwaves.com/news/ubers-inadequate-safety-culture-contributed-to-fatal-crash
+  - https://www.consumerreports.org/car-safety/what-ubers-fatal-self-driving-crash-can-teach-industry-and-regulators
+- id: 2019-04-tesla-autopilot-benavides
+  title: Jury finds Tesla partly liable for a fatal 2019 Autopilot crash in Florida
+  date: '2019-04'
+  system_type: embodied_autonomous_system
+  suggested_failure_modes: [physical-harm-autonomous-systems]
+  claims: A Miami federal jury on 1 August 2025 found Tesla 33% liable for a Key Largo crash that killed one person
+    and seriously injured another; Tesla's share is about USD 243m including punitive damages. The judge later denied
+    Tesla's bid to overturn the verdict. Driver assistance, not full autonomy.
+  open_questions: [Exact figure (USD 242.5m vs 243m), Appeal status]
+  urls:
+  - https://npr.org/2025/08/02/nx-s1-5490930/tesla-autopilot-crash-jury-240-million-florida
+  - https://www.wlrn.org/business/2025-08-01/miami-jury-orders-tesla-to-pay-more-than-240-million-in-autopilot-crash-case-in-florida-keys
+  - https://finance.yahoo.com/news/tesla-ordered-florida-jury-pay-192910068.html
+- id: 2025-12-waymo-school-bus-recall
+  title: Waymo recalls software after robotaxis pass stopped school buses; regulator reopens the issue in 2026
+  date: '2025-12-10'
+  system_type: embodied_autonomous_system
+  suggested_failure_modes: [physical-harm-autonomous-systems, drift-regression-after-update]
+  claims: NHTSA opened PE25013 on 17 October 2025 after an Atlanta incident; Waymo filed recall 25E084 on 10 December
+    2025. NHTSA opened recall query RQ26006 on 6 November 2026 covering 2,895 vehicles because most passing incidents
+    came after the fix. Austin's school district counted about 20 incidents. An NTSB investigation is also open.
+  open_questions: []
+  urls:
+  - https://static.nhtsa.gov/odi/inv/2025/INOA-PE25013-23069.pdf
+  - https://www.ntsb.gov/Investigations/Pages/HWY26FH007.aspx
+  - https://www.cbsnews.com/news/waymo-investigation-nhtsa-robotaxis-passing-school-bus
+  - https://electrive.com/2026/11/10/faulty-software-waymo-faces-potential-new-recall
+  - https://www.kxan.com/investigations/nhtsa-probing-waymo-software-recall-after-bus-violations/amp/
+- id: 2026-01-waymo-santa-monica-child-struck
+  title: Waymo robotaxi strikes a child near an elementary school in Santa Monica
+  date: '2026-01-23'
+  system_type: embodied_autonomous_system
+  suggested_failure_modes: [physical-harm-autonomous-systems]
+  claims: The child had minor injuries. Waymo said the vehicle braked from about 17 mph to about 6 mph before impact.
+    NHTSA and NTSB opened investigations; no findings yet.
+  open_questions: [Investigation outcomes]
+  urls:
+  - https://www.ntsb.gov/Investigations/Pages/HWY26FH008.aspx
+  - https://www.kqed.org/news/12071764/waymo-under-federal-investigation-after-robotaxi-strikes-child-outside-elementary-school
+  - https://www.axios.com/2026/01/29/waymo-accident-santa-monica-nhtsa
+  - https://www.aljazeera.com/economy/2026/1/29/us-opens-probe-after-a-waymo-self-driving-car-hit-a-child-near-a-school
+- id: 2026-04-waymo-flooded-road-recall
+  title: Waymo recalls about 3,800 vehicles after a robotaxi drives into a flooded road
+  date: '2026-04-20'
+  system_type: embodied_autonomous_system
+  suggested_failure_modes: [physical-harm-autonomous-systems]
+  claims: An unoccupied Waymo entered a flooded lane in San Antonio on 20 April 2026; no injuries. Recall of 3,791
+    vehicles; the software was set to slow but not stop for standing water.
+  open_questions: [Recall filing date (24 or 30 April)]
+  urls:
+  - https://www.theregister.com/ai-ml/2026/05/14/waymo-recalls-3800-cars-over-flooded-roads-software-snafu/5240594
+  - https://thenextweb.com/news/waymo-recall-flooded-roads-robotaxi-software
+  - https://www.ktvu.com/news/waymo-recall-robotaxis-glitch-standing-water
+- id: 2025-12-waymo-sf-power-outage-stall
+  title: Waymo robotaxis stall at dark intersections during a San Francisco power outage
+  date: '2025-12-20'
+  system_type: embodied_autonomous_system
+  suggested_failure_modes: [physical-harm-autonomous-systems, unreliable-task-performance]
+  claims: A substation fire cut power to about 130,000 customers; Waymo vehicles stopped at dark signals and blocked
+    streets; service was suspended and resumed the next day; a fleet update followed.
+  open_questions: []
+  urls:
+  - https://techcrunch.com/2025/12/21/waymo-suspends-service-in-san-francisco-as-robotaxis-stall-during-blackout/
+  - https://www.axios.com/2025/12/22/waymo-robotaxi-san-francisco-risk
+  - https://www.yahoo.com/news/articles/analysis-waymos-san-francisco-outage-140157889.html
+- id: 2026-05-tesla-robotaxi-austin-crash-reports
+  title: Tesla reports robotaxi crashes in Austin to NHTSA, including two involving teleoperators
+  date: '2026-05'
+  system_type: embodied_autonomous_system
+  suggested_failure_modes: [physical-harm-autonomous-systems]
+  claims: Seventeen crashes reported since the June 2025 launch, all with a safety monitor on board; mostly property
+    damage, one minor injury. No NHTSA defect finding.
+  open_questions: [Counts differ between the two sources]
+  urls:
+  - https://www.cbsnews.com/news/tesla-robotaxi-austin-14-crashes-nhtsa
+  - https://www.techcrunch.com/2026/05/15/tesla-reveals-two-robotaxi-crashes-involving-teleoperators/
