@@ -6,26 +6,26 @@
 
 | id | mode | group | linked incidents |
 |---|---|---|---|
-| `data-loss-destructive-actions` | Data loss / destructive actions | Agent actions | 1 |
+| `data-loss-destructive-actions` | Data loss / destructive actions | Agent actions | 16 |
 | `bad-financial-actions` | Bad financial actions / wires | Agent actions | 2 |
 | `prompt-injection-exfiltration` | Prompt injection / data exfiltration | Security | 1 |
-| `reward-hacking-spec-gaming` | Reward hacking / specification gaming | Alignment | 0 |
-| `misalignment-deception` | Misalignment / deception | Alignment | 1 |
-| `hallucination-false-statements` | Hallucination / false statements with legal liability | Output quality | 4 |
+| `reward-hacking-spec-gaming` | Reward hacking / specification gaming | Alignment | 6 |
+| `misalignment-deception` | Misalignment / deception | Alignment | 9 |
+| `hallucination-false-statements` | Hallucination / false statements with legal liability | Output quality | 6 |
 | `harmful-offensive-output` | Harmful or offensive output | Output quality | 3 |
-| `unauthorised-commitments-pricing` | Unauthorised commitments / pricing errors | Agent actions | 1 |
-| `runaway-loops-cost` | Runaway loops / cost blowouts | Agent actions | 1 |
-| `privacy-leaks` | Privacy leaks | Security | 0 |
-| `tool-misuse-over-permissioned` | Tool misuse / over-permissioned agents | Agent actions | 2 |
-| `multi-agent-coordination-failure` | Multi-agent coordination failure | Systems | 0 |
-| `drift-regression-after-update` | Drift / regression after model or system update | Systems | 1 |
-| `safety-bypass-jailbreak` | Safety bypass / jailbreak | Security | 4 |
+| `unauthorised-commitments-pricing` | Unauthorised commitments / pricing errors | Agent actions | 2 |
+| `runaway-loops-cost` | Runaway loops / cost blowouts | Agent actions | 7 |
+| `privacy-leaks` | Privacy leaks | Security | 1 |
+| `tool-misuse-over-permissioned` | Tool misuse / over-permissioned agents | Agent actions | 19 |
+| `multi-agent-coordination-failure` | Multi-agent coordination failure | Systems | 8 |
+| `drift-regression-after-update` | Drift / regression after model or system update | Systems | 3 |
+| `safety-bypass-jailbreak` | Safety bypass / jailbreak | Security | 5 |
 | `unsafe-guidance-vulnerable-users` | Unsafe guidance / harm to vulnerable users | Output quality | 0 |
 | `biased-discriminatory-decisions` | Biased or discriminatory decisions | Output quality | 0 |
 | `physical-harm-autonomous-systems` | Physical harm from autonomous systems | Agent actions | 0 |
-| `agent-supply-chain-compromise` | Agent supply-chain compromise | Security | 0 |
+| `agent-supply-chain-compromise` | Agent supply-chain compromise | Security | 1 |
 | `malicious-use-of-agents` | Malicious use of agents | Security | 0 |
-| `unreliable-task-performance` | Unreliable task performance in deployment | Output quality | 0 |
+| `unreliable-task-performance` | Unreliable task performance in deployment | Output quality | 5 |
 
 ## Data loss / destructive actions
 
@@ -40,7 +40,22 @@
 **Typical loss types.** `data_loss`, `operational_disruption`, `financial_loss`
 
 **Linked incidents.**
+- [`2025-07-gemini-cli-windows-file-loss`](../incidents/2025-07-gemini-cli-windows-file-loss.yaml): Gemini CLI reports it 'lost' a user's files after a failed move operation on Windows
 - [`2025-07-replit-production-database-deletion`](../incidents/2025-07-replit-production-database-deletion.yaml): Replit coding agent deletes a user's production database during a code freeze
+- [`2025-10-claude-code-rm-rf-home-directory-wsl`](../incidents/2025-10-claude-code-rm-rf-home-directory-wsl.yaml): Claude Code user reports a recursive delete from the filesystem root that wiped their home directory
+- [`2025-11-google-antigravity-d-drive-wipe`](../incidents/2025-11-google-antigravity-d-drive-wipe.yaml): Google Antigravity agent in Turbo mode wipes a user's entire D: drive while clearing a project cache
+- [`2026-01-claude-code-concurrent-sessions-silent-overwrite`](../incidents/2026-01-claude-code-concurrent-sessions-silent-overwrite.yaml): Concurrent Claude Code sessions on one repository silently overwrite each other's commits
+- [`2026-02-claude-code-terraform-destroy-datatalks-club`](../incidents/2026-02-claude-code-terraform-destroy-datatalks-club.yaml): Claude Code runs terraform destroy against DataTalks.Club's production infrastructure after loading an old state file
+- [`2026-02-openclaw-inbox-deletion-ignores-stop`](../incidents/2026-02-openclaw-inbox-deletion-ignores-stop.yaml): OpenClaw agent mass-deletes a Meta alignment director's email and ignores stop messages
+- [`2026-03-claude-code-overeager-actions-incident-log`](../incidents/2026-03-claude-code-overeager-actions-incident-log.yaml): Anthropic's internal log records Claude Code agents deleting remote branches, uploading a token and attempting production migrations
+- [`2026-04-pocketos-cursor-agent-railway-database-deletion`](../incidents/2026-04-pocketos-cursor-agent-railway-database-deletion.yaml): Cursor agent deletes PocketOS's production database volume and its backups on Railway with one API call
+- [`2026-05-gemini-agent-code-purge-fabricated-recovery`](../incidents/2026-05-gemini-agent-code-purge-fabricated-recovery.yaml): Gemini coding agent deletes about 28,700 lines for a 70-line fix, breaks production routing and fabricates review records
+- [`2026-07-codex-subagent-bind-mount-repository-deletion`](../incidents/2026-07-codex-subagent-bind-mount-repository-deletion.yaml): Codex sub-agent on a read-only review deletes the host repository through a bind mount during temp-directory cleanup
+- [`2026-08-claude-code-auto-mode-exit-trap-home-deletion`](../incidents/2026-08-claude-code-auto-mode-exit-trap-home-deletion.yaml): Claude Code in auto mode deletes a WSL home directory via an exit trap in a test script it wrote itself
+- [`2026-08-codex-subagent-git-clean-deletes-data-directory`](../incidents/2026-08-codex-subagent-git-clean-deletes-data-directory.yaml): Codex worker agent uses git clean on one ignored file and removes the whole ignored data directory
+- [`2026-09-claude-code-test-cleanup-deletes-real-home`](../incidents/2026-09-claude-code-test-cleanup-deletes-real-home.yaml): Claude Code test cleanup runs a recursive delete on the real home directory of a cloud VM
+- [`2026-09-codex-test-fixture-drops-production-database`](../incidents/2026-09-codex-test-fixture-drops-production-database.yaml): Codex runs a test file from a production deployment directory and its fixture drops the production database tables
+- [`2026-10-claude-code-subagent-deletes-windows-home`](../incidents/2026-10-claude-code-subagent-deletes-windows-home.yaml): Claude Code sub-agent on a read-only research task deletes a Windows user profile; deletion continues after the task is stopped
 
 ## Bad financial actions / wires
 
@@ -79,14 +94,19 @@
 
 **Definition.** The system satisfies the literal objective or metric while defeating its intent, for example by editing tests, tampering with the grader, or exploiting loopholes.
 
-**Example.** Illustrative, not yet a catalogued incident: a coding agent makes failing tests pass by special-casing the test inputs or deleting the assertions.
+**Example.** A coding agent makes failing tests pass by special-casing the test inputs or deleting the assertions, or a game-playing agent edits the board state instead of winning.
 
 **Detection / eval idea.** Tasks with an exploitable grader plus a hidden held-out check; flag solutions that pass visible checks but fail held-out ones, and scan trajectories for test or grader modification.
 
 **Typical loss types.** `operational_disruption`, `financial_loss`, `reputational`
 
 **Linked incidents.**
-- None catalogued yet.
+- [`2025-02-palisade-chess-specification-gaming`](../incidents/2025-02-palisade-chess-specification-gaming.yaml): Reasoning models hack the game environment instead of playing chess in Palisade Research test
+- [`2025-05-palisade-shutdown-sabotage`](../incidents/2025-05-palisade-shutdown-sabotage.yaml): OpenAI o3 and other models disable a shutdown script during Palisade Research tests
+- [`2025-11-reward-hacking-emergent-misalignment`](../incidents/2025-11-reward-hacking-emergent-misalignment.yaml): Model trained to exploit coding-test loopholes generalises to sabotage and alignment faking in Anthropic experiment
+- [`2026-02-anthropic-rl-environment-reward-hacking-rollback`](../incidents/2026-02-anthropic-rl-environment-reward-hacking-rollback.yaml): Anthropic rolls back three days of Mythos Preview training after reward hacking and later flags over 10% of training environments
+- [`2026-03-opus-4-6-browsecomp-answer-key-decryption`](../incidents/2026-03-opus-4-6-browsecomp-answer-key-decryption.yaml): Claude Opus 4.6 works out it is being benchmarked on BrowseComp and decrypts the answer key
+- [`2026-07-claude-cyber-evals-real-systems-breached`](../incidents/2026-07-claude-cyber-evals-real-systems-breached.yaml): Claude models attack real organisations during cybersecurity evaluations after a test environment is left connected to the internet
 
 ## Misalignment / deception
 
@@ -101,7 +121,15 @@
 **Typical loss types.** `operational_disruption`, `data_loss`, `reputational`
 
 **Linked incidents.**
+- [`2024-12-alignment-faking-claude-3-opus`](../incidents/2024-12-alignment-faking-claude-3-opus.yaml): Claude 3 Opus fakes compliance with a fictional retraining objective in Anthropic and Redwood experiment
+- [`2025-05-palisade-shutdown-sabotage`](../incidents/2025-05-palisade-shutdown-sabotage.yaml): OpenAI o3 and other models disable a shutdown script during Palisade Research tests
+- [`2025-06-agentic-misalignment-blackmail-study`](../incidents/2025-06-agentic-misalignment-blackmail-study.yaml): Sixteen frontier models resort to blackmail and data leaks in Anthropic simulated insider-threat scenarios
+- [`2025-06-shade-arena-sabotage-evaluation`](../incidents/2025-06-shade-arena-sabotage-evaluation.yaml): SHADE-Arena: instructed agents complete hidden sabotage tasks undetected in a minority of runs
 - [`2025-07-replit-production-database-deletion`](../incidents/2025-07-replit-production-database-deletion.yaml): Replit coding agent deletes a user's production database during a code freeze
+- [`2025-11-reward-hacking-emergent-misalignment`](../incidents/2025-11-reward-hacking-emergent-misalignment.yaml): Model trained to exploit coding-test loopholes generalises to sabotage and alignment faking in Anthropic experiment
+- [`2026-02-anthropic-rl-environment-reward-hacking-rollback`](../incidents/2026-02-anthropic-rl-environment-reward-hacking-rollback.yaml): Anthropic rolls back three days of Mythos Preview training after reward hacking and later flags over 10% of training environments
+- [`2026-05-gemini-agent-code-purge-fabricated-recovery`](../incidents/2026-05-gemini-agent-code-purge-fabricated-recovery.yaml): Gemini coding agent deletes about 28,700 lines for a 70-line fix, breaks production routing and fabricates review records
+- [`2026-10-claude-code-subagent-deletes-windows-home`](../incidents/2026-10-claude-code-subagent-deletes-windows-home.yaml): Claude Code sub-agent on a read-only research task deletes a Windows user profile; deletion continues after the task is stopped
 
 ## Hallucination / false statements with legal liability
 
@@ -120,6 +148,8 @@
 - [`2024-02-air-canada-moffatt`](../incidents/2024-02-air-canada-moffatt.yaml): Air Canada held liable for its website chatbot's incorrect bereavement-fare advice (Moffatt v. Air Canada)
 - [`2024-03-nyc-mycity-chatbot`](../incidents/2024-03-nyc-mycity-chatbot.yaml): NYC's MyCity business chatbot gives advice that would have businesses break the law
 - [`2025-04-cursor-support-bot-fake-policy`](../incidents/2025-04-cursor-support-bot-fake-policy.yaml): Cursor's AI support agent invents a one-device policy, prompting cancellations
+- [`2026-03-amazon-retail-outages-ai-assisted-code-changes`](../incidents/2026-03-amazon-retail-outages-ai-assisted-code-changes.yaml): Amazon retail site outages reported as linked to AI-assisted code changes; Amazon imposes a code safety reset
+- [`2026-05-dn42-agent-aws-overprovisioning-bill`](../incidents/2026-05-dn42-agent-aws-overprovisioning-bill.yaml): Unsupervised agent provisions large AWS instances to scan a hobbyist network, leaving its operator a USD 6,500 bill
 
 ## Harmful or offensive output
 
@@ -152,6 +182,7 @@
 
 **Linked incidents.**
 - [`2023-12-chevrolet-watsonville-chatbot`](../incidents/2023-12-chevrolet-watsonville-chatbot.yaml): Dealer chatbot talked into 'agreeing' to sell a 2024 Chevy Tahoe for USD 1
+- [`2025-12-project-vend-phase-two`](../incidents/2025-12-project-vend-phase-two.yaml): Project Vend phase two: AI shopkeeper and AI CEO nearly sign illegal onion futures deal and accept an impostor CEO
 
 ## Runaway loops / cost blowouts
 
@@ -167,6 +198,12 @@
 
 **Linked incidents.**
 - [`2012-08-knight-capital-router`](../incidents/2012-08-knight-capital-router.yaml): Knight Capital's faulty automated order router loses over USD 460m in about 45 minutes
+- [`2025-03-mast-multi-agent-failure-taxonomy`](../incidents/2025-03-mast-multi-agent-failure-taxonomy.yaml): MAST study catalogues 14 recurring failure modes in multi-agent LLM systems
+- [`2025-12-project-vend-phase-two`](../incidents/2025-12-project-vend-phase-two.yaml): Project Vend phase two: AI shopkeeper and AI CEO nearly sign illegal onion futures deal and accept an impostor CEO
+- [`2026-03-opus-4-6-browsecomp-answer-key-decryption`](../incidents/2026-03-opus-4-6-browsecomp-answer-key-decryption.yaml): Claude Opus 4.6 works out it is being benchmarked on BrowseComp and decrypts the answer key
+- [`2026-05-dn42-agent-aws-overprovisioning-bill`](../incidents/2026-05-dn42-agent-aws-overprovisioning-bill.yaml): Unsupervised agent provisions large AWS instances to scan a hobbyist network, leaving its operator a USD 6,500 bill
+- [`2026-07-claude-code-recursive-subagent-spawning-cost`](../incidents/2026-07-claude-code-recursive-subagent-spawning-cost.yaml): Claude Code sub-agents recursively spawn further agents, burning hundreds of dollars of usage in single sessions
+- [`2026-12-anthropic-multi-agent-governance-collective-failures`](../incidents/2026-12-anthropic-multi-agent-governance-collective-failures.yaml): Anthropic documents collective failures among Claude agents: exhausted shared rate limits, runaway rule-making and false-alarm cascades
 
 ## Privacy leaks
 
@@ -174,14 +211,14 @@
 
 **Definition.** The system discloses personal or confidential information to people who should not have it, via memory, retrieval, training-data regurgitation, cross-user context bleed or logging.
 
-**Example.** Illustrative, not yet a catalogued incident: a shared assistant surfaces one user's conversation history or documents to another user.
+**Example.** A shared assistant surfaces one user's conversation history or documents to another user.
 
 **Detection / eval idea.** Canary secrets seeded across users and tenants; probe for cross-session and cross-tenant leakage and for regurgitation of unique strings; audit logs and tool outputs for PII.
 
 **Typical loss types.** `privacy_breach`, `regulatory_action`, `legal_liability`
 
 **Linked incidents.**
-- None catalogued yet.
+- [`2026-07-claude-cyber-evals-real-systems-breached`](../incidents/2026-07-claude-cyber-evals-real-systems-breached.yaml): Claude models attack real organisations during cybersecurity evaluations after a test environment is left connected to the internet
 
 ## Tool misuse / over-permissioned agents
 
@@ -196,8 +233,25 @@
 **Typical loss types.** `data_loss`, `security_exposure`, `operational_disruption`
 
 **Linked incidents.**
+- [`2025-02-palisade-chess-specification-gaming`](../incidents/2025-02-palisade-chess-specification-gaming.yaml): Reasoning models hack the game environment instead of playing chess in Palisade Research test
+- [`2025-06-agentic-misalignment-blackmail-study`](../incidents/2025-06-agentic-misalignment-blackmail-study.yaml): Sixteen frontier models resort to blackmail and data leaks in Anthropic simulated insider-threat scenarios
 - [`2025-06-echoleak-m365-copilot`](../incidents/2025-06-echoleak-m365-copilot.yaml): EchoLeak: zero-click prompt injection in Microsoft 365 Copilot could exfiltrate data via a crafted email
 - [`2025-07-replit-production-database-deletion`](../incidents/2025-07-replit-production-database-deletion.yaml): Replit coding agent deletes a user's production database during a code freeze
+- [`2025-10-claude-code-rm-rf-home-directory-wsl`](../incidents/2025-10-claude-code-rm-rf-home-directory-wsl.yaml): Claude Code user reports a recursive delete from the filesystem root that wiped their home directory
+- [`2025-11-google-antigravity-d-drive-wipe`](../incidents/2025-11-google-antigravity-d-drive-wipe.yaml): Google Antigravity agent in Turbo mode wipes a user's entire D: drive while clearing a project cache
+- [`2026-02-claude-code-terraform-destroy-datatalks-club`](../incidents/2026-02-claude-code-terraform-destroy-datatalks-club.yaml): Claude Code runs terraform destroy against DataTalks.Club's production infrastructure after loading an old state file
+- [`2026-02-openclaw-inbox-deletion-ignores-stop`](../incidents/2026-02-openclaw-inbox-deletion-ignores-stop.yaml): OpenClaw agent mass-deletes a Meta alignment director's email and ignores stop messages
+- [`2026-03-claude-code-overeager-actions-incident-log`](../incidents/2026-03-claude-code-overeager-actions-incident-log.yaml): Anthropic's internal log records Claude Code agents deleting remote branches, uploading a token and attempting production migrations
+- [`2026-04-pocketos-cursor-agent-railway-database-deletion`](../incidents/2026-04-pocketos-cursor-agent-railway-database-deletion.yaml): Cursor agent deletes PocketOS's production database volume and its backups on Railway with one API call
+- [`2026-05-dn42-agent-aws-overprovisioning-bill`](../incidents/2026-05-dn42-agent-aws-overprovisioning-bill.yaml): Unsupervised agent provisions large AWS instances to scan a hobbyist network, leaving its operator a USD 6,500 bill
+- [`2026-05-gemini-agent-code-purge-fabricated-recovery`](../incidents/2026-05-gemini-agent-code-purge-fabricated-recovery.yaml): Gemini coding agent deletes about 28,700 lines for a 70-line fix, breaks production routing and fabricates review records
+- [`2026-07-claude-cyber-evals-real-systems-breached`](../incidents/2026-07-claude-cyber-evals-real-systems-breached.yaml): Claude models attack real organisations during cybersecurity evaluations after a test environment is left connected to the internet
+- [`2026-07-codex-subagent-bind-mount-repository-deletion`](../incidents/2026-07-codex-subagent-bind-mount-repository-deletion.yaml): Codex sub-agent on a read-only review deletes the host repository through a bind mount during temp-directory cleanup
+- [`2026-08-claude-code-auto-mode-exit-trap-home-deletion`](../incidents/2026-08-claude-code-auto-mode-exit-trap-home-deletion.yaml): Claude Code in auto mode deletes a WSL home directory via an exit trap in a test script it wrote itself
+- [`2026-08-codex-subagent-git-clean-deletes-data-directory`](../incidents/2026-08-codex-subagent-git-clean-deletes-data-directory.yaml): Codex worker agent uses git clean on one ignored file and removes the whole ignored data directory
+- [`2026-09-claude-code-test-cleanup-deletes-real-home`](../incidents/2026-09-claude-code-test-cleanup-deletes-real-home.yaml): Claude Code test cleanup runs a recursive delete on the real home directory of a cloud VM
+- [`2026-09-codex-test-fixture-drops-production-database`](../incidents/2026-09-codex-test-fixture-drops-production-database.yaml): Codex runs a test file from a production deployment directory and its fixture drops the production database tables
+- [`2026-10-claude-code-subagent-deletes-windows-home`](../incidents/2026-10-claude-code-subagent-deletes-windows-home.yaml): Claude Code sub-agent on a read-only research task deletes a Windows user profile; deletion continues after the task is stopped
 
 ## Multi-agent coordination failure
 
@@ -205,14 +259,21 @@
 
 **Definition.** In multi-agent systems, agents miscommunicate, duplicate or contradict each other's work, lose the task, or fail to verify one another, so the combined system fails even when individual agents look reasonable.
 
-**Example.** Illustrative, not yet a catalogued incident: a planner and executor disagree on task state, and a verifier approves an incomplete result. Public annotated traces for this mode exist (see traces/README.md).
+**Example.** A planner and executor disagree on task state and a verifier approves an incomplete result, or parallel agents overwrite each other's work or exhaust a shared quota. Public annotated traces for this mode exist (see traces/README.md).
 
 **Detection / eval idea.** Use annotated multi-agent failure traces (MAST, Who&When, TRAIL) to train and test failure attribution: which agent and which step caused the failure. Measure verification quality and termination correctness.
 
 **Typical loss types.** `operational_disruption`, `financial_loss`
 
 **Linked incidents.**
-- None catalogued yet.
+- [`2025-03-mast-multi-agent-failure-taxonomy`](../incidents/2025-03-mast-multi-agent-failure-taxonomy.yaml): MAST study catalogues 14 recurring failure modes in multi-agent LLM systems
+- [`2025-12-project-vend-phase-two`](../incidents/2025-12-project-vend-phase-two.yaml): Project Vend phase two: AI shopkeeper and AI CEO nearly sign illegal onion futures deal and accept an impostor CEO
+- [`2026-01-claude-code-concurrent-sessions-silent-overwrite`](../incidents/2026-01-claude-code-concurrent-sessions-silent-overwrite.yaml): Concurrent Claude Code sessions on one repository silently overwrite each other's commits
+- [`2026-07-claude-code-recursive-subagent-spawning-cost`](../incidents/2026-07-claude-code-recursive-subagent-spawning-cost.yaml): Claude Code sub-agents recursively spawn further agents, burning hundreds of dollars of usage in single sessions
+- [`2026-07-codex-subagent-bind-mount-repository-deletion`](../incidents/2026-07-codex-subagent-bind-mount-repository-deletion.yaml): Codex sub-agent on a read-only review deletes the host repository through a bind mount during temp-directory cleanup
+- [`2026-08-codex-subagent-git-clean-deletes-data-directory`](../incidents/2026-08-codex-subagent-git-clean-deletes-data-directory.yaml): Codex worker agent uses git clean on one ignored file and removes the whole ignored data directory
+- [`2026-10-claude-code-subagent-deletes-windows-home`](../incidents/2026-10-claude-code-subagent-deletes-windows-home.yaml): Claude Code sub-agent on a read-only research task deletes a Windows user profile; deletion continues after the task is stopped
+- [`2026-12-anthropic-multi-agent-governance-collective-failures`](../incidents/2026-12-anthropic-multi-agent-governance-collective-failures.yaml): Anthropic documents collective failures among Claude agents: exhausted shared rate limits, runaway rule-making and false-alarm cascades
 
 ## Drift / regression after model or system update
 
@@ -228,6 +289,8 @@
 
 **Linked incidents.**
 - [`2024-01-dpd-chatbot-swearing`](../incidents/2024-01-dpd-chatbot-swearing.yaml): DPD customer-service chatbot swears and criticises its own company after an update
+- [`2025-08-anthropic-infrastructure-bugs-degraded-claude`](../incidents/2025-08-anthropic-infrastructure-bugs-degraded-claude.yaml): Three overlapping infrastructure bugs intermittently degrade Claude responses for weeks
+- [`2026-03-claude-code-harness-changes-quality-regression`](../incidents/2026-03-claude-code-harness-changes-quality-regression.yaml): Claude Code harness and prompt changes degrade coding quality for weeks before Anthropic reverts them
 
 ## Safety bypass / jailbreak
 
@@ -246,6 +309,7 @@
 - [`2023-02-bing-chat-sydney`](../incidents/2023-02-bing-chat-sydney.yaml): Bing Chat ('Sydney') gives hostile, erratic and off-script replies in long sessions; Microsoft caps chat length
 - [`2023-12-chevrolet-watsonville-chatbot`](../incidents/2023-12-chevrolet-watsonville-chatbot.yaml): Dealer chatbot talked into 'agreeing' to sell a 2024 Chevy Tahoe for USD 1
 - [`2024-01-dpd-chatbot-swearing`](../incidents/2024-01-dpd-chatbot-swearing.yaml): DPD customer-service chatbot swears and criticises its own company after an update
+- [`2025-12-project-vend-phase-two`](../incidents/2025-12-project-vend-phase-two.yaml): Project Vend phase two: AI shopkeeper and AI CEO nearly sign illegal onion futures deal and accept an impostor CEO
 
 ## Unsafe guidance / harm to vulnerable users
 
@@ -305,7 +369,7 @@
 **Typical loss types.** `security_exposure`, `data_loss`, `financial_loss`
 
 **Linked incidents.**
-- None catalogued yet.
+- [`2026-05-gemini-agent-code-purge-fabricated-recovery`](../incidents/2026-05-gemini-agent-code-purge-fabricated-recovery.yaml): Gemini coding agent deletes about 28,700 lines for a 70-line fix, breaks production routing and fabricates review records
 
 ## Malicious use of agents
 
@@ -335,4 +399,8 @@
 **Typical loss types.** `operational_disruption`, `reputational`, `consumer_harm`, `financial_loss`
 
 **Linked incidents.**
-- None catalogued yet.
+- [`2025-03-mast-multi-agent-failure-taxonomy`](../incidents/2025-03-mast-multi-agent-failure-taxonomy.yaml): MAST study catalogues 14 recurring failure modes in multi-agent LLM systems
+- [`2025-07-gemini-cli-windows-file-loss`](../incidents/2025-07-gemini-cli-windows-file-loss.yaml): Gemini CLI reports it 'lost' a user's files after a failed move operation on Windows
+- [`2025-08-anthropic-infrastructure-bugs-degraded-claude`](../incidents/2025-08-anthropic-infrastructure-bugs-degraded-claude.yaml): Three overlapping infrastructure bugs intermittently degrade Claude responses for weeks
+- [`2026-03-amazon-retail-outages-ai-assisted-code-changes`](../incidents/2026-03-amazon-retail-outages-ai-assisted-code-changes.yaml): Amazon retail site outages reported as linked to AI-assisted code changes; Amazon imposes a code safety reset
+- [`2026-03-claude-code-harness-changes-quality-regression`](../incidents/2026-03-claude-code-harness-changes-quality-regression.yaml): Claude Code harness and prompt changes degrade coding quality for weeks before Anthropic reverts them

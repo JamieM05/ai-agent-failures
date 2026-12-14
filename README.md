@@ -74,7 +74,7 @@ For breadth, use this alongside the general trackers: the [AI Incident Database]
 
 ## Status and roadmap
 
-**Now (v0.2):** see the generated statistics in [`incidents/README.md`](incidents/README.md). The 2026-12 update added the `system_type` field, the `research_finding` category, six failure modes (20 in total), the build script and CI, and the candidates list. That update could search the web but could not open source pages, so its new leads were filed as candidates and no new verified incidents were added.
+**Now (v0.2):** see the generated statistics in [`incidents/README.md`](incidents/README.md). The 2026-12 update added the `system_type` field, the `research_finding` category, six failure modes (20 in total), the build script and CI, and the candidates list. That update ran with restricted network access: it could search the web but could open pages only on a few hosts (mainly github.com and anthropic.com). So its new verified entries lean on vendor postmortems, lab publications and first-person GitHub issue reports, many are `verified_single_secondary`, and everything whose sources could not be read was filed as a candidate. Read each entry's `notes` before relying on it.
 
 **Next:**
 - Work through [`candidates/candidates.yaml`](candidates/candidates.yaml): read the sources and promote each lead to a verified entry or drop it.

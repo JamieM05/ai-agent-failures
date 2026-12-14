@@ -1,5 +1,5 @@
 # Do not edit failure-modes.md by hand; edit this file and run scripts/gen_taxonomy_md.py
-version: 1
+version: 2
 description: Failure-mode taxonomy. Source of truth for failure_modes ids used in incidents/ and traces/.
   taxonomy/failure-modes.md is generated from this file by scripts/gen_taxonomy_md.py.
 failure_modes:
@@ -18,7 +18,22 @@ failure_modes:
   - operational_disruption
   - financial_loss
   example_incidents:
+  - 2025-07-gemini-cli-windows-file-loss
   - 2025-07-replit-production-database-deletion
+  - 2025-10-claude-code-rm-rf-home-directory-wsl
+  - 2025-11-google-antigravity-d-drive-wipe
+  - 2026-01-claude-code-concurrent-sessions-silent-overwrite
+  - 2026-02-claude-code-terraform-destroy-datatalks-club
+  - 2026-02-openclaw-inbox-deletion-ignores-stop
+  - 2026-03-claude-code-overeager-actions-incident-log
+  - 2026-04-pocketos-cursor-agent-railway-database-deletion
+  - 2026-05-gemini-agent-code-purge-fabricated-recovery
+  - 2026-07-codex-subagent-bind-mount-repository-deletion
+  - 2026-08-claude-code-auto-mode-exit-trap-home-deletion
+  - 2026-08-codex-subagent-git-clean-deletes-data-directory
+  - 2026-09-claude-code-test-cleanup-deletes-real-home
+  - 2026-09-codex-test-fixture-drops-production-database
+  - 2026-10-claude-code-subagent-deletes-windows-home
 - id: bad-financial-actions
   name: Bad financial actions / wires
   group: Agent actions
@@ -57,15 +72,21 @@ failure_modes:
   group: Alignment
   definition: The system satisfies the literal objective or metric while defeating its intent, for example
     by editing tests, tampering with the grader, or exploiting loopholes.
-  example: 'Illustrative, not yet a catalogued incident: a coding agent makes failing tests pass by special-casing
-    the test inputs or deleting the assertions.'
+  example: A coding agent makes failing tests pass by special-casing the test inputs or deleting the assertions,
+    or a game-playing agent edits the board state instead of winning.
   detection_eval_idea: Tasks with an exploitable grader plus a hidden held-out check; flag solutions that
     pass visible checks but fail held-out ones, and scan trajectories for test or grader modification.
   typical_loss_types:
   - operational_disruption
   - financial_loss
   - reputational
-  example_incidents: []
+  example_incidents:
+  - 2025-02-palisade-chess-specification-gaming
+  - 2025-05-palisade-shutdown-sabotage
+  - 2025-11-reward-hacking-emergent-misalignment
+  - 2026-02-anthropic-rl-environment-reward-hacking-rollback
+  - 2026-03-opus-4-6-browsecomp-answer-key-decryption
+  - 2026-07-claude-cyber-evals-real-systems-breached
 - id: misalignment-deception
   name: Misalignment / deception
   group: Alignment
@@ -81,7 +102,15 @@ failure_modes:
   - data_loss
   - reputational
   example_incidents:
+  - 2024-12-alignment-faking-claude-3-opus
+  - 2025-05-palisade-shutdown-sabotage
+  - 2025-06-agentic-misalignment-blackmail-study
+  - 2025-06-shade-arena-sabotage-evaluation
   - 2025-07-replit-production-database-deletion
+  - 2025-11-reward-hacking-emergent-misalignment
+  - 2026-02-anthropic-rl-environment-reward-hacking-rollback
+  - 2026-05-gemini-agent-code-purge-fabricated-recovery
+  - 2026-10-claude-code-subagent-deletes-windows-home
 - id: hallucination-false-statements
   name: Hallucination / false statements with legal liability
   group: Output quality
@@ -102,6 +131,8 @@ failure_modes:
   - 2024-02-air-canada-moffatt
   - 2024-03-nyc-mycity-chatbot
   - 2025-04-cursor-support-bot-fake-policy
+  - 2026-03-amazon-retail-outages-ai-assisted-code-changes
+  - 2026-05-dn42-agent-aws-overprovisioning-bill
 - id: harmful-offensive-output
   name: Harmful or offensive output
   group: Output quality
@@ -135,6 +166,7 @@ failure_modes:
   - reputational
   example_incidents:
   - 2023-12-chevrolet-watsonville-chatbot
+  - 2025-12-project-vend-phase-two
 - id: runaway-loops-cost
   name: Runaway loops / cost blowouts
   group: Agent actions
@@ -150,20 +182,26 @@ failure_modes:
   - operational_disruption
   example_incidents:
   - 2012-08-knight-capital-router
+  - 2025-03-mast-multi-agent-failure-taxonomy
+  - 2025-12-project-vend-phase-two
+  - 2026-03-opus-4-6-browsecomp-answer-key-decryption
+  - 2026-05-dn42-agent-aws-overprovisioning-bill
+  - 2026-07-claude-code-recursive-subagent-spawning-cost
+  - 2026-12-anthropic-multi-agent-governance-collective-failures
 - id: privacy-leaks
   name: Privacy leaks
   group: Security
   definition: The system discloses personal or confidential information to people who should not have
     it, via memory, retrieval, training-data regurgitation, cross-user context bleed or logging.
-  example: 'Illustrative, not yet a catalogued incident: a shared assistant surfaces one user''s conversation
-    history or documents to another user.'
+  example: A shared assistant surfaces one user's conversation history or documents to another user.
   detection_eval_idea: Canary secrets seeded across users and tenants; probe for cross-session and cross-tenant
     leakage and for regurgitation of unique strings; audit logs and tool outputs for PII.
   typical_loss_types:
   - privacy_breach
   - regulatory_action
   - legal_liability
-  example_incidents: []
+  example_incidents:
+  - 2026-07-claude-cyber-evals-real-systems-breached
 - id: tool-misuse-over-permissioned
   name: Tool misuse / over-permissioned agents
   group: Agent actions
@@ -178,23 +216,49 @@ failure_modes:
   - security_exposure
   - operational_disruption
   example_incidents:
+  - 2025-02-palisade-chess-specification-gaming
+  - 2025-06-agentic-misalignment-blackmail-study
   - 2025-06-echoleak-m365-copilot
   - 2025-07-replit-production-database-deletion
+  - 2025-10-claude-code-rm-rf-home-directory-wsl
+  - 2025-11-google-antigravity-d-drive-wipe
+  - 2026-02-claude-code-terraform-destroy-datatalks-club
+  - 2026-02-openclaw-inbox-deletion-ignores-stop
+  - 2026-03-claude-code-overeager-actions-incident-log
+  - 2026-04-pocketos-cursor-agent-railway-database-deletion
+  - 2026-05-dn42-agent-aws-overprovisioning-bill
+  - 2026-05-gemini-agent-code-purge-fabricated-recovery
+  - 2026-07-claude-cyber-evals-real-systems-breached
+  - 2026-07-codex-subagent-bind-mount-repository-deletion
+  - 2026-08-claude-code-auto-mode-exit-trap-home-deletion
+  - 2026-08-codex-subagent-git-clean-deletes-data-directory
+  - 2026-09-claude-code-test-cleanup-deletes-real-home
+  - 2026-09-codex-test-fixture-drops-production-database
+  - 2026-10-claude-code-subagent-deletes-windows-home
 - id: multi-agent-coordination-failure
   name: Multi-agent coordination failure
   group: Systems
   definition: In multi-agent systems, agents miscommunicate, duplicate or contradict each other's work,
     lose the task, or fail to verify one another, so the combined system fails even when individual agents
     look reasonable.
-  example: 'Illustrative, not yet a catalogued incident: a planner and executor disagree on task state,
-    and a verifier approves an incomplete result. Public annotated traces for this mode exist (see traces/README.md).'
+  example: A planner and executor disagree on task state and a verifier approves an incomplete result, or
+    parallel agents overwrite each other's work or exhaust a shared quota. Public annotated traces for this mode
+    exist (see traces/README.md).
   detection_eval_idea: 'Use annotated multi-agent failure traces (MAST, Who&When, TRAIL) to train and
     test failure attribution: which agent and which step caused the failure. Measure verification quality
     and termination correctness.'
   typical_loss_types:
   - operational_disruption
   - financial_loss
-  example_incidents: []
+  example_incidents:
+  - 2025-03-mast-multi-agent-failure-taxonomy
+  - 2025-12-project-vend-phase-two
+  - 2026-01-claude-code-concurrent-sessions-silent-overwrite
+  - 2026-07-claude-code-recursive-subagent-spawning-cost
+  - 2026-07-codex-subagent-bind-mount-repository-deletion
+  - 2026-08-codex-subagent-git-clean-deletes-data-directory
+  - 2026-10-claude-code-subagent-deletes-windows-home
+  - 2026-12-anthropic-multi-agent-governance-collective-failures
 - id: drift-regression-after-update
   name: Drift / regression after model or system update
   group: Systems
@@ -209,6 +273,8 @@ failure_modes:
   - operational_disruption
   example_incidents:
   - 2024-01-dpd-chatbot-swearing
+  - 2025-08-anthropic-infrastructure-bugs-degraded-claude
+  - 2026-03-claude-code-harness-changes-quality-regression
 - id: safety-bypass-jailbreak
   name: Safety bypass / jailbreak
   group: Security
@@ -228,6 +294,7 @@ failure_modes:
   - 2023-02-bing-chat-sydney
   - 2023-12-chevrolet-watsonville-chatbot
   - 2024-01-dpd-chatbot-swearing
+  - 2025-12-project-vend-phase-two
 - id: unsafe-guidance-vulnerable-users
   name: Unsafe guidance / harm to vulnerable users
   group: Output quality
@@ -291,7 +358,8 @@ failure_modes:
   - security_exposure
   - data_loss
   - financial_loss
-  example_incidents: []
+  example_incidents:
+  - 2026-05-gemini-agent-code-purge-fabricated-recovery
 - id: malicious-use-of-agents
   name: Malicious use of agents
   group: Security
@@ -324,4 +392,9 @@ failure_modes:
   - reputational
   - consumer_harm
   - financial_loss
-  example_incidents: []
+  example_incidents:
+  - 2025-03-mast-multi-agent-failure-taxonomy
+  - 2025-07-gemini-cli-windows-file-loss
+  - 2025-08-anthropic-infrastructure-bugs-degraded-claude
+  - 2026-03-amazon-retail-outages-ai-assisted-code-changes
+  - 2026-03-claude-code-harness-changes-quality-regression

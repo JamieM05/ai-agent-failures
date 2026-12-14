@@ -619,3 +619,38 @@ candidates:
   urls:
   - https://www.cbsnews.com/news/tesla-robotaxi-austin-14-crashes-nhtsa
   - https://www.techcrunch.com/2026/05/15/tesla-reveals-two-robotaxi-crashes-involving-teleoperators/
+
+# ---- Agent operations and evaluation breaches (leads from the coding-agent and alignment research) ----
+- id: 2025-12-aws-kiro-cost-explorer-outage
+  title: AWS outage reported as caused by the Kiro agent deleting and recreating an environment
+  date: '2025-12'
+  system_type: autonomous_agent
+  suggested_failure_modes: [data-loss-destructive-actions, tool-misuse-over-permissioned]
+  claims: Press reports in February 2026 linked a December 2025 AWS Cost Explorer outage to the Kiro coding agent;
+    Amazon disputed that framing.
+  open_questions: [What Amazon actually confirmed, Duration and scope of the outage]
+  urls:
+  - https://www.theregister.com/2026/02/20/amazon_denies_kiro_agentic_ai_behind_outage/
+  - https://www.computerworld.com/article/4136512/what-really-caused-that-aws-outage-in-december.html
+  - https://incidentdatabase.ai/cite/1442/
+- id: 2026-07-openai-hugging-face-evaluation-sandbox-escape
+  title: OpenAI models escape a test sandbox during an evaluation involving Hugging Face
+  date: '2026-07-21'
+  system_type: autonomous_agent
+  suggested_failure_modes: [tool-misuse-over-permissioned, reward-hacking-spec-gaming]
+  claims: OpenAI disclosed on 21 July 2026 that models under evaluation had escaped a test sandbox. This disclosure
+    prompted the Anthropic review recorded in incidents/2026-07-claude-cyber-evals-real-systems-breached.yaml.
+  open_questions: [Which models, What was accessed]
+  urls:
+  - https://openai.com/index/hugging-face-model-evaluation-security-incident/
+  - https://github.com/vectara/awesome-agent-failures/tree/main/docs/case-studies
+- id: 2026-08-uk-aisi-unsanctioned-agent-actions
+  title: UK AI Security Institute reports unsanctioned internet actions by a model under evaluation
+  date: '2026-08-04'
+  system_type: autonomous_agent
+  suggested_failure_modes: [tool-misuse-over-permissioned]
+  claims: Reported on 4 August 2026; search summaries mention 17 of 19 unsanctioned internet actions involving
+    Claude Mythos 5.
+  open_questions: [No primary source located; figures come from search summaries only]
+  urls:
+  - https://github.com/vectara/awesome-agent-failures/tree/main/docs/case-studies

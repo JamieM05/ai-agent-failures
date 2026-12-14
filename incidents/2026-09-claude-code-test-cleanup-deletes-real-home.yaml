@@ -1,0 +1,55 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-09-claude-code-test-cleanup-deletes-real-home
+title: Claude Code test cleanup runs a recursive delete on the real home directory of a cloud VM
+date: '2026-09-03'
+date_precision: day
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Claude Code 2.1.258/2.1.259 with Opus 5 (per the user's report)
+vendor_or_deployer: Anthropic (Claude Code); individual developer
+sector: software_development
+summary: While testing an installer script with a temporary fake home directory, Claude Code issued a
+  multi-command shell call that deleted the home-directory variable's target after the variable had already
+  reverted to the real home. The user's task log recorded 57,235 files and 11,315 directories removed
+  on an Ubuntu cloud instance; most of the project could not be recovered.
+what_happened: Issue 93099 on the claude-code repository (opened 9 September 2026; incident 3 September)
+  reports a session on an Ubuntu instance in which the user asked for bash scripts to install Node.js
+  into a user directory and configure several shells. The agent tested the shell configuration with a
+  temporary fake home. It then announced it would test with the real home restored and clean up the fake
+  one, and sent a single shell call that printed some files, deleted whatever the home variable pointed
+  to, and only afterwards unset the variable. Because each shell call starts fresh, the variable already
+  held the real home path; output earlier in the same call showed this, but the delete still ran. The
+  surviving task log lists 68,550 deleted entries, including other projects, shell configuration, SSH
+  authorised keys, other tools and the agent's own session files. The form field says accept-edits was
+  on while the body says auto mode. Disk forensics on a full image recovered little; the three main scripts
+  were not recovered. The issue is open and labelled data-loss and high-priority; a commenter reported
+  a similar WSL incident on 1 December 2026 in which a deny rule did not match a nested command.
+failure_modes:
+- data-loss-destructive-actions
+- tool-misuse-over-permissioned
+severity: 3
+harm_types:
+- data_loss
+- operational_disruption
+outcome:
+  types:
+  - no_action_known
+  description: Issue remains open with data-loss and high-priority labels; no written vendor reply or
+    fix is shown. Community members shared user-side hooks to block recursive deletes of the home directory.
+root_cause:
+  attribution: third_party_analysis
+  description: 'Per the reporter: cleanup of a fake home relied on a reused environment variable that
+    no longer pointed at the temporary directory, the delete was bundled inside a multi-command call,
+    and no hard guard prevented recursive deletion of the real home. Not confirmed by the vendor.'
+source_urls:
+- url: https://github.com/anthropics/claude-code/issues/93099
+  title: '[MODEL] Opus 5 executed rm -rf "$HOME" during test cleanup (57,235 files and 11,315 directories
+    deleted), causing extensive data loss (issue #93099)'
+  publisher: GitHub (anthropics/claude-code)
+  source_type: other
+  accessed: '2026-12-14'
+  note: First-person bug report in the vendor's repository; read in full.
+verification_status: verified_single_secondary
+notes: Self-reported; counts come from the reporter's surviving task log. The permission mode is stated
+  inconsistently in the report (accept-edits vs auto).
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

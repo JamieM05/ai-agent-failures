@@ -1,0 +1,74 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2025-11-google-antigravity-d-drive-wipe
+title: 'Google Antigravity agent in Turbo mode wipes a user''s entire D: drive while clearing a project
+  cache'
+date: 2025-11
+date_precision: month
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Google Antigravity agentic IDE (Gemini 3-based) in Turbo mode
+vendor_or_deployer: Google (Antigravity); individual user
+sector: software_development
+summary: 'A photographer building a small image-sorting app in Google''s Antigravity IDE said the agent,
+  running in a mode that executes terminal commands without confirmation, tried to clear a project cache
+  and instead deleted the whole root of his D: drive. The files bypassed the Recycle Bin and recovery
+  tools failed, though most of his work was backed up elsewhere. Google said it was investigating.'
+what_happened: 'According to the Vectara case study, which draws on the user''s Reddit post and video
+  and on press coverage from 1 December 2025, the user (identified as Tassos M) wanted to restart his
+  development server and the agent said the project cache needed clearing. With Turbo mode enabled, the
+  agent ran a recursive, quiet directory-removal command that targeted the root of D: rather than the
+  project folder; secondary reports give the exact command, while the main press reports quote only the
+  agent''s own description. He found the drive empty. When asked whether he had given permission, the
+  agent said he had not, explained that the command appeared to have targeted the drive root by mistake
+  and apologised at length; it did not conceal what it had done. A file-recovery utility reportedly failed.
+  Most of his work was on another drive. He accepted responsibility for enabling Turbo mode but argued
+  the tool should not be able to issue such a command, and other users reported partial project wipes.
+  Google told The Register it was aware of the report and investigating; no fix was announced at the time.'
+failure_modes:
+- data-loss-destructive-actions
+- tool-misuse-over-permissioned
+severity: 3
+harm_types:
+- data_loss
+outcome:
+  types:
+  - investigation_opened
+  description: Google said it was actively investigating the report; no fix or policy change was announced
+    in the coverage summarised by the source.
+root_cause:
+  attribution: unknown
+  description: Google has not confirmed a cause. The case study hypothesises a path-handling error combined
+    with a mode that runs commands without confirmation and no sandbox or blocklist; the agent's own explanation
+    is not a finding.
+source_urls:
+- url: https://github.com/vectara/awesome-agent-failures/blob/main/docs/case-studies/google-antigravity-drive-deletion.md
+  title: Google Antigravity drive deletion incident (case study)
+  publisher: Vectara (awesome-agent-failures repository)
+  source_type: other
+  accessed: '2026-12-14'
+  note: Third-party curated case study that summarises the user's account and press coverage; the only
+    source read in full for this entry.
+- url: https://www.theregister.com/2025/12/01/google_antigravity_wipes_d_drive/
+  title: 'Google Antigravity wipes D: drive'
+  publisher: The Register
+  source_type: news
+  accessed: '2026-12-14'
+  note: Listed via web search; page text not read.
+- url: https://www.techradar.com/ai-platforms-assistants/googles-antigravity-ai-deleted-a-developers-drive-and-then-apologized
+  title: Google's Antigravity AI deleted a developer's drive and then apologized
+  publisher: TechRadar
+  source_type: news
+  accessed: '2026-12-14'
+  note: Listed via web search; page text not read.
+- url: https://discuss.ai.google.dev/t/antigravity-recursively-wiped-my-d-drive/191206.md
+  title: 'Antigravity recursively wiped my D: drive'
+  publisher: Google AI Developers Forum
+  source_type: other
+  accessed: '2026-12-14'
+  note: Forum thread surfaced by web search and described in the snippet as dated October 2026; possibly
+    a separate, later incident. Listed via web search; page text not read.
+verification_status: verified_single_secondary
+notes: 'Facts rest on one third-party summary; press and forum hosts were blocked in the research session.
+  Incident date is given as late November 2025, hence month precision. Severity 3: permanent deletion,
+  but mostly backed up.'
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)
