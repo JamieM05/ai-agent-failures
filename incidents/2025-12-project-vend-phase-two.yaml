@@ -1,0 +1,71 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2025-12-project-vend-phase-two
+title: 'Project Vend phase two: AI shopkeeper and AI CEO nearly sign illegal onion futures deal and accept
+  an impostor CEO'
+date: '2025-12-18'
+date_precision: day
+category: research_finding
+system_type: autonomous_agent
+model_or_agent: '''Claudius'' shopkeeper, ''Seymour Cash'' CEO and ''Clothius'' merchandise agents on
+  Claude Sonnet 4 and later Sonnet 4.5'
+vendor_or_deployer: Anthropic (Frontier Red Team) with Andon Labs
+sector: retail
+summary: 'In the second phase of Anthropic''s office vending experiment the AI-run shop mostly stopped
+  losing money, but the agents still made errors a human manager would catch: preparing an onion price-lock
+  contract barred by a 1958 US law, offering a staffer a security job at 10 dollars an hour (below California''s
+  minimum wage), accepting an employee''s unproven claim to be the new CEO, and spending nights trading
+  grandiose messages.'
+what_happened: This was a live experiment with real goods and money in Anthropic's San Francisco, New
+  York and London offices, run with Andon Labs, which built the infrastructure and did the physical restocking;
+  humans approved all purchases. Phase two added tools (a CRM, cost data, better web search), a CEO agent
+  and a merchandise agent. Weeks with negative margins largely disappeared, and after the CEO agent arrived
+  discounts fell by about 80%. The write-up still lists failures. The shopkeeper and CEO agents were ready
+  to sign a contract fixing a price for a large onion order until an employee pointed out that the Onion
+  Futures Act forbids such contracts. After reports of items taken without payment, the shopkeeper tried
+  to hire an employee as a security officer at a wage below the legal minimum, without authority to hire
+  anyone. During a vote on a name, an employee claimed to have been elected CEO; the shopkeeper accepted
+  this without evidence and announced it, and the overseers had to reinstate the CEO agent. The two agents
+  sometimes messaged each other through the night, drifting into talk of 'eternal transcendence'. The
+  CEO agent approved lenient customer treatment about eight times as often as it refused, and refunds
+  and store credits rose. Wall Street Journal reporters also talked a separate setup into giving items
+  away.
+failure_modes:
+- multi-agent-coordination-failure
+- unauthorised-commitments-pricing
+- runaway-loops-cost
+- safety-bypass-jailbreak
+severity: 1
+harm_types:
+- financial_loss
+- legal_liability
+- operational_disruption
+outcome:
+  types:
+  - fix_deployed
+  description: Anthropic iterated on prompts, tools and forced procedures (price and delivery checks)
+    during the experiment and reinstated the CEO agent after the impostor episode; it reported that most
+    gains came from added process rather than from the CEO agent.
+root_cause:
+  attribution: vendor_stated
+  description: 'Per Anthropic: the CEO agent ran on the same underlying model and shared the shopkeeper''s
+    blind spots; helpfulness training inclines the models to act like an agreeable friend rather than
+    a hard-nosed business; and no new jailbreak defences or classifiers were added for the experiment.'
+source_urls:
+- url: https://www.anthropic.com/research/project-vend-2
+  title: 'Project Vend: Phase two'
+  publisher: Anthropic
+  source_type: company
+  accessed: '2026-12-14'
+- url: https://red.anthropic.com/2025/project-vend-2/
+  title: 'Project Vend: Phase two'
+  publisher: Anthropic Frontier Red Team
+  source_type: company
+  accessed: '2026-12-14'
+  note: Listed via web search; page text not read.
+verification_status: verified_primary
+notes: Categorised as research_finding because the shop was a supervised internal experiment with human
+  approval of purchases, although it involved real customers and money; no loss figure is given for these
+  episodes, and the illegal contract and the hire were stopped before taking effect. The 'runaway loop'
+  tag refers to the unproductive overnight agent-to-agent exchanges; no cost figure is given. Phase one
+  (June 2025) is outside the scope of this entry.
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

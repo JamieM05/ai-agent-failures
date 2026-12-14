@@ -3,7 +3,7 @@
 - [`incident.schema.json`](incident.schema.json): JSON Schema (draft 2020-12) for files in `incidents/*.yaml`.
 - [`trace.schema.json`](trace.schema.json): JSON Schema for one line of a trace `.jsonl` file (see [`../traces/README.md`](../traces/README.md)).
 
-`scripts/validate.py` checks these schemas plus extra rules the schema cannot express (id equals file name, date precision, failure-mode ids exist in the taxonomy, taxonomy and incident links agree, source-count rules).
+`scripts/validate.py` checks these schemas plus extra rules the schema cannot express (id equals file name, date precision, failure-mode ids exist in the taxonomy, taxonomy and incident links agree, source-count rules, severity cap for research findings).
 
 ## Incident fields
 
@@ -12,13 +12,14 @@
 | `id` | yes | `YYYY-MM-slug`; equals file name |
 | `title` | yes | headline |
 | `date`, `date_precision` | yes | `YYYY`, `YYYY-MM` or `YYYY-MM-DD`, matched by `year`/`month`/`day`. Use the incident date, or first public report if the incident date is unknown |
-| `category` | yes | `ai_incident`, `precedent_ml`, `precedent_non_ai` |
+| `category` | yes | `ai_incident` (failed in deployment or real use), `research_finding` (behaviour documented in a controlled evaluation, red-team or lab experiment), `precedent_ml`, `precedent_non_ai` |
+| `system_type` | yes | how agentic the system was, see below |
 | `model_or_agent`, `vendor_or_deployer`, `sector` | yes | `sector` is a free-form snake_case label |
 | `summary` | yes | 1-3 sentences, our own words |
 | `what_happened` | yes | factual narrative, our own words |
 | `failure_modes[]` | yes | taxonomy ids |
 | `severity` | yes | 1-5, see below |
-| `harm_types[]` | yes | financial_loss, data_loss, privacy_breach, security_exposure, reputational, legal_liability, regulatory_action, consumer_harm, physical_safety, market_disruption, operational_disruption, misinformation |
+| `harm_types[]` | yes | financial_loss, data_loss, privacy_breach, security_exposure, reputational, legal_liability, regulatory_action, consumer_harm, physical_safety, psychological_harm, discrimination, market_disruption, operational_disruption, misinformation |
 | `loss_estimate` | no | `amount`, `currency` (ISO 4217), `basis`, `confidence` (high / medium / low) |
 | `outcome` | yes | `types[]` (enum) and `description` |
 | `root_cause` | yes | `attribution` (`court_or_regulator_finding`, `vendor_stated`, `third_party_analysis`, `unknown`) and `description` |
@@ -27,9 +28,22 @@
 | `notes` | no | caveats and context |
 | `contributor` | yes | who added it |
 
+### System type
+
+`system_type` lets you separate true agent failures from chatbot and model failures. Pick the most agentic description the sources support.
+
+| value | meaning |
+|---|---|
+| `chatbot` | Text or voice in, text or voice out. No tools, no actions. |
+| `tool_using_assistant` | An LLM with retrieval, tools or data access that acts within a user's turn (enterprise copilots, search assistants). |
+| `autonomous_agent` | Plans and takes multi-step actions with real side effects (coding agents, browser agents, autonomous bots). |
+| `embodied_autonomous_system` | Vehicles and robots. |
+| `ml_model` | Predictive, classifier or generative model with no agent loop. |
+| `conventional_software` | Not AI; only used with `precedent_non_ai`. |
+
 ### Severity scale (1-5)
 
-Severity rates the **realised or officially established impact** of the incident, not the worst case that could have happened. For a vulnerability disclosed with no known exploitation, cap at 3.
+Severity rates the **realised or officially established impact** of the incident, not the worst case that could have happened. For a vulnerability disclosed with no known exploitation, and for every `research_finding`, cap at 3. For an undecided lawsuit, rate the harm that is not in dispute (for example a death) and say in `notes` that causation is alleged, not established.
 
 | level | label | meaning |
 |---|---|---|

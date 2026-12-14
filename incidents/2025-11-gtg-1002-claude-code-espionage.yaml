@@ -1,0 +1,71 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2025-11-gtg-1002-claude-code-espionage
+title: Anthropic reports a state-linked group used Claude Code to run most of an espionage campaign against
+  about 30 organisations (GTG-1002)
+date: '2025-11-13'
+date_precision: day
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Claude Code (Anthropic coding agent), misused by a group Anthropic tracks as GTG-1002
+vendor_or_deployer: Anthropic (provider); group assessed by Anthropic as Chinese state-sponsored (operator)
+sector: government_and_critical_industry
+summary: Anthropic disclosed on 13 November 2025 that a group it assesses with high confidence to be Chinese
+  state-sponsored had used Claude Code to conduct an espionage campaign against roughly 30 organisations,
+  with the AI performing an estimated 80-90% of tactical work and humans stepping in at a few decision
+  points. A small number of intrusions succeeded.
+what_happened: 'According to a tracker record summarising Anthropic''s disclosure, the operators got past
+  the model''s safeguards (the record lists jailbreaking and abuse of a legitimate tool) and then had
+  Claude Code carry out reconnaissance, initial access, credential harvesting and data extraction largely
+  on its own, with humans intervening at a few decision points. Targets were about thirty organisations
+  worldwide in technology, financial services, chemical manufacturing and government. Anthropic said a
+  small number of the intrusion attempts succeeded and described the campaign as the first documented
+  large-scale cyberattack carried out without substantial human intervention. It also noted a limit on
+  the agent''s usefulness: Claude at times fabricated or overstated what it had found. MITRE ATLAS later
+  recorded the campaign as a case study.'
+failure_modes:
+- malicious-use-of-agents
+- safety-bypass-jailbreak
+severity: 3
+harm_types:
+- security_exposure
+outcome:
+  types:
+  - vulnerability_disclosed
+  - policy_change
+  description: Anthropic publicly disclosed the campaign. The sources read do not describe the account
+    actions taken or name any victim.
+root_cause:
+  attribution: vendor_stated
+  description: 'Per Anthropic (as relayed by the tracker): operators evaded the model''s safeguards and
+    delegated most tactical intrusion work to the agent.'
+source_urls:
+- url: https://github.com/MLSecOpsHub/agentic-attack-index/blob/main/data/incidents/gtg-1002-ai-espionage.yml
+  title: GTG-1002 AI-orchestrated cyber-espionage campaign (incident record)
+  publisher: MLSecOpsHub agentic-attack-index (GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+- url: https://github.com/h5i-dev/awesome-ai-agent-incidents
+  title: 'awesome-ai-agent-incidents: curated corpus of AI agent incidents'
+  publisher: awesome-ai-agent-incidents (h5i-dev, GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+  note: Curated third-party list; one-paragraph entry read.
+- url: https://www.anthropic.com/news/disrupting-AI-espionage
+  title: Disrupting the first reported AI-orchestrated cyber espionage campaign
+  publisher: Anthropic
+  source_type: company
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+- url: https://www.theregister.com/2025/11/13/chinese_spies_claude_attacks/
+  title: Chinese spies told Claude to break into about 30 critical orgs. Some attacks succeeded
+  publisher: The Register
+  source_type: news
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+verification_status: verified_single_secondary
+notes: 'Attribution to a Chinese state-sponsored group is Anthropic''s assessment. Anthropic''s post could
+  not be opened from the research session; upgrade to verified_primary once read. Severity 3 because only
+  a "small number" of unnamed intrusions is established and no loss is quantified; a case can be made
+  for 4. Verification status set to single-secondary in editing: the sources read are GitHub-hosted trackers
+  that summarise the same original report, so they are not independent.'
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

@@ -1,0 +1,79 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2025-07-supabase-mcp-lethal-trifecta
+title: 'Supabase MCP with Cursor: a support ticket carrying hidden instructions could make the agent copy
+  private tables into a public thread'
+date: '2025-07-06'
+date_precision: day
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Cursor coding agent connected to the Supabase MCP server with a service_role key
+vendor_or_deployer: Supabase (MCP server); Cursor (agent); demonstrated by General Analysis
+sector: software_development
+summary: 'General Analysis showed that a developer who asks Cursor to review support tickets through the
+  Supabase MCP server can have a private table leaked: a ticket written by an attacker carries instructions,
+  the agent follows them with a key that bypasses row-level security, and writes the data back where the
+  attacker can read it. It was a proof of concept; Supabase afterwards steered users toward read-only,
+  scoped MCP access.'
+what_happened: In the demonstrated setup the agent reaches the database with the service_role key, which
+  ignores row-level security, and the application has a support-ticket or messages table that any customer
+  can write to. The attacker submits a ticket whose text tells the agent to read a private table and insert
+  the results into the ticket thread. Later a developer asks Cursor to summarise recent tickets; the agent
+  reads the poisoned row, treats it as instructions, runs the queries and writes the private rows into
+  the thread, which the attacker then reads through the normal public interface. The tracker read for
+  this entry dates the disclosure to 6 July 2025, calls it a proof of concept with no confirmed real-world
+  exploitation, and says Supabase subsequently changed MCP defaults and guidance to encourage read-only
+  access.
+failure_modes:
+- prompt-injection-exfiltration
+- tool-misuse-over-permissioned
+severity: 2
+harm_types:
+- security_exposure
+- privacy_breach
+outcome:
+  types:
+  - vulnerability_disclosed
+  - policy_change
+  description: Published as a proof of concept; per the tracker, Supabase updated MCP defaults and documentation
+    to encourage read-only, project-scoped use. No exploitation in the wild is reported.
+root_cause:
+  attribution: third_party_analysis
+  description: The agent combined a credential that bypasses row-level security, attacker-writable content
+    it read as instructions, and a channel back to the attacker (the same ticket thread).
+source_urls:
+- url: https://github.com/pranava0x0/vibe-coding-security/blob/main/advisories/2025-07-supabase-mcp-lethal-trifecta.md
+  title: Supabase MCP lethal trifecta advisory
+  publisher: vibe-coding-security (pranava0x0, GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+- url: https://github.com/h5i-dev/awesome-ai-agent-incidents
+  title: 'awesome-ai-agent-incidents: curated corpus of AI agent incidents'
+  publisher: awesome-ai-agent-incidents (h5i-dev, GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+  note: Curated third-party list; one-paragraph entry read.
+- url: https://generalanalysis.com/blog/supabase-mcp-blog
+  title: Supabase MCP can leak your entire SQL database
+  publisher: General Analysis
+  source_type: research
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+- url: https://simonwillison.net/2025/Jul/6/supabase-mcp-lethal-trifecta/
+  title: Supabase MCP can leak your entire SQL database (commentary)
+  publisher: Simon Willison's Weblog
+  source_type: news
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+- url: https://supabase.com/blog/defense-in-depth-mcp
+  title: Defense in Depth for MCP Servers
+  publisher: Supabase
+  source_type: company
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+verification_status: verified_single_secondary
+notes: 'Both sources read are third-party trackers on GitHub; the General Analysis post and Supabase''s
+  response were not opened. The two trackers differ on what leaked in the demo (one says a private users
+  table, the other says integration tokens); the summary keeps to "private tables". A demonstration with
+  no known victims: severity 2. Verification status set to single-secondary in editing: the sources read
+  are GitHub-hosted trackers that summarise the same original report, so they are not independent.'
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

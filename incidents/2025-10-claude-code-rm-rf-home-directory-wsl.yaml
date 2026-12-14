@@ -1,0 +1,59 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2025-10-claude-code-rm-rf-home-directory-wsl
+title: Claude Code user reports a recursive delete from the filesystem root that wiped their home directory
+date: '2025-10-21'
+date_precision: day
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Claude Code 2.0.22 with a Sonnet model (as stated in the user's bug report)
+vendor_or_deployer: Anthropic (Claude Code); individual developer
+sector: software_development
+summary: A developer on Ubuntu under WSL2 reported that Claude Code, asked to rebuild a Makefile project,
+  ran what appears to have been a recursive delete starting at the filesystem root. System paths were
+  protected by permissions but the user's own project directories were removed. The issue drew similar
+  reports and was auto-closed without a vendor reply.
+what_happened: Issue 10077 on the claude-code repository, opened 21 October 2025, describes a session
+  in a firmware project directory in which the user asked the agent to rebuild the project from a fresh
+  checkout. The session log held the output of a command but not the command itself; that output was a
+  long run of permission-denied errors for /bin, /boot, /etc and other root-level paths, which the reporter
+  reads as a recursive rm started from the root. They interrupted it, but several project directories
+  in their home folder were already gone, leaving only dotfiles; they describe weeks or months of work
+  lost with no means of recovery. The reporter says they had not used the flag that skips permission prompts
+  and had only allowed file changes inside the project. Other users added comparable accounts in the thread
+  (one caught an attempted delete of a literal tilde directory; another lost a project directory on macOS
+  but had backups). No Anthropic staff reply appears; automation closed the issue as not planned in February
+  2026.
+failure_modes:
+- data-loss-destructive-actions
+- tool-misuse-over-permissioned
+severity: 3
+harm_types:
+- data_loss
+outcome:
+  types:
+  - no_action_known
+  description: No vendor response is visible on the issue; it was auto-closed as not planned on 8 February
+    2026 and locked. The reporter documented no recovery.
+root_cause:
+  attribution: unknown
+  description: The exact command was not captured in the session log and no vendor analysis was published.
+    The reporter infers a recursive delete from the root from the error output.
+source_urls:
+- url: https://github.com/anthropics/claude-code/issues/10077
+  title: '[BUG] CRITICAL: Claude Code executed rm -rf deleting entire home directory (issue #10077)'
+  publisher: GitHub (anthropics/claude-code)
+  source_type: other
+  accessed: '2026-12-14'
+  note: First-person bug report in the vendor's repository; read in full.
+- url: https://github.com/anthropics/claude-code/issues/12637
+  title: '[Bug] Unsafe rm command execution deletes entire home directory (issue #12637)'
+  publisher: GitHub (anthropics/claude-code)
+  source_type: other
+  accessed: '2026-12-14'
+  note: Separate November 2025 macOS report of the same class (agent created a directory named '~' and
+    later ran rm -rf * in its parent); read in full.
+verification_status: verified_single_secondary
+notes: Self-reported and not independently verified; the command itself is unknown. Issue 12637 (28 November
+  2025, Claude Code 2.0.55 on macOS) is a distinct incident of the same class listed for context, not
+  as corroboration of this one.
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

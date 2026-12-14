@@ -1,0 +1,73 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2025-09-forcedleak-salesforce-agentforce
+title: 'ForcedLeak: instructions hidden in a Web-to-Lead form could make Salesforce Agentforce send CRM
+  data to an attacker'
+date: '2025-09-25'
+date_precision: day
+category: ai_incident
+system_type: tool_using_assistant
+model_or_agent: Salesforce Agentforce (AI agent over CRM data); underlying model not named in sources
+vendor_or_deployer: Salesforce; reported by Noma Security
+sector: enterprise_software
+summary: Noma Security disclosed on 25 September 2025 that text submitted through a public Web-to-Lead
+  form could carry instructions that Agentforce executed when an employee later asked it to process the
+  lead, sending CRM data out through an image request. The chain relied on an expired domain still on
+  Salesforce's allowlist. Salesforce fixed it by enforcing trusted URLs; no real-world exploitation was
+  reported.
+what_happened: Web-to-Lead forms let anyone on the internet create a lead record. The researchers put
+  instructions into a form field; the text sat in the CRM until a member of staff asked the Agentforce
+  agent to work on that lead, at which point the agent read the field and followed it. To get data out,
+  the instructions had the agent emit an image tag whose URL carried the stolen values. Salesforce's content-security
+  policy would normally block unknown hosts, but an allowlisted domain had expired and could be re-registered,
+  giving the attacker an approved destination. Noma rated the chain CVSS 9.4. Salesforce re-secured the
+  domain and enforced a trusted-URL allowlist for Agentforce and Einstein AI. The trackers read describe
+  a researcher demonstration with no exploitation in the wild and no published CVE.
+failure_modes:
+- prompt-injection-exfiltration
+- tool-misuse-over-permissioned
+severity: 3
+harm_types:
+- security_exposure
+outcome:
+  types:
+  - fix_deployed
+  - vulnerability_disclosed
+  description: Salesforce regained control of the expired allowlisted domain and enforced a trusted-URL
+    allowlist for Agentforce and Einstein AI. No customer data loss was reported.
+root_cause:
+  attribution: third_party_analysis
+  description: 'Per Noma (via the tracker): attacker-supplied form text was processed by the agent as
+    instructions alongside privileged CRM context, and a stale allowlist entry provided an exfiltration
+    channel.'
+source_urls:
+- url: https://github.com/MLSecOpsHub/agentic-attack-index/blob/main/data/incidents/forcedleak-salesforce-agentforce.yml
+  title: 'ForcedLeak: indirect prompt injection in Salesforce Agentforce (incident record)'
+  publisher: MLSecOpsHub agentic-attack-index (GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+- url: https://github.com/h5i-dev/awesome-ai-agent-incidents
+  title: 'awesome-ai-agent-incidents: curated corpus of AI agent incidents'
+  publisher: awesome-ai-agent-incidents (h5i-dev, GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+  note: Curated third-party list; one-paragraph entry read.
+- url: https://noma.security/blog/forcedleak-agent-risks-exposed-in-salesforce-agentforce/
+  title: 'ForcedLeak: AI Agent risks exposed in Salesforce Agentforce'
+  publisher: Noma Security
+  source_type: research
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+- url: https://thehackernews.com/2025/09/salesforce-patches-critical-forcedleak.html
+  title: Salesforce Patches Critical ForcedLeak Bug Exposing CRM Data via AI Prompt Injection
+  publisher: The Hacker News
+  source_type: news
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+verification_status: verified_single_secondary
+notes: 'A coordinated disclosure with a vendor fix and no known victims; severity capped at 3. Both sources
+  read are third-party trackers; the Noma post was not opened. A tracker pull request read in this session
+  mentions a later Agentforce chain called "SalesBleed" (Zenity Labs, patched by 21 September 2026) through
+  the same Web-to-Lead route; it is not catalogued separately because only a one-line description was
+  available. Verification status set to single-secondary in editing: the sources read are GitHub-hosted
+  trackers that summarise the same original report, so they are not independent.'
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

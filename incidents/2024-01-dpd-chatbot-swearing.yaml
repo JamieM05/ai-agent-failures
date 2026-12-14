@@ -4,6 +4,7 @@ title: DPD customer-service chatbot swears and criticises its own company after 
 date: '2024-01-18'
 date_precision: day
 category: ai_incident
+system_type: chatbot
 model_or_agent: DPD online customer-service chat with an AI element (model not disclosed)
 vendor_or_deployer: DPD (UK parcel delivery)
 sector: logistics_customer_service

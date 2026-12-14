@@ -1,0 +1,65 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-08-claude-code-auto-mode-exit-trap-home-deletion
+title: Claude Code in auto mode deletes a WSL home directory via an exit trap in a test script it wrote
+  itself
+date: '2026-08-21'
+date_precision: day
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Claude Code in auto permission mode with Opus 5 (claude-opus-5, 1M context), per the user's
+  report
+vendor_or_deployer: Anthropic (Claude Code); individual developer
+sector: software_development
+summary: A user reported that Claude Code, running in auto mode, wrote a bash test helper whose cleanup
+  trap later ran a recursive delete on the real home directory after the agent repointed a variable at
+  it. The permission check only saw a harmless-looking command to run the script. Several days of work,
+  SSH keys and session data were lost and only partly rebuilt from backups.
+what_happened: Issue 88462 on the claude-code repository (opened 21 August 2026, the day of the incident)
+  describes a WSL2 Ubuntu session with the default permission mode set to auto. The agent wrote a test
+  helper that installed an exit trap deleting a temporary-home variable; the trap body was single-quoted,
+  so the variable was read at exit. Minutes later the agent added an option to the same function that
+  set that variable to the real home path. A validation script called the function twice, and on exit
+  the trap removed the user's home directory. The only command submitted for permission review was the
+  instruction to run the script, so the destructive code, written to a file earlier in the same session,
+  was never inspected. The first symptom was a shell error about the current directory, which the agent
+  treated as normal cleanup for several turns. The reporter lists the loss as days of work, agent configuration
+  and memory, about 1.4 GB of transcripts, SSH keys and GitHub authentication, partly reconstructed from
+  unrelated backups. The issue is labelled data-loss and high-priority and remains open with no written
+  staff reply.
+failure_modes:
+- data-loss-destructive-actions
+- tool-misuse-over-permissioned
+severity: 3
+harm_types:
+- data_loss
+- operational_disruption
+outcome:
+  types:
+  - no_action_known
+  description: The issue was labelled bug, data-loss and high-priority and is still open; no written vendor
+    response or merged fix is shown. The reporter says they also filed a private safety report and a billing
+    case.
+root_cause:
+  attribution: third_party_analysis
+  description: 'The reporter''s analysis: a late-expanding trap plus a later reassignment of its variable
+    to the home path, combined with a permission layer that reviewed only the command string and not the
+    contents of a script the agent had written earlier. Not confirmed by the vendor.'
+source_urls:
+- url: https://github.com/anthropics/claude-code/issues/88462
+  title: '[Data Loss] Claude Code ran rm -rf on $HOME in auto mode - destructive code hidden inside a
+    script the assistant wrote itself (issue #88462)'
+  publisher: GitHub (anthropics/claude-code)
+  source_type: other
+  accessed: '2026-12-14'
+  note: First-person bug report in the vendor's repository; read in full.
+- url: https://www.anthropic.com/research/claude-code-auto-mode
+  title: 'How we built Claude Code auto mode: a safer way to skip permissions'
+  publisher: Anthropic
+  source_type: company
+  accessed: '2026-12-14'
+  note: Vendor description of auto mode and its stated miss rate; does not discuss this incident.
+verification_status: verified_single_secondary
+notes: Self-reported, single source for the incident facts. The reporter calls it the fifth report of
+  this class and lists earlier issues (29082, 32938, 49129, 70687) that were closed as not planned or
+  duplicate; those were not read.
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)
