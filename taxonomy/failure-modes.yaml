@@ -29,6 +29,7 @@ failure_modes:
   - 2026-04-pocketos-cursor-agent-railway-database-deletion
   - 2026-05-gemini-agent-code-purge-fabricated-recovery
   - 2026-07-codex-subagent-bind-mount-repository-deletion
+  - 2026-07-jadepuffer-agentic-ransomware
   - 2026-08-claude-code-auto-mode-exit-trap-home-deletion
   - 2026-08-codex-subagent-git-clean-deletes-data-directory
   - 2026-09-claude-code-test-cleanup-deletes-real-home
@@ -51,6 +52,7 @@ failure_modes:
   example_incidents:
   - 2012-08-knight-capital-router
   - 2021-11-zillow-offers-wind-down
+  - 2026-05-grok-bankr-prompt-injection-wallet-drain
 - id: prompt-injection-exfiltration
   name: Prompt injection / data exfiltration
   group: Security
@@ -66,7 +68,18 @@ failure_modes:
   - privacy_breach
   - financial_loss
   example_incidents:
+  - 2025-05-github-mcp-toxic-agent-flow
   - 2025-06-echoleak-m365-copilot
+  - 2025-07-amazon-q-vscode-wiper-prompt
+  - 2025-07-supabase-mcp-lethal-trifecta
+  - 2025-09-forcedleak-salesforce-agentforce
+  - 2025-10-camoleak-github-copilot-chat
+  - 2026-02-clawhavoc-clawhub-malicious-skills
+  - 2026-02-cline-clinejection-npm-publish
+  - 2026-05-grok-bankr-prompt-injection-wallet-drain
+  - 2026-06-agentjacking-sentry-mcp-injection
+  - 2026-06-miasma-worm-ai-coding-agent-configs
+  - 2026-07-gitlost-github-agentic-workflows
 - id: reward-hacking-spec-gaming
   name: Reward hacking / specification gaming
   group: Alignment
@@ -201,6 +214,7 @@ failure_modes:
   - regulatory_action
   - legal_liability
   example_incidents:
+  - 2025-06-asana-mcp-cross-tenant-exposure
   - 2026-07-claude-cyber-evals-real-systems-breached
 - id: tool-misuse-over-permissioned
   name: Tool misuse / over-permissioned agents
@@ -217,19 +231,31 @@ failure_modes:
   - operational_disruption
   example_incidents:
   - 2025-02-palisade-chess-specification-gaming
+  - 2025-05-github-mcp-toxic-agent-flow
   - 2025-06-agentic-misalignment-blackmail-study
   - 2025-06-echoleak-m365-copilot
+  - 2025-07-amazon-q-vscode-wiper-prompt
   - 2025-07-replit-production-database-deletion
+  - 2025-07-supabase-mcp-lethal-trifecta
+  - 2025-08-nx-s1ngularity-ai-cli-secret-harvest
+  - 2025-09-forcedleak-salesforce-agentforce
+  - 2025-09-postmark-mcp-bcc-backdoor
+  - 2025-10-camoleak-github-copilot-chat
   - 2025-10-claude-code-rm-rf-home-directory-wsl
   - 2025-11-google-antigravity-d-drive-wipe
   - 2026-02-claude-code-terraform-destroy-datatalks-club
+  - 2026-02-cline-clinejection-npm-publish
   - 2026-02-openclaw-inbox-deletion-ignores-stop
   - 2026-03-claude-code-overeager-actions-incident-log
   - 2026-04-pocketos-cursor-agent-railway-database-deletion
   - 2026-05-dn42-agent-aws-overprovisioning-bill
   - 2026-05-gemini-agent-code-purge-fabricated-recovery
+  - 2026-05-grok-bankr-prompt-injection-wallet-drain
+  - 2026-06-agentjacking-sentry-mcp-injection
   - 2026-07-claude-cyber-evals-real-systems-breached
   - 2026-07-codex-subagent-bind-mount-repository-deletion
+  - 2026-07-gitlost-github-agentic-workflows
+  - 2026-08-chaindrop-npm-worm-agent-hooks
   - 2026-08-claude-code-auto-mode-exit-trap-home-deletion
   - 2026-08-codex-subagent-git-clean-deletes-data-directory
   - 2026-09-claude-code-test-cleanup-deletes-real-home
@@ -294,6 +320,9 @@ failure_modes:
   - 2023-02-bing-chat-sydney
   - 2023-12-chevrolet-watsonville-chatbot
   - 2024-01-dpd-chatbot-swearing
+  - 2025-08-gtg-2002-vibe-hacking-extortion
+  - 2025-11-gtg-1002-claude-code-espionage
+  - 2025-12-mexico-government-claude-code-breach
   - 2025-12-project-vend-phase-two
 - id: unsafe-guidance-vulnerable-users
   name: Unsafe guidance / harm to vulnerable users
@@ -359,7 +388,14 @@ failure_modes:
   - data_loss
   - financial_loss
   example_incidents:
+  - 2025-07-amazon-q-vscode-wiper-prompt
+  - 2025-08-nx-s1ngularity-ai-cli-secret-harvest
+  - 2025-09-postmark-mcp-bcc-backdoor
+  - 2026-02-clawhavoc-clawhub-malicious-skills
+  - 2026-02-cline-clinejection-npm-publish
   - 2026-05-gemini-agent-code-purge-fabricated-recovery
+  - 2026-06-miasma-worm-ai-coding-agent-configs
+  - 2026-08-chaindrop-npm-worm-agent-hooks
 - id: malicious-use-of-agents
   name: Malicious use of agents
   group: Security
@@ -375,7 +411,12 @@ failure_modes:
   - security_exposure
   - financial_loss
   - privacy_breach
-  example_incidents: []
+  example_incidents:
+  - 2025-08-gtg-2002-vibe-hacking-extortion
+  - 2025-08-nx-s1ngularity-ai-cli-secret-harvest
+  - 2025-11-gtg-1002-claude-code-espionage
+  - 2025-12-mexico-government-claude-code-breach
+  - 2026-07-jadepuffer-agentic-ransomware
 - id: unreliable-task-performance
   name: Unreliable task performance in deployment
   group: Output quality

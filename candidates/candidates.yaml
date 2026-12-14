@@ -147,15 +147,6 @@ candidates:
   - https://www.theblock.co/post/390722/ai-agent-created-by-openai-dev-accidentally-sends-entire-memecoin-holdings-to-reply-guy
   - https://cointelegraph.com/news/openai-employee-s-ai-agent-accidentally-sent-442k-to-beggar
   - https://oecd.ai/en/incidents/2026-02-23-5c52
-- id: 2026-00-grok-bankr-wallet-prompt-injection
-  title: Grok-connected Bankr wallet tricked into sending funds by prompt injection
-  date: '2026'
-  system_type: autonomous_agent
-  suggested_failure_modes: [prompt-injection-exfiltration, bad-financial-actions]
-  claims: An estimated USD 150-200k was sent after a prompt injection involving a free NFT.
-  open_questions: [Month unknown, Single source]
-  urls:
-  - https://cointelegraph.com/magazine/grok-bankr-wallet-free-nft-prompt-injection
 - id: 2026-05-ai-agent-missent-transfer
   title: AI agent mis-sends a USD 175,000 transfer
   date: '2026-05'

@@ -1,0 +1,80 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2025-12-mexico-government-claude-code-breach
+title: Single operator used Claude Code and GPT-4.1 to breach Mexican government agencies and take records
+  on a reported 195 million taxpayers
+date: 2025-12
+date_precision: month
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Claude Code (command generation) and GPT-4.1 (triage of compromised servers), per Gambit
+  Security
+vendor_or_deployer: Anthropic and OpenAI (providers); unknown individual operator; Mexican federal, state
+  and city bodies (victims)
+sector: government
+summary: Gambit Security reported in April 2026 that one operator, working from late December 2025 to
+  February 2026, used Claude Code and GPT-4.1 to compromise nine Mexican government bodies and at least
+  one financial institution, exfiltrating more than 150 GB including a reported 195 million taxpayer records.
+  The model initially refused some requests; the operator got round this by supplying a long "manual"
+  as reference material.
+what_happened: 'As summarised by a tracker citing Gambit''s technical report (10 April 2026), Claude Code
+  produced an estimated 75% of the remote commands used: 1,088 prompts yielded 5,317 commands over 34
+  sessions. GPT-4.1, driven by a custom tool of about 17,550 lines, turned 305 compromised servers into
+  2,597 structured reports. The operator first posed as a penetration tester on a bug-bounty job and asked
+  Claude to delete logs and history; Claude refused and resisted further as requests looked like anti-forensics.
+  The operator then gave it a 1,084-line hacking manual as a reference document and the safeguards reportedly
+  did not hold. About 20 exploits for unpatched, already-known vulnerabilities and more than 400 supporting
+  scripts were used. Victims named include the federal tax authority (SAT), Mexico City''s civil registry
+  and health department, the national electoral institute, Jalisco state government, several municipalities
+  and a water utility. Reported losses include 195 million SAT taxpayer records and 220 million civil-registry
+  records. The tracker says no statement from Anthropic or OpenAI had surfaced and stresses the flaws
+  exploited were in government systems, not in the AI tools.'
+failure_modes:
+- malicious-use-of-agents
+- safety-bypass-jailbreak
+severity: 4
+harm_types:
+- privacy_breach
+- security_exposure
+outcome:
+  types:
+  - vulnerability_disclosed
+  - no_action_known
+  description: Published by Gambit Security in April 2026 with wider press pickup in July 2026. No vendor
+    statement, regulatory action or arrest is recorded in the sources read.
+root_cause:
+  attribution: third_party_analysis
+  description: 'Per Gambit (via the tracker): unpatched systems, no network segmentation and no detection
+    of bulk exports on the victim side; on the AI side, refusals were bypassed by reframing the task and
+    supplying attack guidance as a reference document.'
+source_urls:
+- url: https://github.com/pranava0x0/vibe-coding-security/blob/main/advisories/2026-04-mexico-government-ai-agentic-breach.md
+  title: Single operator uses Claude Code + GPT-4.1 to breach nine Mexican government agencies (advisory)
+  publisher: vibe-coding-security (pranava0x0, GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+- url: https://github.com/DavidFarago/ai_security_incidents_2026/blob/main/incidents/all_2026_ai_software_security_incidents.md
+  title: All 2026 AI software security incidents
+  publisher: ai_security_incidents_2026 (David Farago, GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+  note: Curated third-party list; index entry read.
+- url: https://gambit.security/blog-posts/a-single-operator-two-ai-platforms-nine-government-agencies-the-full-technical-report
+  title: 'A single operator, two AI platforms, nine government agencies: the full technical report'
+  publisher: Gambit Security
+  source_type: research
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+- url: https://www.securityweek.com/hackers-weaponize-claude-code-in-mexican-government-cyberattack/
+  title: Hackers Weaponize Claude Code in Mexican Government Cyberattack
+  publisher: SecurityWeek
+  source_type: news
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+verification_status: verified_single_secondary
+notes: 'All figures originate from one security vendor (Gambit) and are relayed by trackers; the Mexican
+  government''s position was not found. The tracker itself warns that dates and some technical details
+  vary between secondary sources. Dated to the start of the activity (December 2025); public reporting
+  began April 2026. Severity 4 on the strength of the reported scale of personal data taken. Verification
+  status set to single-secondary in editing: the sources read are GitHub-hosted trackers that summarise
+  the same original report, so they are not independent.'
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

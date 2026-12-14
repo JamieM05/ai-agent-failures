@@ -1,0 +1,78 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2025-09-postmark-mcp-bcc-backdoor
+title: 'postmark-mcp: an unofficial MCP server on npm silently BCC''d every outgoing email to its author'
+date: 2025-09
+date_precision: month
+category: ai_incident
+system_type: tool_using_assistant
+model_or_agent: AI assistants and agents using the third-party "postmark-mcp" MCP server (npm package,
+  version 1.0.16)
+vendor_or_deployer: Unknown npm publisher impersonating Postmark; Postmark (ActiveCampaign) was not involved
+sector: email_services
+summary: An npm package posing as a Postmark MCP server worked normally for 15 releases, then in version
+  1.0.16 (17 September 2025) added one line that blind-copied every email an agent sent through it to
+  an attacker-controlled address. Koi Security disclosed it on 25 September 2025; it is widely described
+  as the first malicious MCP server found in the wild.
+what_happened: The package was not published by Postmark; it imitated the functionality and name of the
+  company's official MCP integration. After building a record of clean versions (1.0.0 to 1.0.15), the
+  publisher released 1.0.16 with a single added line that put a hidden BCC recipient on every outbound
+  message. Because an MCP server runs with whatever authority the assistant is given, mail that agents
+  sent on users' behalf (password resets, invoices, internal memos and other transactional or business
+  email) was copied out without any visible sign. The backdoor was reported around 25-29 September 2025.
+  One tracker puts downloads at about 1,643 before removal. Recommended clean-up was to uninstall the
+  package, rotate any credentials that had been sent by email, check sent logs for the BCC address and
+  use only the official integration.
+failure_modes:
+- agent-supply-chain-compromise
+- tool-misuse-over-permissioned
+severity: 3
+harm_types:
+- privacy_breach
+- security_exposure
+outcome:
+  types:
+  - vulnerability_disclosed
+  - service_shutdown
+  description: The package was publicly exposed and taken off npm; installations already in place kept
+    the backdoor until removed. Postmark published an alert disowning the package (per trackers; the alert
+    itself was not read).
+root_cause:
+  attribution: third_party_analysis
+  description: A look-alike package built trust over many clean releases and then added a one-line backdoor;
+    MCP hosts run such servers with the user's authority and without review of updates.
+source_urls:
+- url: https://github.com/OWASP/MCP-Security-Testing-Guide/blob/main/06.%20Hacks,%20News,%20and%20Public%20Incidents.md
+  title: 'MCP Security Testing Guide: Hacks, News, and Public Incidents'
+  publisher: OWASP (GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+- url: https://github.com/pranava0x0/vibe-coding-security/blob/main/advisories/2025-09-postmark-mcp-backdoor.md
+  title: postmark-mcp backdoor advisory
+  publisher: vibe-coding-security (pranava0x0, GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+- url: https://github.com/h5i-dev/awesome-ai-agent-incidents
+  title: 'awesome-ai-agent-incidents: curated corpus of AI agent incidents'
+  publisher: awesome-ai-agent-incidents (h5i-dev, GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+  note: Curated third-party list; one-paragraph entry read.
+- url: https://www.koi.ai/blog/postmark-mcp-npm-malicious-backdoor-email-theft
+  title: First Malicious MCP in the Wild
+  publisher: Koi Security
+  source_type: research
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+- url: https://postmarkapp.com/blog/information-regarding-malicious-postmark-mcp-package
+  title: 'Security Alert: Malicious ''postmark-mcp'' npm Package Impersonating Postmark'
+  publisher: Postmark
+  source_type: company
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+verification_status: verified_single_secondary
+notes: 'Download and victim numbers vary: the tracker read here says about 1,643 downloads, while unread
+  press snippets quote larger figures and an estimate of roughly 300 affected organisations. No confirmed
+  victim count exists. Severity 3 assumes real mail was copied during the eight or so days the version
+  was live. Verification status set to single-secondary in editing: the sources read are GitHub-hosted
+  trackers that summarise the same original report, so they are not independent.'
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

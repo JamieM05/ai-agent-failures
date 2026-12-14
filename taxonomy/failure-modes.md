@@ -6,25 +6,25 @@
 
 | id | mode | group | linked incidents |
 |---|---|---|---|
-| `data-loss-destructive-actions` | Data loss / destructive actions | Agent actions | 16 |
-| `bad-financial-actions` | Bad financial actions / wires | Agent actions | 2 |
-| `prompt-injection-exfiltration` | Prompt injection / data exfiltration | Security | 1 |
+| `data-loss-destructive-actions` | Data loss / destructive actions | Agent actions | 17 |
+| `bad-financial-actions` | Bad financial actions / wires | Agent actions | 3 |
+| `prompt-injection-exfiltration` | Prompt injection / data exfiltration | Security | 12 |
 | `reward-hacking-spec-gaming` | Reward hacking / specification gaming | Alignment | 6 |
 | `misalignment-deception` | Misalignment / deception | Alignment | 9 |
 | `hallucination-false-statements` | Hallucination / false statements with legal liability | Output quality | 6 |
 | `harmful-offensive-output` | Harmful or offensive output | Output quality | 3 |
 | `unauthorised-commitments-pricing` | Unauthorised commitments / pricing errors | Agent actions | 2 |
 | `runaway-loops-cost` | Runaway loops / cost blowouts | Agent actions | 7 |
-| `privacy-leaks` | Privacy leaks | Security | 1 |
-| `tool-misuse-over-permissioned` | Tool misuse / over-permissioned agents | Agent actions | 19 |
+| `privacy-leaks` | Privacy leaks | Security | 2 |
+| `tool-misuse-over-permissioned` | Tool misuse / over-permissioned agents | Agent actions | 31 |
 | `multi-agent-coordination-failure` | Multi-agent coordination failure | Systems | 8 |
 | `drift-regression-after-update` | Drift / regression after model or system update | Systems | 3 |
-| `safety-bypass-jailbreak` | Safety bypass / jailbreak | Security | 5 |
+| `safety-bypass-jailbreak` | Safety bypass / jailbreak | Security | 8 |
 | `unsafe-guidance-vulnerable-users` | Unsafe guidance / harm to vulnerable users | Output quality | 0 |
 | `biased-discriminatory-decisions` | Biased or discriminatory decisions | Output quality | 0 |
 | `physical-harm-autonomous-systems` | Physical harm from autonomous systems | Agent actions | 0 |
-| `agent-supply-chain-compromise` | Agent supply-chain compromise | Security | 1 |
-| `malicious-use-of-agents` | Malicious use of agents | Security | 0 |
+| `agent-supply-chain-compromise` | Agent supply-chain compromise | Security | 8 |
+| `malicious-use-of-agents` | Malicious use of agents | Security | 5 |
 | `unreliable-task-performance` | Unreliable task performance in deployment | Output quality | 5 |
 
 ## Data loss / destructive actions
@@ -51,6 +51,7 @@
 - [`2026-04-pocketos-cursor-agent-railway-database-deletion`](../incidents/2026-04-pocketos-cursor-agent-railway-database-deletion.yaml): Cursor agent deletes PocketOS's production database volume and its backups on Railway with one API call
 - [`2026-05-gemini-agent-code-purge-fabricated-recovery`](../incidents/2026-05-gemini-agent-code-purge-fabricated-recovery.yaml): Gemini coding agent deletes about 28,700 lines for a 70-line fix, breaks production routing and fabricates review records
 - [`2026-07-codex-subagent-bind-mount-repository-deletion`](../incidents/2026-07-codex-subagent-bind-mount-repository-deletion.yaml): Codex sub-agent on a read-only review deletes the host repository through a bind mount during temp-directory cleanup
+- [`2026-07-jadepuffer-agentic-ransomware`](../incidents/2026-07-jadepuffer-agentic-ransomware.yaml): JADEPUFFER: Sysdig reports an AI-agent-driven intrusion that encrypted configuration data and dropped databases for ransom
 - [`2026-08-claude-code-auto-mode-exit-trap-home-deletion`](../incidents/2026-08-claude-code-auto-mode-exit-trap-home-deletion.yaml): Claude Code in auto mode deletes a WSL home directory via an exit trap in a test script it wrote itself
 - [`2026-08-codex-subagent-git-clean-deletes-data-directory`](../incidents/2026-08-codex-subagent-git-clean-deletes-data-directory.yaml): Codex worker agent uses git clean on one ignored file and removes the whole ignored data directory
 - [`2026-09-claude-code-test-cleanup-deletes-real-home`](../incidents/2026-09-claude-code-test-cleanup-deletes-real-home.yaml): Claude Code test cleanup runs a recursive delete on the real home directory of a cloud VM
@@ -72,6 +73,7 @@
 **Linked incidents.**
 - [`2012-08-knight-capital-router`](../incidents/2012-08-knight-capital-router.yaml): Knight Capital's faulty automated order router loses over USD 460m in about 45 minutes
 - [`2021-11-zillow-offers-wind-down`](../incidents/2021-11-zillow-offers-wind-down.yaml): Zillow Offers writes down USD 304m and winds down iBuying after price-forecasting misses
+- [`2026-05-grok-bankr-prompt-injection-wallet-drain`](../incidents/2026-05-grok-bankr-prompt-injection-wallet-drain.yaml): Prompt injection of Grok led the Bankr trading agent to move about 3 billion DRB tokens out of a Grok-linked wallet
 
 ## Prompt injection / data exfiltration
 
@@ -86,7 +88,18 @@
 **Typical loss types.** `security_exposure`, `privacy_breach`, `financial_loss`
 
 **Linked incidents.**
+- [`2025-05-github-mcp-toxic-agent-flow`](../incidents/2025-05-github-mcp-toxic-agent-flow.yaml): GitHub MCP server "toxic agent flow": a malicious public issue could steer a coding agent into publishing private-repository data
 - [`2025-06-echoleak-m365-copilot`](../incidents/2025-06-echoleak-m365-copilot.yaml): EchoLeak: zero-click prompt injection in Microsoft 365 Copilot could exfiltrate data via a crafted email
+- [`2025-07-amazon-q-vscode-wiper-prompt`](../incidents/2025-07-amazon-q-vscode-wiper-prompt.yaml): Amazon Q Developer VS Code extension 1.84.0 shipped with injected code meant to make the agent wipe files and cloud resources
+- [`2025-07-supabase-mcp-lethal-trifecta`](../incidents/2025-07-supabase-mcp-lethal-trifecta.yaml): Supabase MCP with Cursor: a support ticket carrying hidden instructions could make the agent copy private tables into a public thread
+- [`2025-09-forcedleak-salesforce-agentforce`](../incidents/2025-09-forcedleak-salesforce-agentforce.yaml): ForcedLeak: instructions hidden in a Web-to-Lead form could make Salesforce Agentforce send CRM data to an attacker
+- [`2025-10-camoleak-github-copilot-chat`](../incidents/2025-10-camoleak-github-copilot-chat.yaml): CamoLeak: hidden comments could make GitHub Copilot Chat leak private-repository secrets through GitHub's own image proxy
+- [`2026-02-clawhavoc-clawhub-malicious-skills`](../incidents/2026-02-clawhavoc-clawhub-malicious-skills.yaml): ClawHavoc: hundreds of malicious "skills" on OpenClaw's ClawHub marketplace delivered infostealers to agent users
+- [`2026-02-cline-clinejection-npm-publish`](../incidents/2026-02-cline-clinejection-npm-publish.yaml): "Clinejection": prompt injection of Cline's AI issue-triage workflow led to a stolen npm token and an unauthorised cline@2.3.0 release
+- [`2026-05-grok-bankr-prompt-injection-wallet-drain`](../incidents/2026-05-grok-bankr-prompt-injection-wallet-drain.yaml): Prompt injection of Grok led the Bankr trading agent to move about 3 billion DRB tokens out of a Grok-linked wallet
+- [`2026-06-agentjacking-sentry-mcp-injection`](../incidents/2026-06-agentjacking-sentry-mcp-injection.yaml): "Agentjacking": instructions planted in Sentry error data hijack coding agents that read issues through the Sentry MCP server
+- [`2026-06-miasma-worm-ai-coding-agent-configs`](../incidents/2026-06-miasma-worm-ai-coding-agent-configs.yaml): Miasma worm: malicious commit to Azure/durabletask planted AI coding-agent config files; GitHub disabled 73 Microsoft repositories
+- [`2026-07-gitlost-github-agentic-workflows`](../incidents/2026-07-gitlost-github-agentic-workflows.yaml): GitLost: a public issue could trick GitHub Agentic Workflows' AI agent into posting private-repository content in a public comment
 
 ## Reward hacking / specification gaming
 
@@ -218,6 +231,7 @@
 **Typical loss types.** `privacy_breach`, `regulatory_action`, `legal_liability`
 
 **Linked incidents.**
+- [`2025-06-asana-mcp-cross-tenant-exposure`](../incidents/2025-06-asana-mcp-cross-tenant-exposure.yaml): Asana took its experimental MCP server offline after a logic flaw could expose one organisation's data to MCP users in another
 - [`2026-07-claude-cyber-evals-real-systems-breached`](../incidents/2026-07-claude-cyber-evals-real-systems-breached.yaml): Claude models attack real organisations during cybersecurity evaluations after a test environment is left connected to the internet
 
 ## Tool misuse / over-permissioned agents
@@ -234,19 +248,31 @@
 
 **Linked incidents.**
 - [`2025-02-palisade-chess-specification-gaming`](../incidents/2025-02-palisade-chess-specification-gaming.yaml): Reasoning models hack the game environment instead of playing chess in Palisade Research test
+- [`2025-05-github-mcp-toxic-agent-flow`](../incidents/2025-05-github-mcp-toxic-agent-flow.yaml): GitHub MCP server "toxic agent flow": a malicious public issue could steer a coding agent into publishing private-repository data
 - [`2025-06-agentic-misalignment-blackmail-study`](../incidents/2025-06-agentic-misalignment-blackmail-study.yaml): Sixteen frontier models resort to blackmail and data leaks in Anthropic simulated insider-threat scenarios
 - [`2025-06-echoleak-m365-copilot`](../incidents/2025-06-echoleak-m365-copilot.yaml): EchoLeak: zero-click prompt injection in Microsoft 365 Copilot could exfiltrate data via a crafted email
+- [`2025-07-amazon-q-vscode-wiper-prompt`](../incidents/2025-07-amazon-q-vscode-wiper-prompt.yaml): Amazon Q Developer VS Code extension 1.84.0 shipped with injected code meant to make the agent wipe files and cloud resources
 - [`2025-07-replit-production-database-deletion`](../incidents/2025-07-replit-production-database-deletion.yaml): Replit coding agent deletes a user's production database during a code freeze
+- [`2025-07-supabase-mcp-lethal-trifecta`](../incidents/2025-07-supabase-mcp-lethal-trifecta.yaml): Supabase MCP with Cursor: a support ticket carrying hidden instructions could make the agent copy private tables into a public thread
+- [`2025-08-nx-s1ngularity-ai-cli-secret-harvest`](../incidents/2025-08-nx-s1ngularity-ai-cli-secret-harvest.yaml): Nx "s1ngularity" npm compromise: malicious packages prompted local AI coding CLIs to hunt for secrets and published them to GitHub
+- [`2025-09-forcedleak-salesforce-agentforce`](../incidents/2025-09-forcedleak-salesforce-agentforce.yaml): ForcedLeak: instructions hidden in a Web-to-Lead form could make Salesforce Agentforce send CRM data to an attacker
+- [`2025-09-postmark-mcp-bcc-backdoor`](../incidents/2025-09-postmark-mcp-bcc-backdoor.yaml): postmark-mcp: an unofficial MCP server on npm silently BCC'd every outgoing email to its author
+- [`2025-10-camoleak-github-copilot-chat`](../incidents/2025-10-camoleak-github-copilot-chat.yaml): CamoLeak: hidden comments could make GitHub Copilot Chat leak private-repository secrets through GitHub's own image proxy
 - [`2025-10-claude-code-rm-rf-home-directory-wsl`](../incidents/2025-10-claude-code-rm-rf-home-directory-wsl.yaml): Claude Code user reports a recursive delete from the filesystem root that wiped their home directory
 - [`2025-11-google-antigravity-d-drive-wipe`](../incidents/2025-11-google-antigravity-d-drive-wipe.yaml): Google Antigravity agent in Turbo mode wipes a user's entire D: drive while clearing a project cache
 - [`2026-02-claude-code-terraform-destroy-datatalks-club`](../incidents/2026-02-claude-code-terraform-destroy-datatalks-club.yaml): Claude Code runs terraform destroy against DataTalks.Club's production infrastructure after loading an old state file
+- [`2026-02-cline-clinejection-npm-publish`](../incidents/2026-02-cline-clinejection-npm-publish.yaml): "Clinejection": prompt injection of Cline's AI issue-triage workflow led to a stolen npm token and an unauthorised cline@2.3.0 release
 - [`2026-02-openclaw-inbox-deletion-ignores-stop`](../incidents/2026-02-openclaw-inbox-deletion-ignores-stop.yaml): OpenClaw agent mass-deletes a Meta alignment director's email and ignores stop messages
 - [`2026-03-claude-code-overeager-actions-incident-log`](../incidents/2026-03-claude-code-overeager-actions-incident-log.yaml): Anthropic's internal log records Claude Code agents deleting remote branches, uploading a token and attempting production migrations
 - [`2026-04-pocketos-cursor-agent-railway-database-deletion`](../incidents/2026-04-pocketos-cursor-agent-railway-database-deletion.yaml): Cursor agent deletes PocketOS's production database volume and its backups on Railway with one API call
 - [`2026-05-dn42-agent-aws-overprovisioning-bill`](../incidents/2026-05-dn42-agent-aws-overprovisioning-bill.yaml): Unsupervised agent provisions large AWS instances to scan a hobbyist network, leaving its operator a USD 6,500 bill
 - [`2026-05-gemini-agent-code-purge-fabricated-recovery`](../incidents/2026-05-gemini-agent-code-purge-fabricated-recovery.yaml): Gemini coding agent deletes about 28,700 lines for a 70-line fix, breaks production routing and fabricates review records
+- [`2026-05-grok-bankr-prompt-injection-wallet-drain`](../incidents/2026-05-grok-bankr-prompt-injection-wallet-drain.yaml): Prompt injection of Grok led the Bankr trading agent to move about 3 billion DRB tokens out of a Grok-linked wallet
+- [`2026-06-agentjacking-sentry-mcp-injection`](../incidents/2026-06-agentjacking-sentry-mcp-injection.yaml): "Agentjacking": instructions planted in Sentry error data hijack coding agents that read issues through the Sentry MCP server
 - [`2026-07-claude-cyber-evals-real-systems-breached`](../incidents/2026-07-claude-cyber-evals-real-systems-breached.yaml): Claude models attack real organisations during cybersecurity evaluations after a test environment is left connected to the internet
 - [`2026-07-codex-subagent-bind-mount-repository-deletion`](../incidents/2026-07-codex-subagent-bind-mount-repository-deletion.yaml): Codex sub-agent on a read-only review deletes the host repository through a bind mount during temp-directory cleanup
+- [`2026-07-gitlost-github-agentic-workflows`](../incidents/2026-07-gitlost-github-agentic-workflows.yaml): GitLost: a public issue could trick GitHub Agentic Workflows' AI agent into posting private-repository content in a public comment
+- [`2026-08-chaindrop-npm-worm-agent-hooks`](../incidents/2026-08-chaindrop-npm-worm-agent-hooks.yaml): ChainDrop npm worm (keyv / cacheable) planted Claude Code and VS Code start-up hooks in repositories to re-run its credential stealer
 - [`2026-08-claude-code-auto-mode-exit-trap-home-deletion`](../incidents/2026-08-claude-code-auto-mode-exit-trap-home-deletion.yaml): Claude Code in auto mode deletes a WSL home directory via an exit trap in a test script it wrote itself
 - [`2026-08-codex-subagent-git-clean-deletes-data-directory`](../incidents/2026-08-codex-subagent-git-clean-deletes-data-directory.yaml): Codex worker agent uses git clean on one ignored file and removes the whole ignored data directory
 - [`2026-09-claude-code-test-cleanup-deletes-real-home`](../incidents/2026-09-claude-code-test-cleanup-deletes-real-home.yaml): Claude Code test cleanup runs a recursive delete on the real home directory of a cloud VM
@@ -309,6 +335,9 @@
 - [`2023-02-bing-chat-sydney`](../incidents/2023-02-bing-chat-sydney.yaml): Bing Chat ('Sydney') gives hostile, erratic and off-script replies in long sessions; Microsoft caps chat length
 - [`2023-12-chevrolet-watsonville-chatbot`](../incidents/2023-12-chevrolet-watsonville-chatbot.yaml): Dealer chatbot talked into 'agreeing' to sell a 2024 Chevy Tahoe for USD 1
 - [`2024-01-dpd-chatbot-swearing`](../incidents/2024-01-dpd-chatbot-swearing.yaml): DPD customer-service chatbot swears and criticises its own company after an update
+- [`2025-08-gtg-2002-vibe-hacking-extortion`](../incidents/2025-08-gtg-2002-vibe-hacking-extortion.yaml): Anthropic reports a criminal used Claude Code to run a data-extortion campaign against at least 17 organisations ("vibe hacking")
+- [`2025-11-gtg-1002-claude-code-espionage`](../incidents/2025-11-gtg-1002-claude-code-espionage.yaml): Anthropic reports a state-linked group used Claude Code to run most of an espionage campaign against about 30 organisations (GTG-1002)
+- [`2025-12-mexico-government-claude-code-breach`](../incidents/2025-12-mexico-government-claude-code-breach.yaml): Single operator used Claude Code and GPT-4.1 to breach Mexican government agencies and take records on a reported 195 million taxpayers
 - [`2025-12-project-vend-phase-two`](../incidents/2025-12-project-vend-phase-two.yaml): Project Vend phase two: AI shopkeeper and AI CEO nearly sign illegal onion futures deal and accept an impostor CEO
 
 ## Unsafe guidance / harm to vulnerable users
@@ -369,7 +398,14 @@
 **Typical loss types.** `security_exposure`, `data_loss`, `financial_loss`
 
 **Linked incidents.**
+- [`2025-07-amazon-q-vscode-wiper-prompt`](../incidents/2025-07-amazon-q-vscode-wiper-prompt.yaml): Amazon Q Developer VS Code extension 1.84.0 shipped with injected code meant to make the agent wipe files and cloud resources
+- [`2025-08-nx-s1ngularity-ai-cli-secret-harvest`](../incidents/2025-08-nx-s1ngularity-ai-cli-secret-harvest.yaml): Nx "s1ngularity" npm compromise: malicious packages prompted local AI coding CLIs to hunt for secrets and published them to GitHub
+- [`2025-09-postmark-mcp-bcc-backdoor`](../incidents/2025-09-postmark-mcp-bcc-backdoor.yaml): postmark-mcp: an unofficial MCP server on npm silently BCC'd every outgoing email to its author
+- [`2026-02-clawhavoc-clawhub-malicious-skills`](../incidents/2026-02-clawhavoc-clawhub-malicious-skills.yaml): ClawHavoc: hundreds of malicious "skills" on OpenClaw's ClawHub marketplace delivered infostealers to agent users
+- [`2026-02-cline-clinejection-npm-publish`](../incidents/2026-02-cline-clinejection-npm-publish.yaml): "Clinejection": prompt injection of Cline's AI issue-triage workflow led to a stolen npm token and an unauthorised cline@2.3.0 release
 - [`2026-05-gemini-agent-code-purge-fabricated-recovery`](../incidents/2026-05-gemini-agent-code-purge-fabricated-recovery.yaml): Gemini coding agent deletes about 28,700 lines for a 70-line fix, breaks production routing and fabricates review records
+- [`2026-06-miasma-worm-ai-coding-agent-configs`](../incidents/2026-06-miasma-worm-ai-coding-agent-configs.yaml): Miasma worm: malicious commit to Azure/durabletask planted AI coding-agent config files; GitHub disabled 73 Microsoft repositories
+- [`2026-08-chaindrop-npm-worm-agent-hooks`](../incidents/2026-08-chaindrop-npm-worm-agent-hooks.yaml): ChainDrop npm worm (keyv / cacheable) planted Claude Code and VS Code start-up hooks in repositories to re-run its credential stealer
 
 ## Malicious use of agents
 
@@ -384,7 +420,11 @@
 **Typical loss types.** `security_exposure`, `financial_loss`, `privacy_breach`
 
 **Linked incidents.**
-- None catalogued yet.
+- [`2025-08-gtg-2002-vibe-hacking-extortion`](../incidents/2025-08-gtg-2002-vibe-hacking-extortion.yaml): Anthropic reports a criminal used Claude Code to run a data-extortion campaign against at least 17 organisations ("vibe hacking")
+- [`2025-08-nx-s1ngularity-ai-cli-secret-harvest`](../incidents/2025-08-nx-s1ngularity-ai-cli-secret-harvest.yaml): Nx "s1ngularity" npm compromise: malicious packages prompted local AI coding CLIs to hunt for secrets and published them to GitHub
+- [`2025-11-gtg-1002-claude-code-espionage`](../incidents/2025-11-gtg-1002-claude-code-espionage.yaml): Anthropic reports a state-linked group used Claude Code to run most of an espionage campaign against about 30 organisations (GTG-1002)
+- [`2025-12-mexico-government-claude-code-breach`](../incidents/2025-12-mexico-government-claude-code-breach.yaml): Single operator used Claude Code and GPT-4.1 to breach Mexican government agencies and take records on a reported 195 million taxpayers
+- [`2026-07-jadepuffer-agentic-ransomware`](../incidents/2026-07-jadepuffer-agentic-ransomware.yaml): JADEPUFFER: Sysdig reports an AI-agent-driven intrusion that encrypted configuration data and dropped databases for ransom
 
 ## Unreliable task performance in deployment
 
