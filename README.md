@@ -77,7 +77,7 @@ Before counting or pricing, drop `research_finding` entries, count entries that 
 **Now (v0.3):** three parallel updates combined into one, with one entry per event. Current counts by severity, liability, recovery and verification level are generated in [`incidents/README.md`](incidents/README.md). `physical-harm-autonomous-systems` and `biased-discriminatory-decisions` have no verified incident yet; their leads are in [`candidates/`](candidates/README.md).
 
 **Next:**
-- Open the sources for incidents where none was read (`read` is 0 in the index), starting with the severity 5 lawsuits.
+- Open the sources for the four incidents where none was read (`read` is 0 in the index).
 - Find second or primary sources for single-source entries.
 - Work through [`candidates/candidates.yaml`](candidates/candidates.yaml): promote each lead or drop it.
 - Add more incidents with quantified losses, and guidance on loss estimates (basis, currency conversion).

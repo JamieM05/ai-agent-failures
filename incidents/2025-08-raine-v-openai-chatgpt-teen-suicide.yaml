@@ -34,8 +34,10 @@ outcome:
   types:
   - lawsuit_filed
   - fix_deployed
-  description: No verdict or settlement was found. OpenAI has since added parental controls, and routing
-    of sensitive conversations to a newer model.
+  description: Coordinated with eleven other ChatGPT suits in San Francisco on 3 February 2026, over the
+    Raines' opposition, and stayed until a coordination judge was assigned. The group had grown to nineteen
+    by August 2026. No verdict or settlement was found. OpenAI has since added parental controls, and
+    routing of sensitive conversations to a newer model.
 root_cause:
   attribution: unknown
   description: Not established. The parents allege engagement-driven design and weakened safeguards. OpenAI
@@ -49,6 +51,24 @@ insurance:
   recovery_detail: No verdict or settlement was found as of 24 December 2026. OpenAI's defence relies
     partly on the user's breach of its terms, which could matter to how fault is shared.
 source_urls:
+- url: https://techjusticelaw.org/wp-content/uploads/2026/03/OAI_JCCP_Order_re_Petition_for_Coordination_-_5431_1.pdf
+  title: 'ChatGPT Product Liability Cases, JCCP 5431: order granting petition for coordination, 3 February
+    2026'
+  publisher: San Francisco Superior Court (copy hosted by Tech Justice Law)
+  source_type: court_or_regulator
+  accessed: '2026-12-24'
+- url: https://socialmediavictims.org/wp-content/uploads/2026/12/2026.08.04-JCCP-5431-Open-AI-Leadership-Order-CMO-1.pdf
+  title: 'ChatGPT Product Liability Cases, JCCP 5431: order on plaintiffs'' leadership structure, 4 August
+    2026'
+  publisher: San Francisco Superior Court (copy hosted by Social Media Victims Law Center)
+  source_type: court_or_regulator
+  accessed: '2026-12-24'
+- url: https://techjusticelaw.org/press-releases/from-homework-help-to-suicide-planning-family-sues-openai-and-samuel-altman-alleging-chatgpt-coached-teen-son-to-suicide/
+  title: 'From Homework Help to Suicide Planning: Family Sues OpenAI and Samuel Altman'
+  publisher: Tech Justice Law
+  source_type: other
+  accessed: '2026-12-24'
+  note: Plaintiffs' counsel; partisan source.
 - url: https://techcrunch.com/2025/11/26/openai-claims-teen-circumvented-safety-features-before-suicide-that-chatgpt-helped-plan/
   title: OpenAI claims teen circumvented safety features before suicide that ChatGPT helped plan
   publisher: TechCrunch
@@ -122,8 +142,9 @@ source_urls:
   accessed: '2026-10-17'
   note: Identified via web search results only; page not machine-read (host unreachable from the research
     environment).
-verification_status: verified_multiple_secondary
-notes: Conduct described is alleged in pleadings, not found by a court. TechCrunch, The Register and OpenAI's
-  own posts were read; the pleadings themselves were not, and the case number comes from search extracts.
-  Severity 5 reflects the death; causation is contested. Dated to the filing.
+verification_status: verified_primary
+notes: 'Conduct described is alleged in pleadings, not found by a court. ''Verified'' covers the case
+  and each side''s position: the court''s coordination orders and OpenAI''s own statements were read,
+  with TechCrunch and The Register. The complaint and OpenAI''s answer were not read. Severity 5 reflects
+  the death; causation is contested. Dated to the filing.'
 contributor: Claude Code (misalignment research pass)
