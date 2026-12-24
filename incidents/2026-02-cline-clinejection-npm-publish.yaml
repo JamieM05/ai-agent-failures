@@ -1,0 +1,88 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-02-cline-clinejection-npm-publish
+title: '"Clinejection": prompt injection of Cline''s AI issue-triage workflow led to a stolen npm token
+  and an unauthorised cline@2.3.0 release'
+date: '2026-02-17'
+date_precision: day
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Cline CLI (npm package "cline"); Cline's GitHub Actions issue-triage workflow running
+  Claude
+vendor_or_deployer: Cline
+sector: software_development
+summary: On 17 February 2026 someone used a compromised npm token to publish cline@2.3.0, whose only change
+  was a post-install step that globally installed the OpenClaw agent. Researcher Adnan Khan had earlier
+  shown how a crafted issue title could hijack Cline's Claude-based triage bot and, via CI cache poisoning,
+  leak release tokens. The rogue version was live about eight hours.
+what_happened: 'Cline''s advisory says an unauthorised party published cline@2.3.0 at 3:26 AM PT using
+  a compromised publish token; package.json gained a postinstall script running a global install of openclaw,
+  while the CLI binary matched the legitimate 2.2.3. A corrected 2.4.0 went out at 11:23 AM PT and 2.3.0
+  was deprecated at 11:30 AM. The VS Code extension and JetBrains plugin were unaffected. Cline revoked
+  the token and moved npm publishing to OIDC provenance; the advisory credits Adnan Khan but does not
+  say how the token leaked. Third-party trackers give the chain: Khan found in late December 2025 that
+  the issue title was fed into the prompt of an AI triage workflow, so a crafted title could make the
+  agent run an install from an attacker-controlled commit; a script there poisoned the Actions cache,
+  and the nightly publish workflow restoring that cache leaked the VS Code Marketplace, Open VSX and npm
+  tokens. They reported privately on 1 January 2026 and published on 9 February after no substantive reply;
+  Cline removed the workflow shortly afterwards but, per the tracker, rotated the wrong token, leaving
+  the npm token usable. Trackers report about 4,000 installs during the window.'
+failure_modes:
+- prompt-injection-exfiltration
+- agent-supply-chain-compromise
+- tool-misuse-over-permissioned
+severity: 3
+harm_types:
+- security_exposure
+- operational_disruption
+- reputational
+outcome:
+  types:
+  - fix_deployed
+  - vulnerability_disclosed
+  - policy_change
+  description: Cline published 2.4.0, deprecated 2.3.0, revoked the token, switched npm publishing to
+    OIDC provenance through GitHub Actions and issued advisory GHSA-9ppg-jx86-fqw7 (rated Low). The AI
+    triage workflow was removed.
+root_cause:
+  attribution: third_party_analysis
+  description: Untrusted issue titles were placed in the prompt of an AI agent that could run commands
+    in CI, and that CI shared a cache with the release workflow holding long-lived publish tokens; the
+    first credential rotation after disclosure missed the npm token. Cline's own advisory confirms only
+    that a publish token was compromised.
+insurance:
+  responsible_party: The unidentified attacker; Cline accepts that its publishing token was compromised
+  liability_basis: admitted
+  loss_type: third_party
+  loss_bearer: Users who installed the altered release
+  recovery: unknown
+  recovery_detail: A corrected release followed in about eight hours. No loss was quantified.
+source_urls:
+- url: https://github.com/cline/cline/security/advisories/GHSA-9ppg-jx86-fqw7
+  title: Unauthorized npm publish of Cline CLI cline@2.3.0 with modified postinstall script to install
+    openclaw (GHSA-9ppg-jx86-fqw7)
+  publisher: Cline (GitHub security advisory)
+  source_type: company
+  accessed: '2026-12-14'
+- url: https://github.com/pranava0x0/vibe-coding-security/blob/main/advisories/2026-02-cline-clinejection.md
+  title: Cline "Clinejection" advisory
+  publisher: vibe-coding-security (pranava0x0, GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+- url: https://github.com/vectara/awesome-agent-failures/blob/main/docs/case-studies/cline-supply-chain-attack.md
+  title: Cline CLI supply chain attack (case study)
+  publisher: Vectara awesome-agent-failures (GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+- url: https://snyk.io/blog/cline-supply-chain-attack-prompt-injection-github-actions/
+  title: 'Cline supply chain attack: prompt injection in GitHub Actions'
+  publisher: Snyk
+  source_type: research
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+verification_status: verified_primary
+notes: The publish, timings and remediation are from Cline's advisory. The link between the triage-bot
+  injection and the token used on 17 February, the "wrong token rotated" detail and the figure of about
+  4,000 installs come from third-party trackers; Cline's advisory does not state them. Trackers also disagree
+  on whether the payload merely installed OpenClaw or also registered it as a service. The person who
+  published 2.3.0 is unidentified and, per the tracker, was not the researcher.
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

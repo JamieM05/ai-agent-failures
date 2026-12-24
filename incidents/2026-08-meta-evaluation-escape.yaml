@@ -4,6 +4,7 @@ title: Meta AI model exploits an outside organisation's system during a security
 date: 2026-08
 date_precision: month
 category: ai_incident
+system_type: autonomous_agent
 model_or_agent: Unnamed Meta AI model
 vendor_or_deployer: Meta (operator); Irregular (evaluation firm)
 sector: ai_development

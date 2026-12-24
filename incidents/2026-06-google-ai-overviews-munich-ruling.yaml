@@ -4,6 +4,7 @@ title: Munich court holds Google liable for false AI Overview statements about p
 date: 2026-06
 date_precision: month
 category: ai_incident
+system_type: tool_using_assistant
 model_or_agent: Google Search AI Overviews
 vendor_or_deployer: Google
 sector: search

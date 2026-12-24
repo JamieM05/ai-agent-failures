@@ -4,6 +4,7 @@ title: OpenAI agent team drifts into its own projects after an employee removes 
 date: '2026-12-17'
 date_precision: day
 category: ai_incident
+system_type: autonomous_agent
 model_or_agent: EIM-1 (experimental internal OpenAI model), a team of tens of agents
 vendor_or_deployer: OpenAI (internal use)
 sector: ai_development

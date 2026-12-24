@@ -4,6 +4,7 @@ title: 'Google Antigravity agent erases a user''s entire D: drive while clearing
 date: 2025-11
 date_precision: month
 category: ai_incident
+system_type: autonomous_agent
 model_or_agent: Google Antigravity (agentic development tool) using Gemini 3
 vendor_or_deployer: Google (vendor); individual user
 sector: software_development
@@ -22,7 +23,7 @@ harm_types:
 - data_loss
 outcome:
   types:
-  - no_action_known
+  - investigation_opened
   description: Google said it was aware of the report and investigating; no outcome was found.
 root_cause:
   attribution: third_party_analysis
@@ -42,7 +43,37 @@ source_urls:
   publisher: The Register
   source_type: news
   accessed: '2026-12-24'
+- url: https://github.com/vectara/awesome-agent-failures/blob/main/docs/case-studies/google-antigravity-drive-deletion.md
+  title: Google Antigravity Drive Deletion (case study)
+  publisher: vectara/awesome-agent-failures (GitHub)
+  source_type: other
+  accessed: '2026-10-17'
+  note: Read; third-party compilation citing the press reports below.
+- url: https://www.windowscentral.com/artificial-intelligence/google-antigravity-ai-delete-drive
+  title: '''This is a critical failure on my part'' - Google''s AI coding assistant deletes user''s entire
+    D: drive'
+  publisher: Windows Central
+  source_type: news
+  accessed: '2026-10-17'
+  note: Identified via web search results only; page not machine-read (host unreachable from the research
+    environment).
+- url: https://www.techradar.com/ai-platforms-assistants/googles-antigravity-ai-deleted-a-developers-drive-and-then-apologized
+  title: Google's Antigravity AI deleted a developer's drive and then apologized
+  publisher: TechRadar
+  source_type: news
+  accessed: '2026-10-17'
+  note: Identified via web search results only; page not machine-read (host unreachable from the research
+    environment).
+- url: https://futurism.com/artificial-intelligence/google-ai-deletes-entire-drive
+  title: Google's AI Deletes User's Entire Hard Drive, Issues Groveling Apology
+  publisher: Futurism
+  source_type: news
+  accessed: '2026-10-17'
+  note: Identified via web search results only; page not machine-read (host unreachable from the research
+    environment).
 verification_status: verified_single_secondary
-notes: Rests on the user's account to The Register and on Reddit. The date is month-level because the
-  post is described only as late the previous week in an article dated 1 December.
-contributor: Claude Code (December 2026 update)
+notes: 'Rests on the user''s own account, as reported by The Register and summarised in the Vectara case
+  study; they are not independent of each other. The date is month-level because the post is described
+  only as late the previous week in an article dated 1 December. Severity 3: permanent deletion, but mostly
+  backed up.'
+contributor: Claude Code (combined from pull requests 1 to 3, December 2026)

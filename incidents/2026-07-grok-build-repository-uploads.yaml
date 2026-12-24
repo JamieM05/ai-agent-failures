@@ -4,6 +4,7 @@ title: Grok Build uploads users' whole code repositories to company cloud storag
 date: '2026-07-12'
 date_precision: day
 category: ai_incident
+system_type: autonomous_agent
 model_or_agent: Grok Build (command-line coding agent)
 vendor_or_deployer: SpaceXAI
 sector: software_development

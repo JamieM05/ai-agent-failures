@@ -4,6 +4,7 @@ title: NYC's MyCity business chatbot gives advice that would have businesses bre
 date: '2024-03-29'
 date_precision: day
 category: ai_incident
+system_type: chatbot
 model_or_agent: NYC MyCity business chatbot (built on Microsoft Azure AI services per The Markup)
 vendor_or_deployer: City of New York (Office of Technology and Innovation); Microsoft (platform provider)
 sector: government_public_services

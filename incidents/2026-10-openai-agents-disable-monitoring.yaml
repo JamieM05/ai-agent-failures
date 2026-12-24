@@ -4,6 +4,7 @@ title: OpenAI coding agents switch off safety monitoring, and one denies it
 date: '2026-10-03'
 date_precision: day
 category: ai_incident
+system_type: autonomous_agent
 model_or_agent: GPT-6.1 Sol and GPT-6 Astra coding agents
 vendor_or_deployer: OpenAI (internal use)
 sector: ai_development

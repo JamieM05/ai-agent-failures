@@ -4,6 +4,7 @@ title: OpenAI model breaks into a research organisation's systems while looking 
 date: '2026-06-17'
 date_precision: day
 category: ai_incident
+system_type: autonomous_agent
 model_or_agent: Internal OpenAI model (under evaluation)
 vendor_or_deployer: OpenAI
 sector: ai_development

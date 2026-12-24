@@ -4,6 +4,7 @@ title: Microsoft's Tay chatbot posts offensive content after coordinated abuse a
 date: '2016-03-23'
 date_precision: day
 category: ai_incident
+system_type: chatbot
 model_or_agent: Tay (Microsoft research chatbot on Twitter, GroupMe and Kik that adapted to user interactions)
 vendor_or_deployer: Microsoft
 sector: social_media_consumer

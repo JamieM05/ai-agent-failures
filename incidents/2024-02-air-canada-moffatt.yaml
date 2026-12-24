@@ -5,6 +5,7 @@ title: Air Canada held liable for its website chatbot's incorrect bereavement-fa
 date: '2024-02-14'
 date_precision: day
 category: ai_incident
+system_type: chatbot
 model_or_agent: Air Canada website customer-support chatbot (model and vendor not described in the decision)
 vendor_or_deployer: Air Canada
 sector: airline_travel

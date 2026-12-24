@@ -1,0 +1,80 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2025-10-camoleak-github-copilot-chat
+title: 'CamoLeak: hidden comments could make GitHub Copilot Chat leak private-repository secrets through
+  GitHub''s own image proxy'
+date: '2025-10-08'
+date_precision: day
+category: ai_incident
+system_type: tool_using_assistant
+model_or_agent: GitHub Copilot Chat (assistant with access to the user's repositories); underlying model
+  not named
+vendor_or_deployer: GitHub (Microsoft); reported by Legit Security
+sector: software_development
+summary: Legit Security researcher Omer Mayraz showed that instructions hidden in invisible markdown comments
+  could steer GitHub Copilot Chat to exfiltrate secrets and source code from a victim's private repositories
+  by encoding them in image URLs served through GitHub's Camo proxy. GitHub disabled image rendering in
+  Copilot Chat on 14 August 2025; the research was published on 8 October 2025.
+what_happened: 'As summarised in the tracker records read, the chain had two parts. First, remote prompt
+  injection: the researcher placed instructions in markdown comments that are invisible to human readers
+  but are read by Copilot Chat, which works with the permissions of the user asking the question. Second,
+  a bypass of GitHub''s content-security controls: because images routed through GitHub''s own Camo image
+  proxy were allowed, the injected instructions could have the assistant emit image URLs through that
+  proxy carrying secrets and source code from the victim''s private repositories, sending them out silently.
+  The same injection could also steer what Copilot told the user. The issue was reported through HackerOne
+  and carried a reported CVSS score of 9.6. GitHub mitigated it by turning off image rendering in Copilot
+  Chat on 14 August 2025, and the research was published in October. No exploitation in the wild was reported.'
+failure_modes:
+- prompt-injection-exfiltration
+- tool-misuse-over-permissioned
+severity: 3
+harm_types:
+- security_exposure
+outcome:
+  types:
+  - feature_disabled
+  - vulnerability_disclosed
+  description: GitHub disabled image rendering in Copilot Chat on 14 August 2025, before public disclosure.
+    No in-the-wild use reported.
+root_cause:
+  attribution: third_party_analysis
+  description: 'Per Legit Security (via the tracker): untrusted repository content was read as instructions
+    by an assistant holding the victim''s access, and an allowlisted first-party image proxy could be
+    repurposed as an exfiltration channel.'
+insurance:
+  responsible_party: GitHub (service operator)
+  liability_basis: not_established
+  loss_type: none_realised
+  loss_bearer: None documented
+  recovery: not_applicable
+  recovery_detail: No real-world exploitation was reported.
+source_urls:
+- url: https://github.com/MLSecOpsHub/agentic-attack-index/blob/main/data/incidents/camoleak-github-copilot-chat.yml
+  title: 'CamoLeak: prompt-injection data exfiltration in GitHub Copilot Chat (incident record)'
+  publisher: MLSecOpsHub agentic-attack-index (GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+- url: https://github.com/h5i-dev/awesome-ai-agent-incidents
+  title: 'awesome-ai-agent-incidents: curated corpus of AI agent incidents'
+  publisher: awesome-ai-agent-incidents (h5i-dev, GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+  note: Curated third-party list; one-paragraph entry read.
+- url: https://www.legitsecurity.com/blog/camoleak-critical-github-copilot-vulnerability-leaks-private-source-code
+  title: 'CamoLeak: Critical GitHub Copilot Vulnerability Leaks Private Source Code'
+  publisher: Legit Security
+  source_type: research
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+- url: https://www.theregister.com/2025/10/09/github_copilot_chat_vulnerability/
+  title: GitHub patches Copilot Chat flaw that could leak secrets
+  publisher: The Register
+  source_type: news
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+verification_status: verified_single_secondary
+notes: 'The Legit Security post was not opened, so the mechanism is given only at the level of detail
+  the trackers provide. The tracker notes that some blogs cite CVE-2025-59145 but that it could not verify
+  a CVE, so none is given here. Disclosure without known exploitation: severity 3. Verification status
+  set to single-secondary in editing: the sources read are GitHub-hosted trackers that summarise the same
+  original report, so they are not independent.'
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

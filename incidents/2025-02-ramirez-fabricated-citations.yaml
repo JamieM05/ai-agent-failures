@@ -4,6 +4,7 @@ title: Judge recommends USD 15,000 sanction for attorney's AI-invented case cita
 date: 2025-02
 date_precision: month
 category: ai_incident
+system_type: chatbot
 model_or_agent: Generative AI drafting tools (not named in the source)
 vendor_or_deployer: Attorney Rafael Ramirez (user)
 sector: legal

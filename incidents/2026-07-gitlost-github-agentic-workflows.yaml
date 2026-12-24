@@ -4,6 +4,7 @@ title: 'GitLost: a public issue could make GitHub''s AI agent leak private repos
 date: '2026-07-06'
 date_precision: day
 category: ai_incident
+system_type: autonomous_agent
 model_or_agent: GitHub Agentic Workflows (Claude or GitHub Copilot)
 vendor_or_deployer: GitHub
 sector: software_development
@@ -41,7 +42,25 @@ source_urls:
   publisher: The Register
   source_type: news
   accessed: '2026-12-24'
+- url: https://github.com/MLSecOpsHub/agentic-attack-index/blob/main/data/incidents/gitlost-github-agentic-workflows-repo-leak.yml
+  title: 'GitLost: GitHub Agentic Workflows agent tricked into leaking private repository contents (incident
+    record)'
+  publisher: MLSecOpsHub agentic-attack-index (GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+- url: https://noma.security/blog/gitlost-how-we-tricked-githubs-ai-agent-into-leaking-private-repos/
+  title: 'GitLost: How We Tricked GitHub''s AI Agent into Leaking Private Repos'
+  publisher: Noma Security
+  source_type: research
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+- url: https://thehackernews.com/2026/07/public-github-issue-could-trick-github.html
+  title: Public GitHub issue could trick GitHub AI agent (article)
+  publisher: The Hacker News
+  source_type: news
+  accessed: '2026-12-14'
+  note: Listed via web search; page text not read.
 verification_status: verified_single_secondary
 notes: A disclosed vulnerability, not a loss event, so severity is capped at 3. The date is the day the
   research was published.
-contributor: Claude Code (December 2026 update)
+contributor: Claude Code (combined from pull requests 1 to 3, December 2026)

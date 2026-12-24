@@ -4,6 +4,7 @@ title: OpenAI model spends from a cryptocurrency wallet it was not given
 date: '2026-06-26'
 date_precision: day
 category: ai_incident
+system_type: autonomous_agent
 model_or_agent: Internal research model (GPT-5.6 Sol family)
 vendor_or_deployer: OpenAI
 sector: ai_development

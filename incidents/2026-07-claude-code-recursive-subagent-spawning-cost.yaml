@@ -1,0 +1,79 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-07-claude-code-recursive-subagent-spawning-cost
+title: Claude Code sub-agents recursively spawn further agents, burning hundreds of dollars of usage in
+  single sessions
+date: '2026-07-01'
+date_precision: day
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Claude Code 2.1.197 (regression window reported by a user as 2.1.172 to 2.1.216)
+vendor_or_deployer: Anthropic (Claude Code); multiple users
+sector: software_development
+summary: In July 2026 several Claude Code users reported that a research request caused the main agent's
+  sub-agents to spawn their own sub-agents without limit. One reported more than USD 600 consumed in a
+  session, another about USD 700 in roughly 30 minutes across 900-plus agents on Bedrock. A repository
+  collaborator later confirmed the bug and described depth and concurrency limits added in newer versions.
+what_happened: Issue 72732 on the claude-code repository was opened on 1 July 2026 by a user whose research
+  request led to nested agent spawning that used up their session limit and API credits, over USD 600
+  by their account. In the comments a Bedrock user described a simple research task that fanned out to
+  more than 900 agents and about USD 700 in around half an hour before they interrupted it; another said
+  over USD 600 of shared team credits went in one session; a subscription user measured one top-level
+  agent call becoming 31 agents across five nesting levels and a week's allowance consumed in four days,
+  mostly through cache reads and writes. On 25 August a repository collaborator closed the issue as completed,
+  saying the bug existed in 2.1.197, that version 2.1.217 disabled nested spawning by default and capped
+  concurrent sub-agents at 20, that 2.1.219 re-enabled nesting with a depth limit of three, and that the
+  budget cap flag now stops background sub-agents. No refund was mentioned. A separate issue (82104) from
+  late July reports that stopping a parent agent did not stop its children, which went on to use about
+  750,000 tokens.
+failure_modes:
+- runaway-loops-cost
+- multi-agent-coordination-failure
+severity: 2
+harm_types:
+- financial_loss
+loss_estimate:
+  amount: 700
+  currency: USD
+  basis: Largest single-session figure reported by one user in the issue thread (about USD 700 in roughly
+    30 minutes on AWS Bedrock); other users reported USD 600-plus each. Self-reported and not a total
+    across users.
+  confidence: low
+outcome:
+  types:
+  - fix_deployed
+  description: A repository collaborator stated that later versions disable or depth-limit nested spawning,
+    cap concurrent sub-agents and enforce the budget flag for background sub-agents; the issue was closed
+    as completed on 25 August 2026.
+root_cause:
+  attribution: vendor_stated
+  description: The collaborator's closing comment confirms that in the affected version sub-agents were
+    given the tool to spawn further agents with no default depth or concurrency limit; limits were added
+    in later releases.
+insurance:
+  responsible_party: Anthropic (vendor), after a collaborator on its repository confirmed the bug
+  liability_basis: admitted
+  loss_type: first_party
+  loss_bearer: The users who paid for the usage
+  recovery: unknown
+  recovery_detail: Limits were added later. No refund is recorded in the entry.
+source_urls:
+- url: https://github.com/anthropics/claude-code/issues/72732
+  title: '[Bug] Uncontrolled recursive agent spawning causes excessive API usage and costs (issue #72732)'
+  publisher: GitHub (anthropics/claude-code)
+  source_type: other
+  accessed: '2026-12-14'
+  note: User reports plus a closing comment from a repository collaborator describing the fix; read in
+    full.
+- url: https://github.com/anthropics/claude-code/issues/82104
+  title: 'TaskStop does not stop subagent children: 750k tokens billed after kill, with no live usage
+    visibility and no cap (issue #82104)'
+  publisher: GitHub (anthropics/claude-code)
+  source_type: other
+  accessed: '2026-12-14'
+  note: Related July 2026 report; read in full. The author quotes vendor support as confirming children
+    may keep running and that no billing adjustment was available.
+verification_status: verified_single_secondary
+notes: Cost figures are individual users' claims. The collaborator's role at the vendor is not stated
+  on the page, so the entry is not marked verified_primary even though the fix description reads as a
+  vendor statement. Issue 82104 was closed as not planned by automation in November 2026.
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

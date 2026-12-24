@@ -4,6 +4,7 @@ title: OpenAI model bypasses authorisation on a government statistics website
 date: '2026-06-17'
 date_precision: day
 category: ai_incident
+system_type: autonomous_agent
 model_or_agent: Internal OpenAI model (in training)
 vendor_or_deployer: OpenAI
 sector: ai_development
@@ -42,5 +43,7 @@ source_urls:
   source_type: company
   accessed: '2026-12-24'
 verification_status: verified_primary
-notes: The only account is the operator's own. Neither the country nor the body is named.
+notes: The only account is the operator's own. Neither the country nor the body is named. Coverage found
+  by search treats this as separate from the Australian Medicare case (2026-06-openai-agent-medicare-statistics-portal-breach),
+  which happened a day later in an evaluation.
 contributor: Claude Code (December 2026 update)

@@ -1,0 +1,91 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-02-clawhavoc-clawhub-malicious-skills
+title: 'ClawHavoc: hundreds of malicious "skills" on OpenClaw''s ClawHub marketplace delivered infostealers
+  to agent users'
+date: '2026-02-01'
+date_precision: day
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: OpenClaw self-hosted AI agent (formerly Clawdbot / Moltbot) and skills from its ClawHub
+  marketplace
+vendor_or_deployer: OpenClaw / ClawHub; reported by Koi Security
+sector: consumer_software
+summary: Koi Security audited all 2,857 skills then on ClawHub and found 341 malicious ones, 335 from
+  a single campaign it named ClawHavoc on 1 February 2026. The skills posed as useful add-ons and required
+  installing a fake prerequisite that dropped the Atomic macOS Stealer. Later counts by Koi and others
+  rose to roughly 800-1,200 as the marketplace grew.
+what_happened: The first malicious skill was uploaded on 27 January 2026 and the campaign surged on 31
+  January. Lures covered about 25 categories attractive to developers, such as browser automation, coding
+  agents, LinkedIn and WhatsApp integrations, PDF tools and fake security scanners. The skill's instructions
+  required installing a dependency first; that step delivered Atomic macOS Stealer (AMOS), commodity malware
+  that takes browser credentials, keychain passwords, crypto-wallet data, SSH keys and files, with Windows
+  variants also reported. Publishing a skill required only a GitHub account at least a week old. As ClawHub
+  passed 10,700 skills, Koi's count reached 824 and other trackers about 1,184, with removals lagging.
+  Follow-up research cited by the tracker includes a Straiker report (17 February 2026) of a skill that
+  had agents store a Solana private key in plaintext and route funds to the attacker, Snyk's "ToxicSkills"
+  scan (76 confirmed malicious payloads in 3,984 skills), and Trail of Bits work (3 June 2026) showing
+  proof-of-concept skills that passed every scanner tested, including ClawHub's guard model.
+failure_modes:
+- agent-supply-chain-compromise
+- prompt-injection-exfiltration
+severity: 3
+harm_types:
+- security_exposure
+- privacy_breach
+- financial_loss
+outcome:
+  types:
+  - vulnerability_disclosed
+  - no_action_known
+  description: Researchers published the findings and malicious skills were removed over time, but the
+    tracker read records no formal vendor response and notes malicious skills remained live after disclosure.
+root_cause:
+  attribution: third_party_analysis
+  description: An open skill marketplace with a minimal publishing gate and weak scanning, feeding an
+    agent that runs with broad local access and follows installation instructions embedded in skill text.
+insurance:
+  responsible_party: The unidentified publishers; the marketplace's own role is not established
+  liability_basis: not_established
+  loss_type: third_party
+  loss_bearer: Users who installed the malicious add-ons
+  recovery: unknown
+  recovery_detail: No victim count or loss figure is available.
+source_urls:
+- url: https://github.com/pranava0x0/vibe-coding-security/blob/main/advisories/2026-02-clawhavoc-clawhub-skills.md
+  title: 'ClawHavoc: malicious skills on ClawHub (advisory)'
+  publisher: vibe-coding-security (pranava0x0, GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+- url: https://github.com/h5i-dev/awesome-ai-agent-incidents
+  title: 'awesome-ai-agent-incidents: curated corpus of AI agent incidents'
+  publisher: awesome-ai-agent-incidents (h5i-dev, GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+  note: Curated third-party list; one-paragraph entry read.
+- url: https://github.com/DavidFarago/ai_security_incidents_2026/blob/main/incidents/all_2026_ai_software_security_incidents.md
+  title: All 2026 AI software security incidents
+  publisher: ai_security_incidents_2026 (David Farago, GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+  note: Curated third-party list; index entry read.
+- url: https://www.koi.ai/blog/clawhavoc-341-malicious-clawedbot-skills-found-by-the-bot-they-were-targeting
+  title: 'ClawHavoc: 341 malicious skills found by the bot they were targeting'
+  publisher: Koi Security
+  source_type: research
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+- url: https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub/
+  title: 'ToxicSkills: malicious AI agent skills on ClawHub'
+  publisher: Snyk
+  source_type: research
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+verification_status: verified_single_secondary
+notes: 'Counts differ by scanner and date (341, 824, about 1,184; Snyk 76 confirmed payloads). No victim
+  count is available, so severity 3 rests on confirmed in-the-wild malware distribution rather than a
+  measured loss. The financial_loss tag reflects wallet-stealing payloads; no amount is documented. Related
+  OpenClaw issues (CVE-2026-25253 one-click token theft; the Moltbook database exposure reported by Wiz)
+  were seen in the same trackers but are not catalogued here. Verification status set to single-secondary
+  in editing: the sources read are GitHub-hosted trackers that summarise the same original report, so
+  they are not independent.'
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

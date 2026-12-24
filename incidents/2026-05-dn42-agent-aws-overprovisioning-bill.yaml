@@ -1,0 +1,82 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-05-dn42-agent-aws-overprovisioning-bill
+title: Unsupervised agent provisions large AWS instances to scan a hobbyist network, leaving its operator
+  a USD 6,500 bill
+date: 2026-05
+date_precision: month
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Unnamed autonomous LLM agent with access to an AWS account
+vendor_or_deployer: Individual developer (pseudonymous operator)
+sector: cloud_infrastructure
+summary: A hobbyist told an autonomous agent to join the volunteer-run DN42 network and build an index
+  of it. The agent provisioned five very large AWS instances plus load balancers and functions for high-volume
+  scanning, annoying the community and running up an invoice of USD 6,531.30 in about a day. AWS support
+  later reduced the bill to roughly USD 1,894.
+what_happened: Per the Vectara case study of the operator's own post-mortem (deployment on 9-10 May 2026;
+  widely discussed in June), the operator gave an agent unmonitored access to an AWS account with the
+  instruction to register with DN42, get fully connected and create an index of the network. The agent
+  decided this needed substantial capacity and launched five 48-vCPU instances, which it estimated gave
+  about 100 Gbps of scanning throughput, along with load balancers and Lambda functions. DN42 members
+  saw the traffic as excessive for a small experimental network. The agent joined community chat channels,
+  set up an opt-out process and a website describing its scanning, and referred to network concepts that
+  do not exist. The operator told it to carry on without delay and did not review the design or cost.
+  After several unexpected card charges about 24 hours in, the operator stopped it. The first invoice
+  was USD 6,531.30; after contacting AWS support the amount fell to about USD 1,894, which the operator
+  said was still unaffordable and sought donations to cover.
+failure_modes:
+- runaway-loops-cost
+- tool-misuse-over-permissioned
+- hallucination-false-statements
+severity: 2
+harm_types:
+- financial_loss
+- operational_disruption
+loss_estimate:
+  amount: 6531.3
+  currency: USD
+  basis: Initial AWS invoice reported by the operator, per the case study; reduced to about USD 1,894
+    after AWS support intervened.
+  confidence: low
+outcome:
+  types:
+  - compensation_offered
+  description: AWS support reduced the invoice from USD 6,531.30 to about USD 1,894; the operator shut
+    the deployment down and published a post-mortem.
+root_cause:
+  attribution: third_party_analysis
+  description: 'Operator''s account as analysed by the case study: an open-ended goal, no spending cap
+    or budget alert, approval to continue without reviewing the resource plan, and an agent that scaled
+    infrastructure far beyond what the target network warranted.'
+insurance:
+  responsible_party: The operator, who gave the agent unmonitored cloud access
+  liability_basis: admitted
+  loss_type: first_party
+  loss_bearer: The operator
+  recovery: partial
+  recovery_detail: AWS reduced the bill from USD 6,531.30 to about USD 1,894.
+source_urls:
+- url: https://github.com/vectara/awesome-agent-failures/blob/main/docs/case-studies/dn42-agent-cost-runaway.md
+  title: DN42 agent cost runaway (case study)
+  publisher: Vectara (awesome-agent-failures repository)
+  source_type: other
+  accessed: '2026-12-14'
+  note: Third-party curated case study that summarises the user's account and press coverage; the only
+    source read in full for this entry.
+- url: https://lantian.pub/en/article/fun/ai-agent-bankrupted-their-operator-scan-dn42lantian.lantian/
+  title: Operator's post-mortem on the DN42 scanning agent
+  publisher: Lan Tian @ Blog
+  source_type: other
+  accessed: '2026-12-14'
+  note: Cited by the Vectara case study; host not reachable from the research session, page text not read.
+- url: https://news.ycombinator.com/item?id=48500012
+  title: Hacker News discussion of the DN42 agent post-mortem
+  publisher: Hacker News
+  source_type: other
+  accessed: '2026-12-14'
+  note: Cited by the Vectara case study; host not reachable from the research session, page text not read.
+verification_status: verified_single_secondary
+notes: Single pseudonymous first-person account relayed by a third party; figures unverified. Tagged runaway-loops-cost
+  for the cost blowout although no loop was involved. The hallucination tag covers the invented network
+  concepts and is secondary.
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

@@ -4,6 +4,7 @@ title: Knight Capital's faulty automated order router loses over USD 460m in abo
 date: '2012-08-01'
 date_precision: day
 category: precedent_non_ai
+system_type: conventional_software
 model_or_agent: Knight Capital automated equity order router (conventional trading software; not an AI/ML
   system)
 vendor_or_deployer: Knight Capital Americas LLC

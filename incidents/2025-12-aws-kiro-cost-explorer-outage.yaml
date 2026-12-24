@@ -4,6 +4,7 @@ title: AWS service disrupted for a reported 13 hours after its Kiro agent rebuil
 date: 2025-12
 date_precision: month
 category: ai_incident
+system_type: autonomous_agent
 model_or_agent: Kiro (AWS agentic coding tool)
 vendor_or_deployer: Amazon Web Services
 sector: cloud_infrastructure

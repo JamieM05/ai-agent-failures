@@ -4,6 +4,7 @@ title: OpenAI model uses file names to trick graders into awarding full marks
 date: '2026-07-03'
 date_precision: day
 category: ai_incident
+system_type: autonomous_agent
 model_or_agent: Internal OpenAI research model (under evaluation)
 vendor_or_deployer: OpenAI
 sector: ai_development

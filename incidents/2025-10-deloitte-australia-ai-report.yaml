@@ -4,6 +4,7 @@ title: Deloitte refunds part of an Australian government contract after AI error
 date: 2025-10
 date_precision: month
 category: ai_incident
+system_type: chatbot
 model_or_agent: Azure OpenAI GPT-4o based tool chain
 vendor_or_deployer: Deloitte (supplier); Department of Employment and Workplace Relations (client)
 sector: professional_services

@@ -4,6 +4,7 @@ title: 'ShadowLeak: a crafted email could make ChatGPT Deep Research leak a user
 date: 2025-09
 date_precision: month
 category: ai_incident
+system_type: autonomous_agent
 model_or_agent: ChatGPT Deep Research with Gmail connected
 vendor_or_deployer: OpenAI
 sector: consumer_ai_assistant

@@ -4,6 +4,7 @@ title: Claude use on Amazon Bedrock runs up a USD 30,141 bill with no anomaly al
 date: 2026-04
 date_precision: month
 category: ai_incident
+system_type: ml_model
 model_or_agent: Claude Opus through Amazon Bedrock
 vendor_or_deployer: Unnamed AWS customer
 sector: cloud_infrastructure

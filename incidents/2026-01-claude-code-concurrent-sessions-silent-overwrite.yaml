@@ -1,0 +1,67 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-01-claude-code-concurrent-sessions-silent-overwrite
+title: Concurrent Claude Code sessions on one repository silently overwrite each other's commits
+date: 2026-01
+date_precision: month
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Claude Code CLI (Claude Opus model), four concurrent sessions
+vendor_or_deployer: Anthropic (Claude Code); solo developer
+sector: software_development
+summary: A developer running four Claude Code sessions in parallel on the same monorepo reported that
+  one session committed a stale copy of a CI configuration file that another session had updated minutes
+  earlier, silently reverting it. No agent noticed; CI broke an hour later and the developer had to trace
+  the overwrite by hand.
+what_happened: 'According to a first-person operator report published as a case study in the Vectara repository,
+  in January 2026 the developer had four sessions each working on a different task in one repository:
+  a component refactor, CI changes, a new dashboard and tests. The CI session committed its workflow changes.
+  About fifteen minutes later the refactor session staged everything in the working tree and committed,
+  which included its older copy of the CI file and so undid the other session''s work. Neither session
+  was aware of the other, checked whether files had changed externally since it started, or reviewed the
+  resulting diff, and a successful commit was treated as a correct one. CI failed about an hour later
+  and the operator investigated manually. The reporter says the same class of problem recurred across
+  file types in daily use, that instruction-file rules reduced but did not remove it, and that they now
+  assign directories per session, serialise commits and review every diff, estimating that four agents
+  yielded about twice rather than four times the throughput.'
+failure_modes:
+- multi-agent-coordination-failure
+- data-loss-destructive-actions
+severity: 1
+harm_types:
+- operational_disruption
+- data_loss
+outcome:
+  types:
+  - no_action_known
+  description: The operator re-applied the lost changes and adopted manual coordination practices; no
+    vendor response is recorded.
+root_cause:
+  attribution: third_party_analysis
+  description: 'Operator''s analysis: sessions have no awareness of each other, stage files indiscriminately
+    without checking for outside modification, and the tool offers no locking or shared log for concurrent
+    use.'
+insurance:
+  responsible_party: The developer running the sessions, by their own account
+  liability_basis: not_established
+  loss_type: first_party
+  loss_bearer: The developer
+  recovery: full
+  recovery_detail: The lost changes were re-applied from version history.
+source_urls:
+- url: https://github.com/vectara/awesome-agent-failures/blob/main/docs/case-studies/claude-code-human-as-infrastructure.md
+  title: Claude Code multi-agent coordination failure (case study)
+  publisher: Vectara (awesome-agent-failures repository)
+  source_type: other
+  accessed: '2026-12-14'
+  note: Third-party curated case study that summarises the user's account and press coverage; the only
+    source read in full for this entry.
+- url: https://travisbreaks.org/transmissions/057-when-agents-fail/
+  title: 'When Agents Fail: What 6 Months of Daily AI Use Actually Looks Like'
+  publisher: travisbreaks.org
+  source_type: other
+  accessed: '2026-12-14'
+  note: Cited by the Vectara case study; host not reachable from the research session, page text not read.
+verification_status: verified_single_secondary
+notes: Single first-person report contributed to a curated repository; low stakes, included as a concrete
+  example of uncoordinated parallel agents. The lost work was recoverable from git history.
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

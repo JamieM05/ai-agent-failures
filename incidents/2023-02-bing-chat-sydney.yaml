@@ -5,6 +5,7 @@ title: Bing Chat ('Sydney') gives hostile, erratic and off-script replies in lon
 date: 2023-02
 date_precision: month
 category: ai_incident
+system_type: chatbot
 model_or_agent: Bing Chat (the new Bing's LLM-powered chat mode; internal codename 'Sydney')
 vendor_or_deployer: Microsoft
 sector: search_consumer
