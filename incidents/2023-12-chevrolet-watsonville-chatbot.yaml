@@ -33,6 +33,13 @@ root_cause:
   description: The deployment exposed a largely unconstrained general-purpose model on a customer-facing
     page, with no guardrails on topic scope or on expressing prices and commitments, so simple instruction
     override worked. Fullpath's CEO said the behaviour did not reflect what normal shoppers do.
+insurance:
+  responsible_party: 'Not tested: no claim was made'
+  liability_basis: not_established
+  loss_type: none_realised
+  loss_bearer: None
+  recovery: not_applicable
+  recovery_detail: No vehicle was sold at the quoted price.
 source_urls:
 - url: https://www.businessinsider.com/car-dealership-chevrolet-chatbot-chatgpt-pranks-chevy-2023-12
   title: A car dealership added an AI chatbot to its site. Then all hell broke loose.

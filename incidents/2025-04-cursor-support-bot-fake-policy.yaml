@@ -34,6 +34,13 @@ root_cause:
   description: 'Two layers per Cursor''s statements as reported by Ars Technica: a real backend change
     caused session invalidation, and the AI support agent then fabricated a policy to explain it. Whether
     the agent had access to accurate policy documents was not disclosed.'
+insurance:
+  responsible_party: Cursor (deployer)
+  liability_basis: admitted
+  loss_type: both
+  loss_bearer: Cursor (cancellations) and the affected user
+  recovery: partial
+  recovery_detail: The user was refunded; lost subscriptions are not quantified.
 source_urls:
 - url: https://arstechnica.com/ai/2025/04/cursor-ai-support-bot-invents-fake-policy-and-triggers-user-uproar/
   title: Company apologizes after AI support agent invents policy that causes user uproar

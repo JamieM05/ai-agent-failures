@@ -40,6 +40,13 @@ root_cause:
   description: Zillow said price-forecasting volatility far exceeded what it had modelled, that it unintentionally
     purchased homes above its estimates of future selling prices, and that renovation and resale capacity
     constraints compounded the problem.
+insurance:
+  responsible_party: Zillow
+  liability_basis: admitted
+  loss_type: first_party
+  loss_bearer: Zillow
+  recovery: unknown
+  recovery_detail: The write-down was taken in Zillow's results; no recovery is recorded.
 source_urls:
 - url: https://investors.zillowgroup.com/news-and-events/news/news-details/2021/Zillow-Group-Reports-Third-Quarter-2021-Financial-Results--Shares-Plan-to-Wind-Down-Zillow-Offers-Operations/default.aspx
   title: Zillow Group Reports Third-Quarter 2021 Financial Results & Shares Plan to Wind Down Zillow Offers

@@ -4,12 +4,12 @@ A curated, comprehensive database of known AI and agent failures: every known fa
 
 It is the seed corpus for an **agent-failure eval and insurance data business**: a structured, source-linked record of how AI systems and autonomous agents go wrong, what it cost, and how it could have been detected.
 
-> **Status: early seed (v0.1).** 12 verified incidents, a 14-mode taxonomy, schemas, a validator, and pointers to public trace datasets. See [Status and roadmap](#status-and-roadmap).
+> **Status: v0.2, reviewed 24 December 2026.** 42 incidents (half rest on a single source and are marked as such), a 14-mode taxonomy, schemas, a validator, and pointers to public trace datasets. See [Status and roadmap](#status-and-roadmap).
 
 ## Purpose
 
 - **Evals:** turn real failures into repeatable tests. Each failure mode in [`taxonomy/`](taxonomy/failure-modes.md) carries a detection/eval idea, and [`traces/`](traces/README.md) defines a format for step-level agent traces.
-- **Insurance and risk data:** give underwriters and risk teams consistent fields for severity, harm type, loss estimate (with basis and confidence), outcome and root cause, each tied to public sources.
+- **Insurance and risk data:** give underwriters and risk teams consistent fields for severity, harm type, loss estimate (with basis and confidence), responsible party, first- or third-party loss, recovery, outcome and root cause, each tied to public sources.
 - **A shared vocabulary:** one failure-mode taxonomy used across incidents, traces and evals.
 
 ## Repository layout
@@ -39,6 +39,7 @@ Each file in `incidents/` is one YAML record validated against [`schema/incident
 | `failure_modes[]` | ids from the taxonomy |
 | `severity` (1-5), `harm_types[]` | rubric in [`schema/README.md`](schema/README.md) |
 | `loss_estimate` (optional) | `amount`, `currency`, `basis`, `confidence` |
+| `insurance` | responsible party, basis of liability, first- or third-party loss, who bore it, and recovery |
 | `outcome`, `root_cause` | what happened next, and who established the cause (court/regulator, vendor, third party) |
 | `source_urls[]` | each with title, publisher, type and `accessed` date |
 | `verification_status`, `notes`, `contributor` | provenance |
@@ -48,6 +49,12 @@ Run `pip install -r scripts/requirements.txt && python scripts/validate.py` to c
 ## How to contribute
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). In short: open an issue with the new-incident template or a pull request adding one YAML file, with real sources, our-own-words text, and a passing `scripts/validate.py`.
+
+## What counts as a failure
+
+The bar for *failure* is deliberately low, because insurers need near misses and small losses as well as headline events. Minor incidents, disclosed vulnerabilities with no known exploitation, and failures inside AI labs all qualify; `severity` separates them. The bar for *evidence* is unchanged: see below. Criminals using AI as a tool are out of scope unless a deployed AI system itself failed.
+
+This is not a random sample. Incidents that were published, dramatic or voluntarily disclosed are over-represented, so counts here must not be used as claim frequencies.
 
 ## Verifiability rule
 
@@ -61,11 +68,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). In short: open an issue with the new-inc
 
 ## Status and roadmap
 
-**Now (v0.1):** 12 incidents (10 `ai_incident` entries, one of which is a security-vulnerability disclosure with no known in-the-wild exploitation; 1 `precedent_ml`; 1 `precedent_non_ai`), 14 failure modes, schemas, validator.
+**Now (v0.2):** 42 incidents (40 `ai_incident`, 1 `precedent_ml`, 1 `precedent_non_ai`), 14 failure modes, schemas, validator. Every failure mode now has at least one incident. By verification level: 15 primary, 6 multiple secondary, 21 single secondary.
 
 **Next:**
-- Cover the failure modes that currently have no verified incident: reward hacking / specification gaming, privacy leaks, multi-agent coordination failure.
-- Add more verified incidents per mode, especially agentic ones with quantified losses.
+- Find second or primary sources for the 21 single-source entries.
+- Work through the open candidates in [`incidents/README.md`](incidents/README.md).
+- Add more incidents with quantified losses: only 8 of 42 have a figure.
 - Import and normalise a small sample of public traces into `traces/` (respecting their licences) and link them to incidents.
 - Add automated link-checking and a CI workflow running `scripts/validate.py`.
 - Add loss-estimate guidance for insurance use (basis conventions, currency normalisation).

@@ -32,6 +32,13 @@ root_cause:
   description: DPD attributed the behaviour to an error following a system update the day before. It had
     run an AI element in the chat for several years. The BBC notes chatbots built on large language models
     can often be convinced to say things they were not designed to say.
+insurance:
+  responsible_party: DPD (deployer)
+  liability_basis: admitted
+  loss_type: third_party
+  loss_bearer: No quantified loss identified
+  recovery: not_applicable
+  recovery_detail: No financial loss was reported.
 source_urls:
 - url: https://www.bbc.com/news/technology-68025677
   title: DPD error caused chatbot to swear at customer

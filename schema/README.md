@@ -20,12 +20,23 @@
 | `severity` | yes | 1-5, see below |
 | `harm_types[]` | yes | financial_loss, data_loss, privacy_breach, security_exposure, reputational, legal_liability, regulatory_action, consumer_harm, physical_safety, market_disruption, operational_disruption, misinformation |
 | `loss_estimate` | no | `amount`, `currency` (ISO 4217), `basis`, `confidence` (high / medium / low) |
+| `insurance` | no | `responsible_party`, `liability_basis`, `loss_type`, `loss_bearer`, `recovery`, `recovery_detail`; see below. Expected on new entries |
 | `outcome` | yes | `types[]` (enum) and `description` |
 | `root_cause` | yes | `attribution` (`court_or_regulator_finding`, `vendor_stated`, `third_party_analysis`, `unknown`) and `description` |
 | `source_urls[]` | yes | each: `url`, `title`, `publisher`, `source_type`, `accessed` (YYYY-MM-DD), optional `note` |
 | `verification_status` | yes | see below |
 | `notes` | no | caveats and context |
 | `contributor` | yes | who added it |
+
+### Insurance block
+
+Records what the sources say about who answered for the failure and who carried the loss. It is not legal advice or an opinion on cover.
+
+| field | values |
+|---|---|
+| `liability_basis` | `court_or_regulator_finding`; `admitted` (the party publicly accepted that its system or conduct was the cause, which is not an admission of legal liability); `disputed`; `not_established` |
+| `loss_type` | `first_party` (the deployer or user of the system), `third_party` (someone else), `both`, `none_realised` |
+| `recovery` | `full`, `partial`, `none`, `not_applicable`, `unknown`. Covers restored data and service as well as money; `recovery_detail` says which |
 
 ### Severity scale (1-5)
 

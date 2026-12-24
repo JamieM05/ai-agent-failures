@@ -17,6 +17,8 @@ labels: new-incident
 
 **Harm and any quantified loss** (amount, currency, what it measures)
 
+**Who was responsible, who bore the loss, and was it recovered?**
+
 **Outcome** (ruling, shutdown, fix, compensation, none known)
 
 **Sources** (public URLs; mark which are primary: court, regulator, company)

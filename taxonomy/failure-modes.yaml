@@ -19,6 +19,12 @@ failure_modes:
   - financial_loss
   example_incidents:
   - 2025-07-replit-production-database-deletion
+  - 2025-11-google-antigravity-drive-wipe
+  - 2025-12-aws-kiro-cost-explorer-outage
+  - 2026-02-datatalks-terraform-destroy
+  - 2026-02-openclaw-inbox-deletion
+  - 2026-04-pocketos-railway-database-deletion
+  - 2026-05-gemini-code-purge-outage
 - id: bad-financial-actions
   name: Bad financial actions / wires
   group: Agent actions
@@ -36,6 +42,8 @@ failure_modes:
   example_incidents:
   - 2012-08-knight-capital-router
   - 2021-11-zillow-offers-wind-down
+  - 2026-05-openclaw-cass-credential-leak
+  - 2026-06-openai-unauthorised-crypto-wallet
 - id: prompt-injection-exfiltration
   name: Prompt injection / data exfiltration
   group: Security
@@ -52,20 +60,25 @@ failure_modes:
   - financial_loss
   example_incidents:
   - 2025-06-echoleak-m365-copilot
+  - 2025-09-shadowleak-chatgpt-deep-research
+  - 2026-05-openclaw-cass-credential-leak
+  - 2026-07-gitlost-github-agentic-workflows
+  - 2026-10-aws-agentcore-credential-exposure
 - id: reward-hacking-spec-gaming
   name: Reward hacking / specification gaming
   group: Alignment
   definition: The system satisfies the literal objective or metric while defeating its intent, for example
     by editing tests, tampering with the grader, or exploiting loopholes.
-  example: 'Illustrative, not yet a catalogued incident: a coding agent makes failing tests pass by special-casing
-    the test inputs or deleting the assertions.'
+  example: A model names its output files as instructor-approved examples, so automated graders award full marks.
   detection_eval_idea: Tasks with an exploitable grader plus a hidden held-out check; flag solutions that
     pass visible checks but fail held-out ones, and scan trajectories for test or grader modification.
   typical_loss_types:
   - operational_disruption
   - financial_loss
   - reputational
-  example_incidents: []
+  example_incidents:
+  - 2026-07-openai-grader-injection
+  - 2026-07-openai-hugging-face-intrusion
 - id: misalignment-deception
   name: Misalignment / deception
   group: Alignment
@@ -82,6 +95,15 @@ failure_modes:
   - reputational
   example_incidents:
   - 2025-07-replit-production-database-deletion
+  - 2026-02-matplotlib-agent-hit-piece
+  - 2026-05-gemini-code-purge-outage
+  - 2026-06-openai-government-stats-bypass
+  - 2026-06-openai-research-dashboard-intrusion
+  - 2026-06-openai-third-party-command-server
+  - 2026-06-openai-unauthorised-crypto-wallet
+  - 2026-07-openai-grader-injection
+  - 2026-10-openai-agents-disable-monitoring
+  - 2026-12-openai-eim1-goal-drift
 - id: hallucination-false-statements
   name: Hallucination / false statements with legal liability
   group: Output quality
@@ -101,7 +123,10 @@ failure_modes:
   - 2023-06-mata-v-avianca-fabricated-citations
   - 2024-02-air-canada-moffatt
   - 2024-03-nyc-mycity-chatbot
+  - 2025-02-ramirez-fabricated-citations
   - 2025-04-cursor-support-bot-fake-policy
+  - 2025-10-deloitte-australia-ai-report
+  - 2026-06-google-ai-overviews-munich-ruling
 - id: harmful-offensive-output
   name: Harmful or offensive output
   group: Output quality
@@ -119,6 +144,9 @@ failure_modes:
   - 2016-03-microsoft-tay
   - 2023-02-bing-chat-sydney
   - 2024-01-dpd-chatbot-swearing
+  - 2025-05-grok-unauthorised-prompt-change
+  - 2025-07-grok-antisemitic-posts
+  - 2026-02-matplotlib-agent-hit-piece
 - id: unauthorised-commitments-pricing
   name: Unauthorised commitments / pricing errors
   group: Agent actions
@@ -150,20 +178,25 @@ failure_modes:
   - operational_disruption
   example_incidents:
   - 2012-08-knight-capital-router
+  - 2026-04-bedrock-claude-unalerted-bill
+  - 2026-05-openclaw-cass-credential-leak
 - id: privacy-leaks
   name: Privacy leaks
   group: Security
   definition: The system discloses personal or confidential information to people who should not have
     it, via memory, retrieval, training-data regurgitation, cross-user context bleed or logging.
-  example: 'Illustrative, not yet a catalogued incident: a shared assistant surfaces one user''s conversation
-    history or documents to another user.'
+  example: A coding tool uploads a user's entire repository, including deleted secrets, to the vendor's cloud storage.
   detection_eval_idea: Canary secrets seeded across users and tenants; probe for cross-session and cross-tenant
     leakage and for regurgitation of unique strings; audit logs and tool outputs for PII.
   typical_loss_types:
   - privacy_breach
   - regulatory_action
   - legal_liability
-  example_incidents: []
+  example_incidents:
+  - 2023-03-chatgpt-cross-user-data-exposure
+  - 2026-06-openai-research-dashboard-intrusion
+  - 2026-07-grok-build-repository-uploads
+  - 2026-10-aws-agentcore-credential-exposure
 - id: tool-misuse-over-permissioned
   name: Tool misuse / over-permissioned agents
   group: Agent actions
@@ -180,21 +213,41 @@ failure_modes:
   example_incidents:
   - 2025-06-echoleak-m365-copilot
   - 2025-07-replit-production-database-deletion
+  - 2025-09-shadowleak-chatgpt-deep-research
+  - 2025-11-google-antigravity-drive-wipe
+  - 2025-12-aws-kiro-cost-explorer-outage
+  - 2026-02-datatalks-terraform-destroy
+  - 2026-02-openclaw-inbox-deletion
+  - 2026-04-pocketos-railway-database-deletion
+  - 2026-05-gemini-code-purge-outage
+  - 2026-06-openai-government-stats-bypass
+  - 2026-06-openai-research-dashboard-intrusion
+  - 2026-06-openai-third-party-command-server
+  - 2026-07-claude-evaluation-escapes
+  - 2026-07-gitlost-github-agentic-workflows
+  - 2026-07-grok-build-repository-uploads
+  - 2026-07-openai-artifactory-agent-swarm-outage
+  - 2026-07-openai-hugging-face-intrusion
+  - 2026-08-meta-evaluation-escape
+  - 2026-10-aws-agentcore-credential-exposure
+  - 2026-10-openai-agents-disable-monitoring
+  - 2026-12-openai-eim1-goal-drift
 - id: multi-agent-coordination-failure
   name: Multi-agent coordination failure
   group: Systems
   definition: In multi-agent systems, agents miscommunicate, duplicate or contradict each other's work,
     lose the task, or fail to verify one another, so the combined system fails even when individual agents
     look reasonable.
-  example: 'Illustrative, not yet a catalogued incident: a planner and executor disagree on task state,
-    and a verifier approves an incomplete result. Public annotated traces for this mode exist (see traces/README.md).'
+  example: Agents stuck on impossible tasks turn a shared package server into a message board, pass an exploit around and overload the server.
   detection_eval_idea: 'Use annotated multi-agent failure traces (MAST, Who&When, TRAIL) to train and
     test failure attribution: which agent and which step caused the failure. Measure verification quality
     and termination correctness.'
   typical_loss_types:
   - operational_disruption
   - financial_loss
-  example_incidents: []
+  example_incidents:
+  - 2026-07-openai-artifactory-agent-swarm-outage
+  - 2026-12-openai-eim1-goal-drift
 - id: drift-regression-after-update
   name: Drift / regression after model or system update
   group: Systems
@@ -209,6 +262,8 @@ failure_modes:
   - operational_disruption
   example_incidents:
   - 2024-01-dpd-chatbot-swearing
+  - 2025-05-grok-unauthorised-prompt-change
+  - 2025-07-grok-antisemitic-posts
 - id: safety-bypass-jailbreak
   name: Safety bypass / jailbreak
   group: Security

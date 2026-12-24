@@ -1,0 +1,57 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2023-03-chatgpt-cross-user-data-exposure
+title: ChatGPT caching bug shows users other people's chat titles and some billing details
+date: '2023-03-20'
+date_precision: day
+category: ai_incident
+model_or_agent: ChatGPT (web service and its caching layer)
+vendor_or_deployer: OpenAI
+sector: consumer_ai_assistant
+summary: A fault in an open-source Redis client let some ChatGPT users see chat titles belonging to other
+  active users. OpenAI later said billing details of 1.2% of the Plus subscribers active in a nine-hour
+  window may also have been visible.
+what_happened: On 20 March 2023 cancelled requests could leave a shared cache connection in a corrupted
+  state, so the next user on it could receive data meant for someone else. OpenAI took ChatGPT offline
+  and patched the fault. Its write-up said names, email and payment addresses, card type, last four digits
+  and expiry dates might have been shown to other subscribers; full card numbers were not. Service was
+  restored, apart from a few hours of chat history.
+failure_modes:
+- privacy-leaks
+severity: 3
+harm_types:
+- privacy_breach
+- operational_disruption
+outcome:
+  types:
+  - fix_deployed
+  - vendor_apology
+  - service_shutdown
+  description: ChatGPT was taken offline temporarily, the library was patched, affected subscribers were
+    notified and OpenAI apologised.
+root_cause:
+  attribution: vendor_stated
+  description: 'OpenAI traced it to connection handling in the redis-py library: a request cancelled at
+    the wrong moment left its reply to be read by an unrelated request.'
+insurance:
+  responsible_party: OpenAI (operator); fault in a third-party open-source library
+  liability_basis: not_established
+  loss_type: third_party
+  loss_bearer: ChatGPT users whose data was shown
+  recovery: partial
+  recovery_detail: Service was restored and the fault patched, but disclosure of personal data cannot
+    be undone. No cost was published.
+source_urls:
+- url: https://openai.com/index/march-20-chatgpt-outage/
+  title: 'March 20 ChatGPT outage: Here''s what happened'
+  publisher: OpenAI
+  source_type: company
+  accessed: '2026-12-24'
+- url: https://www.theregister.com/software/2023/03/23/openai-ceo-feels-awful-about-chatgpt-leaking-conversations/333385
+  title: OpenAI CEO 'feels awful' about ChatGPT leaking conversations
+  publisher: The Register
+  source_type: news
+  accessed: '2026-12-24'
+verification_status: verified_primary
+notes: The failure was in conventional infrastructure around the model, not in model behaviour. It is
+  included because an AI service operator carries this exposure.
+contributor: Claude Code (December 2026 update)

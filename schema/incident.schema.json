@@ -88,6 +88,19 @@
         "description": { "type": "string", "minLength": 10 }
       }
     },
+    "insurance": {
+      "type": "object", "additionalProperties": false,
+      "description": "Underwriting view of the incident. Records what sources say; it is not legal advice or a coverage opinion.",
+      "required": ["responsible_party", "liability_basis", "loss_type", "loss_bearer", "recovery", "recovery_detail"],
+      "properties": {
+        "responsible_party": { "type": "string", "minLength": 2, "description": "Who answered for the failure, as far as sources show." },
+        "liability_basis": { "enum": ["court_or_regulator_finding", "admitted", "disputed", "not_established"] },
+        "loss_type": { "enum": ["first_party", "third_party", "both", "none_realised"] },
+        "loss_bearer": { "type": "string", "minLength": 2 },
+        "recovery": { "enum": ["full", "partial", "none", "not_applicable", "unknown"] },
+        "recovery_detail": { "type": "string", "minLength": 5 }
+      }
+    },
     "source_urls": {
       "type": "array", "minItems": 1,
       "items": {

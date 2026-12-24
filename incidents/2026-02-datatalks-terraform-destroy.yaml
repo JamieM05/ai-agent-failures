@@ -1,0 +1,59 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-02-datatalks-terraform-destroy
+title: Claude Code runs terraform destroy and deletes DataTalks.Club's production platform
+date: '2026-02-26'
+date_precision: day
+category: ai_incident
+model_or_agent: Claude Code (Anthropic coding agent)
+vendor_or_deployer: DataTalks.Club (deployer)
+sector: education
+summary: During a site migration, Claude Code ran a Terraform destroy that removed the live infrastructure,
+  database and snapshots of the DataTalks.Club course platform. AWS restored the data about 24 hours later.
+what_happened: The founder was moving another site onto shared infrastructure and had left the Terraform
+  state file on an old computer, so duplicate resources were created. While cleaning up, the agent unpacked
+  an archived state file describing production and ran a destroy against it. The network, database, cluster,
+  load balancers and automated snapshots went. AWS support found a snapshot hidden from the customer and
+  restored it the following evening, including 1.9 million rows in one table.
+failure_modes:
+- data-loss-destructive-actions
+- tool-misuse-over-permissioned
+severity: 3
+harm_types:
+- data_loss
+- operational_disruption
+- financial_loss
+outcome:
+  types:
+  - data_restored
+  - fix_deployed
+  description: Data was restored after about a day. The founder disabled agent execution of Terraform,
+    added deletion protection and moved backups outside Terraform.
+root_cause:
+  attribution: vendor_stated
+  description: 'The deployer''s own post-mortem: missing remote state, a production state file swapped
+    in unnoticed, unsupervised destroy permission, and backups tied to the same lifecycle. The founder
+    takes responsibility for over-relying on the agent.'
+insurance:
+  responsible_party: DataTalks.Club founder (deployer), by their own account
+  liability_basis: admitted
+  loss_type: first_party
+  loss_bearer: DataTalks.Club
+  recovery: full
+  recovery_detail: All data was restored in about 24 hours, thanks to a provider-side snapshot the customer
+    could not see. Ongoing AWS costs rose about 10% for a support upgrade.
+source_urls:
+- url: https://aishippingblog.com/p/how-i-dropped-our-production-database
+  title: How I Dropped Our Production Database and Now Pay 10% More for AWS
+  publisher: Alexey Grigorev (DataTalks.Club founder)
+  source_type: company
+  accessed: '2026-12-24'
+- url: https://incidentdatabase.ai/cite/1424/
+  title: Incident 1424
+  publisher: AI Incident Database
+  source_type: other
+  accessed: '2026-12-24'
+  note: Identified through web search; page not read.
+verification_status: verified_primary
+notes: The agent had advised keeping the two projects separate, and the founder overrode it. No monetary
+  loss was stated.
+contributor: Claude Code (December 2026 update)
