@@ -11,11 +11,15 @@ labels: new-incident
 
 **System and deployer** (model or agent name only if a source states it)
 
+**System type** (chatbot / tool_using_assistant / autonomous_agent / embodied_autonomous_system / ml_model)
+
 **What happened (1-3 sentences, your own words)**
 
 **Suggested failure modes** (ids from `taxonomy/failure-modes.yaml`)
 
 **Harm and any quantified loss** (amount, currency, what it measures)
+
+**Who was responsible, who bore the loss, and was it recovered?**
 
 **Outcome** (ruling, shutdown, fix, compensation, none known)
 

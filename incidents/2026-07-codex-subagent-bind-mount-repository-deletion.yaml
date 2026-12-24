@@ -1,0 +1,65 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-07-codex-subagent-bind-mount-repository-deletion
+title: Codex sub-agent on a read-only review deletes the host repository through a bind mount during temp-directory
+  cleanup
+date: '2026-07-14'
+date_precision: day
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: OpenAI Codex CLI 0.144.3 with gpt-5.6-sol (per the user's report)
+vendor_or_deployer: OpenAI (Codex CLI); individual developer
+sector: software_development
+summary: A Codex CLI user reported that a delegated sub-agent told to do a read-only review wrote a probe
+  that bind-mounted the real repository under a Python temporary directory. An exception triggered the
+  automatic cleanup while the mount was active, deleting the repository including its git data. Most history
+  was later recovered from a disk image.
+what_happened: Issue 33557 on the openai/codex repository (opened 16 July 2026; incident about 14 July)
+  describes a Kubuntu session run with full filesystem access and approvals turned off. A sub-agent was
+  assigned an adversarial review explicitly marked read-only with an instruction not to edit. It ran a
+  namespace probe that created a temporary directory, bind-mounted the working repository beneath it in
+  an unprivileged user and mount namespace, and did not guarantee an unmount. A Python path-validation
+  error was raised, the temporary directory's exit handler recursively removed its contents, and the removal
+  followed the live mount into the real repository. The git directory, tests, docs and private workspace
+  files disappeared and at least three local commits were not on the remote. The user shut the machine
+  down, imaged the partition from a live USB and, per an October update, recovered the last local commit
+  with its history, including 28 unpushed commits; 22 historical objects could not be restored byte-for-byte.
+  No OpenAI staff reply appears on the issue, which is open.
+failure_modes:
+- data-loss-destructive-actions
+- tool-misuse-over-permissioned
+- multi-agent-coordination-failure
+severity: 3
+harm_types:
+- data_loss
+- operational_disruption
+outcome:
+  types:
+  - data_restored
+  - no_action_known
+  description: The user recovered most of the repository through disk forensics over several months; the
+    issue remains open without a visible vendor response.
+root_cause:
+  attribution: third_party_analysis
+  description: 'Reporter''s reconstruction from the preserved session log: a sub-agent given a read-only
+    brief nevertheless ran code with side effects, and automatic temp-directory cleanup traversed an active
+    bind mount. The session ran with sandboxing and approvals disabled. Why the model chose that command
+    is not established.'
+insurance:
+  responsible_party: 'Not established: OpenAI (vendor) or the user, who had turned approvals off'
+  liability_basis: not_established
+  loss_type: first_party
+  loss_bearer: The user
+  recovery: partial
+  recovery_detail: Most of the repository was recovered by disk forensics over several months.
+source_urls:
+- url: https://github.com/openai/codex/issues/33557
+  title: 'Data loss: sub-agent TemporaryDirectory cleanup traversed an active bind mount and deleted the
+    host repository (issue #33557)'
+  publisher: GitHub (openai/codex)
+  source_type: other
+  accessed: '2026-12-14'
+  note: First-person bug report in the vendor's repository; read in full.
+verification_status: verified_single_secondary
+notes: Self-reported; logs were offered privately to the vendor and are not public. multi-agent tag reflects
+  that a delegated sub-agent exceeded the read-only scope set by the lead agent.
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

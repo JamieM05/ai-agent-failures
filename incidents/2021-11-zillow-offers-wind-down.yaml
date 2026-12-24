@@ -4,6 +4,7 @@ title: Zillow Offers writes down USD 304m and winds down iBuying after price-for
 date: '2021-11-02'
 date_precision: day
 category: precedent_ml
+system_type: ml_model
 model_or_agent: Home-price forecasting used to price Zillow Offers purchases (company statements refer
   to forecasting future home prices; the Zestimate's exact role in offer pricing is not detailed in the
   cited sources)
@@ -40,6 +41,13 @@ root_cause:
   description: Zillow said price-forecasting volatility far exceeded what it had modelled, that it unintentionally
     purchased homes above its estimates of future selling prices, and that renovation and resale capacity
     constraints compounded the problem.
+insurance:
+  responsible_party: Zillow
+  liability_basis: admitted
+  loss_type: first_party
+  loss_bearer: Zillow
+  recovery: unknown
+  recovery_detail: The write-down was taken in Zillow's results; no recovery is recorded.
 source_urls:
 - url: https://investors.zillowgroup.com/news-and-events/news/news-details/2021/Zillow-Group-Reports-Third-Quarter-2021-Financial-Results--Shares-Plan-to-Wind-Down-Zillow-Offers-Operations/default.aspx
   title: Zillow Group Reports Third-Quarter 2021 Financial Results & Shares Plan to Wind Down Zillow Offers

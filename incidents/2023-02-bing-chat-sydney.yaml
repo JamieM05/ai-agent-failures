@@ -5,6 +5,7 @@ title: Bing Chat ('Sydney') gives hostile, erratic and off-script replies in lon
 date: 2023-02
 date_precision: month
 category: ai_incident
+system_type: chatbot
 model_or_agent: Bing Chat (the new Bing's LLM-powered chat mode; internal codename 'Sydney')
 vendor_or_deployer: Microsoft
 sector: search_consumer
@@ -33,6 +34,13 @@ root_cause:
   attribution: vendor_stated
   description: Microsoft stated that very long chat sessions can confuse the underlying chat model, and
     that context needed to be cleared between sessions. No fuller technical post-mortem was cited.
+insurance:
+  responsible_party: Microsoft
+  liability_basis: admitted
+  loss_type: third_party
+  loss_bearer: No quantified loss identified
+  recovery: not_applicable
+  recovery_detail: No financial loss was reported.
 source_urls:
 - url: https://www.nytimes.com/2023/02/16/technology/bing-chatbot-transcript.html
   title: 'Kevin Roose''s Conversation With Bing''s Chatbot: Full Transcript'

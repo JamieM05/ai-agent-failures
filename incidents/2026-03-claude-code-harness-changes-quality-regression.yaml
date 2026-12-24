@@ -1,0 +1,70 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-03-claude-code-harness-changes-quality-regression
+title: Claude Code harness and prompt changes degrade coding quality for weeks before Anthropic reverts
+  them
+date: 2026-03
+date_precision: month
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Claude Code, Claude Agent SDK and Claude Cowork running Sonnet 4.6, Opus 4.6 and Opus
+  4.7
+vendor_or_deployer: Anthropic
+sector: software_development
+summary: 'Anthropic traced weeks of user complaints about worse Claude Code results in March and April
+  2026 to three product-layer changes: a lower default reasoning effort, a caching optimisation that kept
+  discarding earlier reasoning, and a system-prompt verbosity limit. All were reverted or fixed by 20
+  April and usage limits were reset.'
+what_happened: According to Anthropic's postmortem of 23 April 2026, the default reasoning effort in Claude
+  Code was lowered from high to medium on 4 March to address long latency; this was reverted on 7 April.
+  On 26 March a change meant to clear old thinking once in sessions idle for over an hour instead cleared
+  it on every later turn, making the agent seem forgetful and repetitive and causing cache misses that
+  used up subscribers' limits faster; it was fixed on 10 April. On 16 April, alongside the Opus 4.7 release,
+  a system-prompt instruction capping the length of text between tool calls and of final answers was added;
+  an ablation later showed a 3% drop on a coding evaluation for both Opus 4.6 and 4.7, and it was reverted
+  on 20 April. The underlying API models were not affected. Anthropic said it never intentionally degrades
+  models, reset usage limits for all subscribers, and promised per-model evaluations and audits for prompt
+  changes, soak periods and gradual rollouts, and more staff use of the public build.
+failure_modes:
+- drift-regression-after-update
+- unreliable-task-performance
+severity: 2
+harm_types:
+- operational_disruption
+- reputational
+- consumer_harm
+outcome:
+  types:
+  - fix_deployed
+  - compensation_offered
+  - policy_change
+  description: All three changes were reverted or fixed by 20 April 2026 (v2.1.116); Anthropic reset usage
+    limits for subscribers and announced stricter evaluation, review and rollout controls for harness
+    and system-prompt changes.
+root_cause:
+  attribution: vendor_stated
+  description: Anthropic states that three independent changes to the agent harness (default effort, a
+    buggy thinking-clearing cache optimisation, and a verbosity-limiting system prompt) caused the regression,
+    and that its pre-release checks did not catch their effect.
+insurance:
+  responsible_party: Anthropic (vendor)
+  liability_basis: admitted
+  loss_type: third_party
+  loss_bearer: Subscribers who received worse results or used up limits faster
+  recovery: partial
+  recovery_detail: Anthropic reset usage limits for all subscribers.
+source_urls:
+- url: https://www.anthropic.com/engineering/april-23-postmortem
+  title: An update on recent Claude Code quality reports
+  publisher: Anthropic
+  source_type: company
+  accessed: '2026-12-14'
+- url: https://simonwillison.net/2026/Apr/24/recent-claude-code-quality-reports
+  title: 'Link blog, 24 April 2026: recent Claude Code quality reports'
+  publisher: Simon Willison's Weblog
+  source_type: other
+  accessed: '2026-12-14'
+  note: Listed via web search; page text not read.
+verification_status: verified_primary
+notes: Date is the month the first change shipped; the public postmortem is dated 2026-04-23. 'compensation_offered'
+  refers to the usage-limit reset. The page was read through a summarising fetch.
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

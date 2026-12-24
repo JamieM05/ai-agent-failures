@@ -4,6 +4,7 @@ title: NYC's MyCity business chatbot gives advice that would have businesses bre
 date: '2024-03-29'
 date_precision: day
 category: ai_incident
+system_type: chatbot
 model_or_agent: NYC MyCity business chatbot (built on Microsoft Azure AI services per The Markup)
 vendor_or_deployer: City of New York (Office of Technology and Innovation); Microsoft (platform provider)
 sector: government_public_services
@@ -40,6 +41,13 @@ root_cause:
   description: The Markup's testing showed incomplete or wrong answers on housing, labour and consumer-protection
     rules even though the bot presented itself as drawing on official city content; answers were also
     inconsistent across repeated asks. No official technical root cause was published.
+insurance:
+  responsible_party: City of New York (deployer)
+  liability_basis: not_established
+  loss_type: third_party
+  loss_bearer: Unknown; any business that relied on wrong advice
+  recovery: unknown
+  recovery_detail: No reliance loss is documented.
 source_urls:
 - url: https://themarkup.org/artificial-intelligence/2024/03/29/nycs-ai-chatbot-tells-businesses-to-break-the-law
   title: NYC's AI Chatbot Tells Businesses to Break the Law

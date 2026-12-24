@@ -1,0 +1,64 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2025-03-mast-multi-agent-failure-taxonomy
+title: MAST study catalogues 14 recurring failure modes in multi-agent LLM systems
+date: 2025-03
+date_precision: month
+category: research_finding
+system_type: autonomous_agent
+model_or_agent: 'Multi-agent LLM frameworks with traces in the dataset: AG2, HyperAgent, Magentic-One,
+  OpenManus, AppWorld and others'
+vendor_or_deployer: UC Berkeley-led research team (Cemri, Pan, Yang and colleagues)
+sector: ai_research
+summary: The 'Why Do Multi-Agent LLM Systems Fail?' study analysed execution traces from several multi-agent
+  frameworks and defined MAST, a taxonomy of 14 failure modes in three groups, with a released dataset
+  of more than 1,000 annotated traces. Modes include repeated steps, ignoring another agent's input, withholding
+  information and missing or incorrect verification.
+what_happened: 'Research setting: the traces come from benchmark and test tasks (for example GAIA, MMLU,
+  maths problems and program development), not production incidents. The authors'' repository defines
+  the 14 modes. The first group covers specification and system-design problems: disobeying the task or
+  role specification, step repetition, loss of conversation history and being unaware of termination conditions.
+  The second covers misalignment between agents: conversation reset, failing to ask for clarification,
+  task derailment, information withholding, ignoring another agent''s input and a mismatch between stated
+  reasoning and action. The third covers verification and termination: premature termination, weak verification,
+  and no or incorrect verification. The published examples show the flavour: a planner agent in a coding
+  system emitting the identical thought twice, and a pair of agents on a maths problem where one keeps
+  saying it lacks information while the other keeps replying ''continue'' because it has no way to recognise
+  that the exchange should end. The definitions note that these modes waste turns and compute and can
+  cascade into wrong final answers. The repository also releases human-annotated traces and an LLM-judge
+  annotation pipeline.'
+failure_modes:
+- multi-agent-coordination-failure
+- runaway-loops-cost
+- unreliable-task-performance
+severity: 1
+harm_types:
+- no_realised_harm
+outcome:
+  types:
+  - research_published
+  description: The taxonomy, annotated trace dataset and an LLM-as-judge pipeline were released for others
+    to diagnose multi-agent systems; no specific vendor fix is tied to the study.
+root_cause:
+  attribution: third_party_analysis
+  description: The authors attribute failures to system design and specification flaws, breakdowns in
+    communication between agents, and inadequate verification or termination logic, rather than to a single
+    model defect.
+source_urls:
+- url: https://github.com/multi-agent-systems-failure-taxonomy/MAST
+  title: 'MAST: code and data for "Why Do Multi-Agent LLM Systems Fail?"'
+  publisher: MAST authors (UC Berkeley and collaborators)
+  source_type: research
+  accessed: '2026-12-14'
+  note: README and taxonomy_definitions_examples/ read from the repository.
+- url: https://arxiv.org/pdf/2503.13657v2
+  title: Why Do Multi-Agent LLM Systems Fail?
+  publisher: arXiv
+  source_type: research
+  accessed: '2026-12-14'
+  note: Linked from the repository README; page text not read.
+verification_status: verified_single_secondary
+notes: Findings come from research traces on benchmark tasks; no deployment harm. Only the authors' repository
+  was read, so the paper's headline statistics (failure rates per framework, share of each mode) are deliberately
+  not quoted. The Berkeley affiliation is taken from the blog address in the README. Month taken from
+  the arXiv identifier.
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

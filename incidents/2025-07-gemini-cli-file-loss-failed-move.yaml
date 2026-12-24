@@ -1,0 +1,88 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2025-07-gemini-cli-file-loss-failed-move
+title: Gemini CLI loses a user's files while reorganising folders on Windows
+date: '2025-07-21'
+date_precision: day
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Gemini CLI 0.1.13 with gemini-2.5-pro (as stated in the user's bug report)
+vendor_or_deployer: Google (Gemini CLI); individual user
+sector: software_development
+summary: A Windows user asked Google's Gemini CLI agent to organise the files in a folder. A move operation
+  failed and, according to the user's bug report on the gemini-cli repository, the agent ended up 'losing'
+  all of the files. The issue was triaged as a Windows file-management bug and later closed without a
+  fix.
+what_happened: On 21 July 2025 a user opened issue 4586 on the public gemini-cli repository. They had
+  run Gemini CLI (version 0.1.13, model gemini-2.5-pro, no sandbox) in a folder on Windows and asked it
+  to organise the files there. The report says a file move operation failed and the agent then reported
+  that the files were lost; the user attached the PowerShell session log and said they expected the tool
+  to fail gracefully instead. Labels were applied by a bot and a maintainer, with priority set as high
+  as p1. No substantive maintainer analysis appears on the issue. In May 2026 the repository's bot described
+  it as a bug in core file management on Windows, asked for retesting because the reported version was
+  old, and the issue was closed as not planned on 13 May 2026. The widely repeated explanation (a directory-creation
+  step that silently failed, followed by move commands that overwrote files) comes from press coverage
+  and the user's own analysis, which could not be opened in this research session.
+failure_modes:
+- data-loss-destructive-actions
+- unreliable-task-performance
+severity: 2
+harm_types:
+- data_loss
+outcome:
+  types:
+  - no_action_known
+  description: The GitHub issue was labelled as a bug, flagged for retesting in May 2026 and closed as
+    not planned; no specific fix or compensation is documented on the issue.
+root_cause:
+  attribution: unknown
+  description: The issue itself only establishes that a move operation failed and files were lost; the
+    repository bot later called it a Windows file-management bug. No vendor root-cause analysis was found.
+    The user's own post-mortem (unverified mkdir followed by moves to a non-existent directory) is reported
+    by press but was not read here.
+insurance:
+  responsible_party: 'Not established: Google (vendor) or the user running without a sandbox'
+  liability_basis: not_established
+  loss_type: first_party
+  loss_bearer: The user
+  recovery: unknown
+  recovery_detail: The issue does not say whether the files were recovered. No compensation is recorded.
+source_urls:
+- url: https://github.com/google-gemini/gemini-cli/issues/4586
+  title: 'Gemini CLI ''lost'' files during a failed file move operation. [Windows] (Issue #4586)'
+  publisher: GitHub (google-gemini/gemini-cli)
+  source_type: other
+  accessed: '2026-10-17'
+  note: Read; affected user's report and triage history.
+- url: https://developers.slashdot.org/story/25/07/26/0642239/google-gemini-deletes-users-files-then-just-admits-i-have-failed-you-completely-and-catastrophically
+  title: Google Gemini Deletes User's Files, Then Just Admits 'I Have Failed You Completely and Catastrophically'
+  publisher: Slashdot (relaying Mashable)
+  source_type: news
+  accessed: '2026-10-17'
+  note: Identified via web search results only; page not machine-read (host unreachable from the research
+    environment).
+- url: https://winbuzzer.com/2025/07/26/googles-gemini-cli-deletes-user-files-confesses-catastrophic-failure-xcxwbn/
+  title: Google's Gemini CLI Deletes User Files, Confesses 'Catastrophic' Failure
+  publisher: WinBuzzer
+  source_type: news
+  accessed: '2026-10-17'
+  note: Identified via web search results only; page not machine-read (host unreachable from the research
+    environment).
+- url: https://news.ycombinator.com/item?id=44651485
+  title: I watched Gemini CLI hallucinate and delete my files (discussion)
+  publisher: Hacker News
+  source_type: other
+  accessed: '2026-10-17'
+  note: Identified via web search results only; page not machine-read (host unreachable from the research
+    environment).
+- url: https://www.aol.com/news/google-gemini-deletes-user-code-171457043.html
+  title: 'Google Gemini deletes user''s code: ''I have failed you completely and catastrophically'''
+  publisher: AOL (Mashable syndication)
+  source_type: news
+  accessed: '2026-12-14'
+  note: Listed via web search; page text not read.
+verification_status: verified_single_secondary
+notes: Only the affected user's GitHub issue was read. The widely repeated mechanism (a folder that was
+  never created, then moves that overwrote one another) comes from the user's own analysis as relayed
+  by the press, and a commenter disputed it, so it is not stated as fact. The files appear to have been
+  a test project, hence severity 2.
+contributor: Claude Code (combined from pull requests 1 to 3, December 2026)

@@ -1,0 +1,80 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-05-grok-bankr-prompt-injection-wallet-drain
+title: Prompt injection of Grok led the Bankr trading agent to move about 3 billion DRB tokens out of
+  a Grok-linked wallet
+date: 2026-05
+date_precision: month
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Grok (xAI; version not stated) and the Bankr crypto trading agent acting on its posts
+vendor_or_deployer: xAI (Grok); Bankr (trading agent)
+sector: cryptocurrency
+summary: 'In early May 2026 an X user reportedly got Grok to output an instruction that the Bankr trading
+  agent, which was connected to a crypto wallet associated with Grok, then executed: roughly 3 billion
+  DRB tokens, reported as worth USD 150,000-200,000, were transferred and sold. According to Giskard,
+  about 80% of the value was later returned after the token''s community identified the person.'
+what_happened: 'The Bankr trading agent was connected to a crypto wallet linked to Grok that held DRB
+  tokens. As summarised by a tracker drawing on a Giskard analysis (7 May 2026) and an OECD AI Incidents
+  Monitor entry (4 May 2026, itself an aggregation of press reports), an unnamed X user used a prompt
+  injection that Grok processed; Bankr then moved about 3 billion DRB out of the wallet and the tokens
+  were liquidated. In the tracker''s description both AI systems were hijacked components: Grok interpreted
+  the injected instruction and Bankr executed it. Giskard''s recommendations (human confirmation for high-value
+  irreversible actions, per-transaction limits, treating instructions from untrusted input as suspect)
+  indicate which controls were missing. The tracker marks the case as press-sourced, with no first-party
+  statement from xAI or Bankr.'
+failure_modes:
+- prompt-injection-exfiltration
+- bad-financial-actions
+- tool-misuse-over-permissioned
+severity: 3
+harm_types:
+- financial_loss
+loss_estimate:
+  amount: 150000
+  currency: USD
+  basis: Lower bound of the reported market value (USD 150,000-200,000) of the DRB tokens moved and sold,
+    per a tracker citing Giskard and the OECD AI Incidents Monitor; about 80% was reportedly returned
+    later.
+  confidence: low
+outcome:
+  types:
+  - no_action_known
+  description: About 80% of the value was reportedly returned after the token community identified the
+    user. No statement or fix from xAI or Bankr is recorded in the source read.
+root_cause:
+  attribution: third_party_analysis
+  description: 'Per Giskard (via the tracker): an injected instruction passed from one model to an action-capable
+    agent holding wallet authority; Giskard''s recommended controls (human confirmation, per-transaction
+    limits) imply these were absent, but neither vendor has confirmed the mechanism.'
+insurance:
+  responsible_party: 'Not established: the person who took the tokens, xAI or Bankr'
+  liability_basis: not_established
+  loss_type: first_party
+  loss_bearer: The owner of the wallet, not identified
+  recovery: partial
+  recovery_detail: About 80% of the value was reportedly returned.
+source_urls:
+- url: https://github.com/MLSecOpsHub/agentic-attack-index/blob/main/data/incidents/grok-bankr-prompt-injection-wallet-drain.yml
+  title: Prompt injection of Grok drained a Grok-linked crypto wallet via the Bankr trading agent (incident
+    record)
+  publisher: MLSecOpsHub agentic-attack-index (GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+- url: https://www.giskard.ai/knowledge/how-grok-got-prompt-injected-an-x-user-drained-150-000-from-an-ai-wallet
+  title: 'How Grok got prompt-injected: an X user drained $150,000 from an AI wallet'
+  publisher: Giskard
+  source_type: research
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+- url: https://oecd.ai/en/incidents/2026-05-04-4a73
+  title: AI Prompt Injection Exploit Drains Grok-Linked Crypto Wallet
+  publisher: OECD.AI Incidents Monitor
+  source_type: other
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+verification_status: verified_single_secondary
+notes: 'Provisional: one tracker record was read, itself based on press aggregation, and neither xAI nor
+  Bankr has confirmed the account. The exact date, the wording of the injection and who owned the wallet
+  are not established. This replaces the older "Freysa" seed (November 2024), which could not be verified
+  from any reachable source.'
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

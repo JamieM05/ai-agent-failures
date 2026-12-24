@@ -1,0 +1,58 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2025-10-deloitte-australia-ai-report
+title: Deloitte refunds part of an Australian government contract after AI errors in a report
+date: 2025-10
+date_precision: month
+category: ai_incident
+system_type: chatbot
+model_or_agent: Azure OpenAI GPT-4o based tool chain
+vendor_or_deployer: Deloitte (supplier); Department of Employment and Workplace Relations (client)
+sector: professional_services
+summary: Deloitte agreed to repay the final instalment of a contract worth about AUD 440,000 after a report
+  for an Australian department was found to contain invented references and a made-up court quotation.
+what_happened: A review of Australia's welfare-compliance system, published in July 2025, cited academic
+  work that did not exist and misquoted a Federal Court judgment. A University of Sydney academic raised
+  the problem. A corrected version, issued in early October 2025, removed more than a dozen references
+  and disclosed that a GPT-4o based tool chain had been used. The department said the substance and recommendations
+  had not changed.
+failure_modes:
+- hallucination-false-statements
+severity: 3
+harm_types:
+- financial_loss
+- reputational
+- misinformation
+outcome:
+  types:
+  - compensation_offered
+  - fix_deployed
+  description: Deloitte agreed to repay the final instalment, and a corrected report was published.
+root_cause:
+  attribution: third_party_analysis
+  description: The academic who found the errors attributed them to generative AI. Deloitte disclosed
+    using AI but did not publicly accept that it caused the errors; its internal review reportedly blamed
+    human error.
+insurance:
+  responsible_party: Deloitte (supplier)
+  liability_basis: admitted
+  loss_type: third_party
+  loss_bearer: Client department, partly compensated by Deloitte
+  recovery: partial
+  recovery_detail: Final contract instalment to be repaid; the amount had not been published when the
+    source was written.
+source_urls:
+- url: https://www.theregister.com/software/2025/10/06/deloitte-refunds-australian-government-over-ai-in-report/722000
+  title: Deloitte refunds Aussie gov after AI fabrications slip into $440K welfare report
+  publisher: The Register
+  source_type: news
+  accessed: '2026-12-24'
+- url: https://fortune.com/2025/10/07/deloitte-ai-australia-government-report-hallucinations-technology-290000-refund/
+  title: Deloitte Australia AI report refund coverage
+  publisher: Fortune
+  source_type: news
+  accessed: '2026-12-24'
+  note: Identified through web search; page not read.
+verification_status: verified_single_secondary
+notes: 'A professional-indemnity pattern: AI errors inside paid advice. No loss amount is recorded because
+  only the contract value (about AUD 440,000) is public, and the refund is a fraction of that.'
+contributor: Claude Code (December 2026 update)

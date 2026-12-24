@@ -1,0 +1,63 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2025-08-anthropic-infrastructure-bugs-degraded-claude
+title: Three overlapping infrastructure bugs intermittently degrade Claude responses for weeks
+date: 2025-08
+date_precision: month
+category: ai_incident
+system_type: ml_model
+model_or_agent: Claude Sonnet 4, Opus 4.1, Opus 4, Haiku 3.5 and Opus 3 as served on the Claude API (and
+  partly Bedrock and Vertex AI)
+vendor_or_deployer: Anthropic
+sector: ai_model_serving
+summary: Between early August and mid September 2025 three separate serving-infrastructure bugs lowered
+  the quality of some Claude responses, including misrouted requests and garbled output. Anthropic published
+  a postmortem on 17 September 2025 explaining why its evaluations missed the problems and saying it never
+  degrades quality deliberately.
+what_happened: 'Per Anthropic''s postmortem, the first bug began on 5 August 2025: some Sonnet 4 requests
+  were routed to servers configured for a different context window, initially about 0.8% of requests.
+  A load-balancing change on 29 August raised that to 16% of Sonnet 4 requests in the worst hour on 31
+  August, and roughly 30% of Claude Code users active in the period had at least one message misrouted;
+  small shares of Bedrock and Vertex AI traffic were also affected. A second bug, a misconfiguration deployed
+  on 25 August, occasionally produced corrupted output such as stray characters from other scripts or
+  broken code syntax on Opus 4.1, Opus 4 and Sonnet 4. A third change the same day exposed a latent compiler
+  bug in approximate top-k token selection, confirmed on Haiku 3.5 and probably affecting some Sonnet
+  4 and Opus 3 traffic. Fixes and rollbacks landed between 2 and 18 September. Anthropic said benchmarks,
+  safety evaluations and canaries did not catch the degradation, that user reports were hard to separate
+  from normal noise, and that privacy controls limited engineers'' ability to reproduce cases.'
+failure_modes:
+- drift-regression-after-update
+- unreliable-task-performance
+severity: 2
+harm_types:
+- operational_disruption
+- reputational
+outcome:
+  types:
+  - fix_deployed
+  - policy_change
+  description: Routing logic was corrected, the misconfiguration and token-selection change were rolled
+    back, and Anthropic committed to more sensitive and continuous production quality evaluations and
+    better tooling for debugging user feedback.
+root_cause:
+  attribution: vendor_stated
+  description: Anthropic attributes the degradation to three infrastructure bugs (a context-window routing
+    error amplified by a load-balancer change, a server misconfiguration causing output corruption, and
+    a latent XLA:TPU compiler bug triggered by a sampling change), not to the models or to intentional
+    throttling.
+insurance:
+  responsible_party: Anthropic (service operator)
+  liability_basis: admitted
+  loss_type: third_party
+  loss_bearer: Customers who received degraded output
+  recovery: unknown
+  recovery_detail: The faults were fixed. No customer loss or compensation is recorded.
+source_urls:
+- url: https://www.anthropic.com/engineering/a-postmortem-of-three-recent-issues
+  title: A postmortem of three recent issues
+  publisher: Anthropic
+  source_type: company
+  accessed: '2026-12-14'
+verification_status: verified_primary
+notes: All figures are Anthropic's own. system_type is ml_model because the failure was in model serving;
+  the affected traffic included the Claude Code agent. No quantified customer loss is reported.
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

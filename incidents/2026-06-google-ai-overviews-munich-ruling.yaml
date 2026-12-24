@@ -1,0 +1,47 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-06-google-ai-overviews-munich-ruling
+title: Munich court holds Google liable for false AI Overview statements about publishers
+date: 2026-06
+date_precision: month
+category: ai_incident
+system_type: tool_using_assistant
+model_or_agent: Google Search AI Overviews
+vendor_or_deployer: Google
+sector: search
+summary: A Munich court found Google liable after AI Overviews falsely linked publishers to scams. It
+  treated the generated text as Google's own statement and not a search result.
+what_happened: The AI summary shown above search results tied a couple of publishers to scams, although
+  no underlying page made the claim. Google argued that users know to check AI output. According to The
+  Register's column, the court rejected this and held that Google answers for what its own system writes.
+failure_modes:
+- hallucination-false-statements
+severity: 3
+harm_types:
+- legal_liability
+- reputational
+outcome:
+  types:
+  - legal_ruling
+  description: Liability was found against Google. The source mentions no damages figure, and appeal status
+    is unknown.
+root_cause:
+  attribution: court_or_regulator_finding
+  description: 'As reported: the false statements were created by Google''s AI and did not come from any
+    indexed page.'
+insurance:
+  responsible_party: Google (operator)
+  liability_basis: court_or_regulator_finding
+  loss_type: third_party
+  loss_bearer: The publishers (reputation)
+  recovery: unknown
+  recovery_detail: No compensation is mentioned in the source.
+source_urls:
+- url: https://www.theregister.com/ai-and-ml/2026/06/15/google-found-liable-for-bad-ai-overview-results-lets-play-truth-or-consequences/5254897
+  title: Google found liable for bad AI Overview results. Let's play Truth Or Consequences
+  publisher: The Register
+  source_type: news
+  accessed: '2026-12-24'
+verification_status: verified_single_secondary
+notes: The source is an opinion column. The ruling itself was not read, so check the judgment before relying
+  on the liability standard. The date is the month of reporting.
+contributor: Claude Code (December 2026 update)

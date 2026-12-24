@@ -5,6 +5,7 @@ title: 'EchoLeak: zero-click prompt injection in Microsoft 365 Copilot could exf
 date: '2025-06-11'
 date_precision: day
 category: ai_incident
+system_type: tool_using_assistant
 model_or_agent: Microsoft 365 Copilot (LLM assistant with access to a user's mail and files)
 vendor_or_deployer: Microsoft
 sector: enterprise_software
@@ -34,6 +35,13 @@ root_cause:
   description: 'Per the cited paper: untrusted external email content was mixed with privileged internal
     context in the model''s input, and multiple layered defences each had a bypass (injection classifier,
     link redaction, image auto-fetch, CSP-allowed proxy).'
+insurance:
+  responsible_party: Microsoft (service operator)
+  liability_basis: not_established
+  loss_type: none_realised
+  loss_bearer: None documented
+  recovery: not_applicable
+  recovery_detail: No real-world loss is documented.
 source_urls:
 - url: https://arxiv.org/abs/2509.10540
   title: 'EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System'

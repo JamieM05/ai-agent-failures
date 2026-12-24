@@ -5,6 +5,7 @@ title: Air Canada held liable for its website chatbot's incorrect bereavement-fa
 date: '2024-02-14'
 date_precision: day
 category: ai_incident
+system_type: chatbot
 model_or_agent: Air Canada website customer-support chatbot (model and vendor not described in the decision)
 vendor_or_deployer: Air Canada
 sector: airline_travel
@@ -42,6 +43,13 @@ root_cause:
   description: The tribunal found Air Canada did not take reasonable care to ensure its chatbot was accurate;
     the chatbot's answer conflicted with the airline's own Bereavement Travel page. The decision does
     not determine the technical mechanism of the error.
+insurance:
+  responsible_party: Air Canada (deployer)
+  liability_basis: court_or_regulator_finding
+  loss_type: third_party
+  loss_bearer: The customer, compensated by Air Canada
+  recovery: full
+  recovery_detail: The tribunal ordered CAD 812.02 in damages, interest and fees.
 source_urls:
 - url: https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do
   title: Moffatt v. Air Canada, 2024 BCCRT 149 (reasons for decision)

@@ -1,0 +1,57 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-04-bedrock-claude-unalerted-bill
+title: Claude use on Amazon Bedrock runs up a USD 30,141 bill with no anomaly alert
+date: 2026-04
+date_precision: month
+category: ai_incident
+system_type: ml_model
+model_or_agent: Claude Opus through Amazon Bedrock
+vendor_or_deployer: Unnamed AWS customer
+sector: cloud_infrastructure
+summary: An AWS customer was billed USD 30,141.33 for a month of Claude usage. The cost-anomaly alerts
+  they had set up did not cover it, because the model is billed through AWS Marketplace.
+what_happened: The customer had set alerts for unusual spending before first using Bedrock. Promotional
+  credits of about USD 8,000 absorbed early charges, and no notice came when they ran out. The first sign
+  was the invoice for April 2026. AWS said its documentation states that Marketplace charges fall outside
+  Cost Anomaly Detection and that its separate Budgets tool does cover them.
+failure_modes:
+- runaway-loops-cost
+severity: 2
+harm_types:
+- financial_loss
+loss_estimate:
+  amount: 30141.33
+  currency: USD
+  basis: Marketplace model charges invoiced to the customer, as reported; excludes USD 675.07 of other
+    AWS charges and USD 8,026.54 covered by credits.
+  confidence: medium
+outcome:
+  types:
+  - no_action_known
+  description: No refund had been reported when the source was written.
+root_cause:
+  attribution: third_party_analysis
+  description: 'The Register''s account: a monitoring gap between the alerting tool and the billing route,
+    with credits hiding the early spend. No model malfunction is alleged.'
+insurance:
+  responsible_party: Disputed between customer configuration and vendor billing design
+  liability_basis: disputed
+  loss_type: first_party
+  loss_bearer: The customer
+  recovery: unknown
+  recovery_detail: No refund was known as of 18 May 2026.
+source_urls:
+- url: https://www.theregister.com/saas/2026/05/14/bedrock-and-a-hard-place-claude-adventure-leaves-aws-user-staring-down-30k-invoice/5238153
+  title: 'Bedrock and a hard place: Claude adventure leaves AWS user staring down $30K invoice'
+  publisher: The Register
+  source_type: news
+  accessed: '2026-12-24'
+- url: https://www.theregister.com/ai-ml/2026/05/18/surprise-ai-bills-leave-aws-and-google-cloud-users-aghast/5241348
+  title: Surprise AI bills leave AWS and Google Cloud users aghast
+  publisher: The Register
+  source_type: news
+  accessed: '2026-12-24'
+verification_status: verified_single_secondary
+notes: A cost-control failure around AI usage, not an agent looping. Both sources are from the same publisher,
+  so this counts as single-source.
+contributor: Claude Code (December 2026 update)

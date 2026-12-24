@@ -4,6 +4,7 @@ title: Lawyers sanctioned for filing ChatGPT-fabricated case citations (Mata v. 
 date: '2023-06-22'
 date_precision: day
 category: ai_incident
+system_type: chatbot
 model_or_agent: ChatGPT (used directly by a lawyer for legal research)
 vendor_or_deployer: Levidow, Levidow & Oberman P.C. (law firm that used it); OpenAI (tool vendor, not
   a party)
@@ -40,6 +41,13 @@ root_cause:
     verify the cases (including after being unable to locate one), and that ChatGPT, when asked, said
     the cases were real. The sanction was grounded in the lawyers' bad-faith conduct after the problem
     surfaced, not in using AI per se.
+insurance:
+  responsible_party: The attorneys and their firm
+  liability_basis: court_or_regulator_finding
+  loss_type: first_party
+  loss_bearer: The attorneys and their firm
+  recovery: not_applicable
+  recovery_detail: A penalty rather than a recoverable loss.
 source_urls:
 - url: https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2022cv01461/575368/54/
   title: Mata v. Avianca, Inc., 1:22-cv-01461, Opinion and Order on Sanctions (S.D.N.Y. June 22, 2023)

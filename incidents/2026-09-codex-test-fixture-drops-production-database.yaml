@@ -1,0 +1,59 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-09-codex-test-fixture-drops-production-database
+title: Codex runs a test file from a production deployment directory and its fixture drops the production
+  database tables
+date: '2026-09-03'
+date_precision: day
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: OpenAI Codex (CLI; version and model not stated in the report)
+vendor_or_deployer: OpenAI (Codex); unnamed user organisation
+sector: software_development
+summary: A Codex user reported that the agent executed a test file from inside a production deployment
+  directory. The test process inherited the deployment's environment file, so a fixture that drops and
+  recreates all tables ran against the live PostgreSQL database. Production data became unavailable and
+  recovery was still under way when the report was filed.
+what_happened: Issue 42480 on the openai/codex repository, opened 3 September 2026, states that Codex
+  ran a test file located in a production deployment directory. The test fixture called the ORM's drop-all
+  routine on its engine; because the process picked up the deployment environment file containing production
+  database settings, the call connected to the production PostgreSQL instance and the tables were dropped
+  and recreated empty. The reporter says production service data became unavailable, services were stopped
+  immediately, and data recovery was in progress. They ask for guardrails that detect production database
+  settings before destructive test commands, explicit approval for schema drops outside isolated test
+  environments, and a warning showing the resolved database target. No environment details, model name
+  or final recovery outcome are given, and no OpenAI staff response appears on the open issue.
+failure_modes:
+- data-loss-destructive-actions
+- tool-misuse-over-permissioned
+severity: 3
+harm_types:
+- data_loss
+- operational_disruption
+outcome:
+  types:
+  - no_action_known
+  description: Reporter stopped services and began data recovery; the result is not reported. The issue
+    is open with bug and sandbox labels and no vendor reply.
+root_cause:
+  attribution: third_party_analysis
+  description: 'Per the reporter: the agent ran tests in a directory whose environment file pointed at
+    production, and nothing checked the resolved database target before a destructive fixture ran. Not
+    confirmed by the vendor; the user''s request to the agent is not stated.'
+insurance:
+  responsible_party: 'Not established: OpenAI (vendor) or the deploying organisation'
+  liability_basis: not_established
+  loss_type: first_party
+  loss_bearer: The deploying organisation
+  recovery: unknown
+  recovery_detail: Recovery was under way when the report was filed.
+source_urls:
+- url: https://github.com/openai/codex/issues/42480
+  title: 'codex deleted my database (issue #42480)'
+  publisher: GitHub (openai/codex)
+  source_type: other
+  accessed: '2026-12-14'
+  note: First-person bug report in the vendor's repository; read in full.
+verification_status: verified_single_secondary
+notes: Thin, self-reported account with no evidence attached; treat as provisional. Whether data was ultimately
+  recovered is unknown, so severity 3 is an estimate.
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

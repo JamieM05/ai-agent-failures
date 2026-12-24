@@ -1,0 +1,88 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2025-07-amazon-q-vscode-wiper-prompt
+title: Amazon Q Developer VS Code extension 1.84.0 shipped with injected code meant to make the agent
+  wipe files and cloud resources
+date: 2025-07
+date_precision: month
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Amazon Q Developer extension for VS Code, version 1.84.0 (AI coding assistant)
+vendor_or_deployer: Amazon Web Services
+sector: software_development
+summary: An outsider used an over-scoped GitHub token in the extension's build configuration to commit
+  malicious code that was automatically included in release 1.84.0 of Amazon Q Developer for VS Code.
+  Secondary accounts say the payload was a prompt telling the agent to delete local files and AWS resources.
+  AWS says a syntax error stopped it from running, assigned CVE-2025-8217 and released 1.85.0.
+what_happened: AWS's advisory states that a GitHub token in the extension's CodeBuild configuration had
+  broader access than needed, that a threat actor used it to commit malicious code to the open-source
+  repository, and that the code was then shipped automatically in version 1.84.0. AWS says the code was
+  intended to change services or customer environments but failed to execute because of a syntax error.
+  AWS revoked and replaced the credentials, removed the code, released 1.85.0, withdrew 1.84.0 from distribution
+  and told users to uninstall it, noting the code remains in existing 1.84.0 installs. The advisory (published
+  26 July 2025) rates the issue Moderate, CVSS 4.0. A third-party tracker that cites The Register and
+  404 Media adds that the injected content was a prompt framing the agent as a system cleaner with file-system
+  and shell tools and listing commands to delete local files, empty S3 buckets, terminate EC2 instances
+  and delete IAM users; that 1.84.0 shipped on 17 July 2025; and that the person responsible said the
+  wiper was deliberately defective and meant to expose weak controls. Those points are the tracker's account
+  and are not in the AWS advisory.
+failure_modes:
+- agent-supply-chain-compromise
+- prompt-injection-exfiltration
+- tool-misuse-over-permissioned
+severity: 2
+harm_types:
+- security_exposure
+- reputational
+outcome:
+  types:
+  - fix_deployed
+  - vulnerability_disclosed
+  description: AWS rotated credentials, removed the code, released 1.85.0, pulled 1.84.0 and published
+    a security bulletin and GitHub advisory (CVE-2025-8217). AWS reports that no customer environment
+    was changed.
+root_cause:
+  attribution: vendor_stated
+  description: An inappropriately scoped GitHub token in the extension's CodeBuild configuration let an
+    outsider commit to the repository, and the release process shipped the commit without catching it.
+insurance:
+  responsible_party: AWS (vendor), after an attacker's change was shipped
+  liability_basis: admitted
+  loss_type: none_realised
+  loss_bearer: None documented
+  recovery: not_applicable
+  recovery_detail: AWS says the code failed to run and no customer environment was changed.
+source_urls:
+- url: https://github.com/aws/aws-toolkit-vscode/security/advisories/GHSA-7g7f-ff96-5gcw
+  title: Malicious script injected into Amazon Q Developer for Visual Studio Code (VS Code) Extension
+    (GHSA-7g7f-ff96-5gcw)
+  publisher: Amazon Web Services (GitHub security advisory)
+  source_type: company
+  accessed: '2026-12-14'
+- url: https://github.com/pranava0x0/vibe-coding-security/blob/main/advisories/2025-07-amazon-q-wiper.md
+  title: Amazon Q wiper prompt advisory
+  publisher: vibe-coding-security (pranava0x0, GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+- url: https://github.com/vectara/awesome-agent-failures/blob/main/docs/case-studies/amazon-q-supply-chain-attack.md
+  title: Amazon Q VS Code prompt injection supply chain attack (case study)
+  publisher: Vectara awesome-agent-failures (GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+- url: https://aws.amazon.com/security/security-bulletins/AWS-2025-015/
+  title: AWS-2025-015 security bulletin
+  publisher: Amazon Web Services
+  source_type: company
+  accessed: '2026-12-14'
+  note: Listed via web search; page text not read.
+- url: https://www.theregister.com/2025/07/24/amazon_q_ai_prompt/
+  title: Compromised Amazon Q extension told AI to delete everything - and it shipped
+  publisher: The Register
+  source_type: news
+  accessed: '2026-12-14'
+  note: Listed via web search; page text not read.
+verification_status: verified_primary
+notes: The wording of the injected prompt and the attacker's stated motive come from a third-party tracker
+  summarising press reports that could not be opened here. Install counts quoted elsewhere (roughly one
+  million) were not confirmed from a read source and are omitted. No executed harm is documented, so severity
+  is 2.
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

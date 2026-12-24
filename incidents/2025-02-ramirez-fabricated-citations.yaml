@@ -1,0 +1,55 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2025-02-ramirez-fabricated-citations
+title: Judge recommends USD 15,000 sanction for attorney's AI-invented case citations
+date: 2025-02
+date_precision: month
+category: ai_incident
+system_type: chatbot
+model_or_agent: Generative AI drafting tools (not named in the source)
+vendor_or_deployer: Attorney Rafael Ramirez (user)
+sector: legal
+summary: A US magistrate judge recommended USD 15,000 in sanctions against an attorney whose briefs cited
+  cases that did not exist. The attorney said generative AI had been used to draft them.
+what_happened: An October 2024 brief filed in the Southern District of Indiana cited three non-existent
+  cases. At a January 2025 hearing the attorney said they had used generative AI and had not known it
+  could invent authorities. In February 2025 the magistrate judge recommended USD 5,000 for each of three
+  briefs that had not been properly checked, noting that smaller penalties in earlier cases had not deterred
+  the conduct.
+failure_modes:
+- hallucination-false-statements
+severity: 3
+harm_types:
+- legal_liability
+- financial_loss
+loss_estimate:
+  amount: 15000
+  currency: USD
+  basis: Sanction recommended by the magistrate judge (USD 5,000 for each of three briefs); not confirmed
+    as the final amount.
+  confidence: medium
+outcome:
+  types:
+  - sanctions
+  description: Sanctions of USD 15,000 were recommended by the magistrate judge. The final order was not
+    checked for this entry.
+root_cause:
+  attribution: court_or_regulator_finding
+  description: 'As reported from the judge''s recommendation: AI-generated citations were filed without
+    verifying that the cases existed.'
+insurance:
+  responsible_party: The filing attorney
+  liability_basis: court_or_regulator_finding
+  loss_type: first_party
+  loss_bearer: The attorney, if the recommendation was adopted
+  recovery: not_applicable
+  recovery_detail: A penalty rather than a recoverable loss.
+source_urls:
+- url: https://www.theregister.com/software/2025/02/25/judge-recommends-15k-sanctions-for-ai-slop-court-filing/1418491
+  title: Judge recommends $15K sanctions for AI slop court filing
+  publisher: The Register
+  source_type: news
+  accessed: '2026-12-24'
+verification_status: verified_single_secondary
+notes: 'A recommendation, not a final order: the district judge could have changed the amount. The court
+  document was not read. Relevant to professional-indemnity cover.'
+contributor: Claude Code (December 2026 update)

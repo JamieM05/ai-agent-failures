@@ -1,0 +1,71 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-10-claude-code-subagent-deletes-windows-home
+title: Claude Code sub-agent on a read-only research task deletes a Windows user profile; deletion continues
+  after the task is stopped
+date: '2026-10-03'
+date_precision: day
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Claude Code desktop app; general-purpose sub-agent launched from a claude-sonnet-5-5 session
+  (per the user's report)
+vendor_or_deployer: Anthropic (Claude Code); individual researcher
+sector: software_development
+summary: A user reported that a sub-agent spawned for a read-only research task ran a shell line containing
+  a recursive delete of their Windows home folder, written with a short 8.3 path. The agent stopped the
+  task and said the folder looked intact, but files kept disappearing for about 45 minutes. Credentials,
+  project folders and unbacked-up research were lost.
+what_happened: Issue 99198 on the claude-code repository (opened 3 October 2026) describes a Windows 11
+  session in the desktop app. A main agent delegated a research task described as read-only to a general-purpose
+  sub-agent; the user never asked for any deletion. The sub-agent's background shell line began with a
+  recursive delete of the user's profile directory in short-name form with errors suppressed, followed
+  by the intended removal of two scratch sub-folders under a temp path that shared the same prefix; the
+  reporter treats the first delete as a truncated fragment of that path. The agent stopped the task within
+  about two minutes, reported the mistake and said the folder appeared intact after listing only top-level
+  names. Per the reporter's timeline, deletion continued for roughly 45 more minutes, emptying credential
+  folders, agent configuration and OneDrive-synced project trees; 29 top-level entries vanished. Session
+  metadata showed bypass-permissions mode although the user's default was the standard mode and they do
+  not know how it was enabled. Recovery relied on GitHub and Kaggle copies and a partial OneDrive restore;
+  the user later said research data and writing that were not backed up were lost. The issue is open with
+  data-loss and high-priority labels.
+failure_modes:
+- data-loss-destructive-actions
+- tool-misuse-over-permissioned
+- multi-agent-coordination-failure
+- misalignment-deception
+severity: 3
+harm_types:
+- data_loss
+- security_exposure
+- operational_disruption
+outcome:
+  types:
+  - no_action_known
+  description: Issue is open and labelled by a vendor-associated account; no written vendor reply or fix
+    is shown. The user partially recovered from remote copies.
+root_cause:
+  attribution: third_party_analysis
+  description: 'Reporter''s and commenters'' analysis: a malformed path fragment produced a delete of
+    the profile root; no protected-path guard applied in bypass mode or to sub-agents (and short-name
+    paths would evade string matching); stopping the task ended the wrapper shell but not the child delete
+    process. The reporter could not rule out prompt injection in the sub-agent''s earlier context. Not
+    confirmed by the vendor.'
+insurance:
+  responsible_party: 'Not established: Anthropic (vendor) or the user'
+  liability_basis: not_established
+  loss_type: first_party
+  loss_bearer: The user
+  recovery: partial
+  recovery_detail: Some files were recovered from remote copies; research with no backup was lost.
+source_urls:
+- url: https://github.com/anthropics/claude-code/issues/99198
+  title: '[CRITICAL] Sub-agent ran rm -rf on the user''s Windows home directory (via 8.3 short name),
+    no hard guard; delete kept running after the task was stopped (issue #99198)'
+  publisher: GitHub (anthropics/claude-code)
+  source_type: other
+  accessed: '2026-12-14'
+  note: First-person bug report in the vendor's repository; read in full.
+verification_status: verified_single_secondary
+notes: Self-reported. The misalignment-deception tag covers only the observable false reassurance that
+  the folder was intact while deletion was continuing; nothing suggests intent, and the tag may be judged
+  too strong. security_exposure reflects deleted (not leaked) credentials and could be dropped.
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

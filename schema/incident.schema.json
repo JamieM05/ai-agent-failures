@@ -6,7 +6,7 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "id", "title", "date", "date_precision", "category", "model_or_agent",
+    "id", "title", "date", "date_precision", "category", "system_type", "model_or_agent",
     "vendor_or_deployer", "sector", "summary", "what_happened", "failure_modes",
     "severity", "harm_types", "outcome", "root_cause", "source_urls",
     "verification_status", "contributor"
@@ -25,8 +25,17 @@
     },
     "date_precision": { "enum": ["year", "month", "day"] },
     "category": {
-      "enum": ["ai_incident", "precedent_ml", "precedent_non_ai"],
-      "description": "ai_incident = AI/LLM/agent system; precedent_ml = non-agentic ML/algorithmic system; precedent_non_ai = conventional software failure kept as an analogy for agent risk."
+      "enum": ["ai_incident", "research_finding", "precedent_ml", "precedent_non_ai"],
+      "description": "ai_incident = AI/LLM/agent system failed in real use or caused a real loss, including inside an AI lab; research_finding = failure behaviour documented in a controlled evaluation, red-team or lab experiment with no realised harm; precedent_ml = non-agentic ML/algorithmic system; precedent_non_ai = conventional software failure kept as an analogy for agent risk."
+    },
+    "system_type": {
+      "enum": ["chatbot", "tool_using_assistant", "autonomous_agent", "embodied_autonomous_system", "ml_model", "conventional_software"],
+      "description": "How agentic the failing system was: chatbot = text in/out with no tools or actions; tool_using_assistant = LLM with retrieval, tools or data access acting per user turn; autonomous_agent = plans and takes multi-step actions (coding agents, browser agents, autonomous bots); embodied_autonomous_system = vehicles and robots; ml_model = predictive, classifier or generative model with no agent loop; conventional_software = not AI."
+    },
+    "event_id": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Shared by entries that describe one continuous course of events with separate losses. Count such entries once when counting occurrences."
     },
     "model_or_agent": { "type": "string", "minLength": 2, "description": "System involved, as precisely as sources allow. Do not guess model names." },
     "vendor_or_deployer": { "type": "string", "minLength": 2 },
@@ -48,7 +57,8 @@
       "items": { "enum": [
         "financial_loss", "data_loss", "privacy_breach", "security_exposure",
         "reputational", "legal_liability", "regulatory_action", "consumer_harm",
-        "physical_safety", "market_disruption", "operational_disruption", "misinformation"
+        "physical_safety", "psychological_harm", "discrimination", "market_disruption",
+        "operational_disruption", "misinformation", "no_realised_harm"
       ] }
     },
     "loss_estimate": {
@@ -71,7 +81,9 @@
             "legal_ruling", "compensation_ordered", "compensation_offered", "sanctions",
             "regulatory_action", "service_shutdown", "feature_disabled", "feature_limited",
             "fix_deployed", "vendor_apology", "data_restored", "company_wind_down",
-            "vulnerability_disclosed", "no_action_known"
+            "vulnerability_disclosed", "lawsuit_filed", "settlement", "product_recall",
+            "investigation_opened", "policy_change", "research_published", "mitigation_published",
+            "no_action_known"
           ] }
         },
         "description": { "type": "string", "minLength": 10 }
@@ -86,6 +98,19 @@
           "description": "Who established the root cause. Never present a guess as a finding."
         },
         "description": { "type": "string", "minLength": 10 }
+      }
+    },
+    "insurance": {
+      "type": "object", "additionalProperties": false,
+      "description": "Underwriting view of the incident. Records what sources say; it is not legal advice or a coverage opinion.",
+      "required": ["responsible_party", "liability_basis", "loss_type", "loss_bearer", "recovery", "recovery_detail"],
+      "properties": {
+        "responsible_party": { "type": "string", "minLength": 2, "description": "Who answered for the failure, as far as sources show." },
+        "liability_basis": { "enum": ["court_or_regulator_finding", "admitted", "disputed", "not_established"] },
+        "loss_type": { "enum": ["first_party", "third_party", "both", "none_realised"] },
+        "loss_bearer": { "type": "string", "minLength": 2 },
+        "recovery": { "enum": ["full", "partial", "none", "not_applicable", "unknown"] },
+        "recovery_detail": { "type": "string", "minLength": 5 }
       }
     },
     "source_urls": {

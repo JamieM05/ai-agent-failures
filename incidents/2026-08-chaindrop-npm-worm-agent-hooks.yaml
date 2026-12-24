@@ -1,0 +1,95 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-08-chaindrop-npm-worm-agent-hooks
+title: ChainDrop npm worm (keyv / cacheable) planted Claude Code and VS Code start-up hooks in repositories
+  to re-run its credential stealer
+date: '2026-08-04'
+date_precision: day
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Claude Code (SessionStart hook in .claude/settings.json) and VS Code tasks, abused as
+  persistence by npm malware
+vendor_or_deployer: keyv and cacheable npm packages (maintainer account compromised); unknown attacker
+sector: software_development
+summary: On 4 August 2026 an attacker used a compromised maintainer GitHub account to publish keyv@6.0.0
+  and poisoned releases of the cacheable package family with a self-propagating credential stealer. Besides
+  the install script, the worm committed .claude/settings.json and .vscode/tasks.json files so that opening
+  an infected repository in Claude Code or VS Code re-ran the payload. Trackers settled on roughly 444
+  packages and 2,234 versions affected.
+what_happened: 'A report in the cacheable repository lists keyv 6.0.0 (09:35 UTC) and nine cacheable-family
+  packages (10:09-10:14 UTC) as poisoned, each gaining a preinstall hook that ran setup.mjs, which fetched
+  the Bun runtime and a payload that harvested npm, GitHub and cloud credentials, including from GitHub
+  Actions runner memory. The malicious commit, made through the web interface with a spoofed bot author,
+  also added .claude and .vscode loaders: a Claude Code SessionStart hook and a VS Code folder-open task
+  that each invoke the other''s copy of the dropper, so the stealer runs when an agent session starts
+  even if no package is installed. A tracker citing Elastic says stolen GitHub App tokens were used to
+  push the hook files to up to 50 branches per reachable repository, and that the worm rebuilt and republished
+  tarballs of any package a stolen npm token could write to. The maintainer replied on 5 August that they
+  had disabled Actions and trusted publishing, rebuilt machines, had npm remove the releases and restore
+  clean versions, and force-reset the repository. Microsoft named the campaign ChainDrop. A final count
+  cited by the tracker is 2,234 versions of 444 packages, published with credentials stolen from twelve
+  organisations; the tracker marked it contained on 31 August.'
+failure_modes:
+- agent-supply-chain-compromise
+- tool-misuse-over-permissioned
+severity: 4
+harm_types:
+- security_exposure
+- operational_disruption
+outcome:
+  types:
+  - fix_deployed
+  - vulnerability_disclosed
+  description: npm removed malicious releases and clean versions were restored as latest; the maintainer
+    disabled publishing, rebuilt machines and reset the repository. Microsoft and Singapore's CSA issued
+    guidance (per the tracker). Total credential theft is not quantified.
+root_cause:
+  attribution: third_party_analysis
+  description: A compromised maintainer account published through the legitimate pipeline (releases carried
+    valid provenance); the worm spread via stolen publish tokens, and agent and editor start-up hooks
+    committed to repositories gave it an execution path that bypasses install-script blocking.
+insurance:
+  responsible_party: The unidentified attacker, through a compromised maintainer account
+  liability_basis: not_established
+  loss_type: third_party
+  loss_bearer: Developers and organisations whose credentials were harvested
+  recovery: unknown
+  recovery_detail: Clean releases were restored. Credential theft is not quantified.
+source_urls:
+- url: https://github.com/jaredwray/cacheable/issues/1692
+  title: '[SECURITY] Supply-chain compromise: 10 packages across jaredwray/keyv + jaredwray/cacheable
+    (issue 1692)'
+  publisher: jaredwray/cacheable issue tracker (reporter and maintainer statements)
+  source_type: company
+  accessed: '2026-12-14'
+  note: Includes the package maintainer's own remediation statement of 5 August 2026.
+- url: https://github.com/pranava0x0/vibe-coding-security/blob/main/advisories/2026-08-keyv-mini-shai-hulud-npm-worm.md
+  title: keyv / cacheable ChainDrop npm worm advisory
+  publisher: vibe-coding-security (pranava0x0, GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+- url: https://github.com/DavidFarago/ai_security_incidents_2026/blob/main/incidents/all_2026_ai_software_security_incidents.md
+  title: All 2026 AI software security incidents
+  publisher: ai_security_incidents_2026 (David Farago, GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+  note: Curated third-party list; index entry read.
+- url: https://www.microsoft.com/en-us/security/blog/2026/08/04/chaindrop-supply-chain-compromise-anatomy-self-propagating-worm/
+  title: 'ChainDrop supply chain compromise: anatomy of a self-propagating worm'
+  publisher: Microsoft Security Blog
+  source_type: company
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+- url: https://www.elastic.co/security-labs/shai-hulud-chaindrop-npm-supply-chain
+  title: Shai-Hulud ChainDrop npm supply chain analysis
+  publisher: Elastic Security Labs
+  source_type: research
+  accessed: '2026-12-14'
+  note: Listed via web search; page text not read.
+verification_status: verified_primary
+notes: The primary source here is the affected maintainer's statement in their own repository; the technical
+  claims in that thread come from an outside reporter (Upwind Security) who also retracted two early claims.
+  Package counts differ by source and date (353 to 868 versions or packages); the 444 / 2,234 figures
+  are the settled count cited by one tracker. Sources disagree on the spoofed commit author name. This
+  is conventional supply-chain malware whose agent-specific element is the hook-based persistence; severity
+  4 reflects ecosystem-wide credential theft, with no monetary figure available.
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

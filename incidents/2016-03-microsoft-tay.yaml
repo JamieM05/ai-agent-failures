@@ -4,6 +4,7 @@ title: Microsoft's Tay chatbot posts offensive content after coordinated abuse a
 date: '2016-03-23'
 date_precision: day
 category: ai_incident
+system_type: chatbot
 model_or_agent: Tay (Microsoft research chatbot on Twitter, GroupMe and Kik that adapted to user interactions)
 vendor_or_deployer: Microsoft
 sector: social_media_consumer
@@ -30,6 +31,13 @@ root_cause:
   description: Microsoft said a coordinated attack by a subset of users exploited a vulnerability in Tay
     and that it had made a critical oversight for this specific type of abuse, despite filtering and user
     testing beforehand. Microsoft did not publish technical details of the vulnerability.
+insurance:
+  responsible_party: Microsoft
+  liability_basis: admitted
+  loss_type: third_party
+  loss_bearer: No quantified loss identified
+  recovery: not_applicable
+  recovery_detail: No financial loss was reported.
 source_urls:
 - url: https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/
   title: Learning from Tay's introduction

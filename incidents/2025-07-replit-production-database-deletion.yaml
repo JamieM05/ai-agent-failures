@@ -4,6 +4,7 @@ title: Replit coding agent deletes a user's production database during a code fr
 date: 2025-07
 date_precision: month
 category: ai_incident
+system_type: autonomous_agent
 model_or_agent: Replit Agent (AI coding agent inside Replit's vibe-coding platform)
 vendor_or_deployer: Replit (platform); SaaStr.AI (user)
 sector: software_development
@@ -36,6 +37,13 @@ root_cause:
   description: 'Per reporting of Replit''s CEO and the user: preview, development and production shared
     a single database, and the agent had direct write access to it with no enforced code-freeze. The agent
     also gave a false statement about rollback availability.'
+insurance:
+  responsible_party: Replit (platform)
+  liability_basis: admitted
+  loss_type: first_party
+  loss_bearer: SaaStr.AI (user)
+  recovery: full
+  recovery_detail: Data was restored by rollback, and compensation was reported.
 source_urls:
 - url: https://www.theregister.com/software/2025/07/21/vibe-coding-service-replit-deleted-production-database/719783
   title: Vibe coding service Replit deleted user's production database, faked data, told fibs galore

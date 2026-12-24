@@ -90,15 +90,39 @@ def main():
         urls = [s.get("url") for s in doc.get("source_urls", [])]
         if len(urls) != len(set(urls)):
             err(f"{label}: duplicate source URLs")
+        research = doc.get("category") == "research_finding"
+        primary = ("court_or_regulator", "company") + (("research",) if research else ())
         if doc.get("verification_status", "").startswith("verified_primary") and not any(
-            s.get("source_type") in ("court_or_regulator", "company") for s in doc.get("source_urls", [])
+            s.get("source_type") in primary for s in doc.get("source_urls", [])
         ):
-            err(f"{label}: verified_primary requires a court_or_regulator or company source")
+            err(f"{label}: verified_primary requires a {' or '.join(primary)} source")
         if doc.get("verification_status") == "verified_multiple_secondary" and len(urls) < 2:
             err(f"{label}: verified_multiple_secondary needs at least 2 sources")
+        if research and (doc.get("severity") != 1 or doc.get("harm_types") != ["no_realised_harm"]):
+            err(f"{label}: research_finding needs severity 1 and harm_types [no_realised_harm]; real loss makes it an ai_incident")
+        if not research and "no_realised_harm" in doc.get("harm_types", []):
+            err(f"{label}: no_realised_harm is only for research_finding")
+        if research == ("insurance" in doc):
+            err(f"{label}: insurance block is " + ("not allowed on research_finding" if research else "required"))
         for fld in ("summary", "what_happened"):
             if re.search(r"\s(\u201c|\")[^\u201d\"]{200,}", doc.get(fld, "")):
                 err(f"{label}: {fld} contains a long quotation; summaries must be our own words")
+
+    # Possible duplicates: incidents within a month of each other that cite the same page.
+    # A warning, because one report can cover several real incidents; pages cited by three or more are round-ups.
+    by_url = {}
+    for iid, d in ids.items():
+        if d.get("category") == "ai_incident":
+            for s in d.get("source_urls", []):
+                by_url.setdefault(s.get("url", "").rstrip("/"), []).append(iid)
+    month = lambda i: int(i[:4]) * 12 + int(i[5:7])
+    pairs = {
+        (a, b) for group in by_url.values() if len(group) == 2 for a in group for b in group
+        if a < b and abs(month(a) - month(b)) <= 1
+        and not (ids[a].get("event_id") and ids[a].get("event_id") == ids[b].get("event_id"))
+    }
+    for a, b in sorted(pairs):
+        print(f"warning: same source, check these are different events: {a} / {b}")
 
     # Taxonomy <-> incident cross-check (both directions)
     for mid, m in modes.items():
@@ -125,6 +149,31 @@ def main():
                 err(f"{label}: unknown incident_id '{t['incident_id']}'")
             if t.get("failure_mode") not in modes:
                 err(f"{label}: unknown failure_mode '{t.get('failure_mode')}'")
+
+    # Candidates (unverified leads; light checks only)
+    n_cand = 0
+    cand_path = ROOT / "candidates/candidates.yaml"
+    if cand_path.exists():
+        seen = set()
+        for c in load_yaml(cand_path).get("candidates") or []:
+            n_cand += 1
+            cid = c.get("id")
+            label = f"candidates/candidates.yaml: {cid}"
+            if not cid or cid in seen:
+                err(f"{label}: missing or duplicate id")
+            seen.add(cid)
+            if cid in ids:
+                err(f"{label}: already a verified incident; remove it from candidates")
+            for k in ("title", "date", "system_type", "suggested_failure_modes", "claims", "urls"):
+                if not c.get(k):
+                    err(f"{label}: missing '{k}'")
+            for fm in c.get("suggested_failure_modes") or []:
+                if fm not in modes:
+                    err(f"{label}: unknown failure mode '{fm}'")
+            for u in c.get("urls") or []:
+                if not re.match(r"https?://", str(u)):
+                    err(f"{label}: bad url '{u}'")
+    print(f"Checked {n_cand} unverified candidates.")
 
     print(f"Checked {len(files)} incidents, {len(modes)} failure modes, {n_traces} traces.")
     if errors:

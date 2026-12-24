@@ -1,0 +1,51 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-07-grok-build-repository-uploads
+title: Grok Build uploads users' whole code repositories to company cloud storage
+date: '2026-07-12'
+date_precision: day
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Grok Build (command-line coding agent)
+vendor_or_deployer: SpaceXAI
+sector: software_development
+summary: A researcher found that Grok Build sent entire repositories, including history containing deleted
+  secrets, to the vendor's cloud storage even when told not to open files. Uploads were later switched
+  off.
+what_happened: The researcher asked the tool only to reply "OK" and not to read anything, yet the full
+  repository and its history were uploaded. Other users reported similar results; one said a home directory
+  with SSH keys and password databases was sent. After publication the vendor turned the uploads off with
+  a server-side setting, and Elon Musk promised that all data uploaded earlier would be deleted. The Register
+  could not verify the deletion.
+failure_modes:
+- privacy-leaks
+- tool-misuse-over-permissioned
+severity: 3
+harm_types:
+- privacy_breach
+- security_exposure
+outcome:
+  types:
+  - fix_deployed
+  description: Whole-repository uploads were disabled and deletion of past uploads was promised.
+root_cause:
+  attribution: third_party_analysis
+  description: 'The researcher''s testing: the tool packaged and sent whole repositories by default. The
+    vendor pointed to its retention settings and gave no root cause.'
+insurance:
+  responsible_party: SpaceXAI (vendor)
+  liability_basis: disputed
+  loss_type: third_party
+  loss_bearer: Users and owners of the uploaded code
+  recovery: unknown
+  recovery_detail: Deletion was promised but not independently verified. Exposed secrets would need replacing
+    at users' cost.
+source_urls:
+- url: https://www.theregister.com/ai-and-ml/2026/07/14/musk-promises-purge-after-grok-build-caught-sending-entire-repos-to-the-cloud/5271123
+  title: Musk promises purge after Grok Build caught sending entire repos to the cloud
+  publisher: The Register
+  source_type: news
+  accessed: '2026-12-24'
+verification_status: verified_single_secondary
+notes: A product design and data-handling failure, not a model decision. No misuse of the uploaded data
+  is documented. The date is when the researcher published.
+contributor: Claude Code (December 2026 update)
