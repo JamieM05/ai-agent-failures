@@ -1,0 +1,80 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-03-amazon-retail-outages-ai-assisted-code-changes
+title: Amazon retail site outages reported as linked to AI-assisted code changes; Amazon imposes a code
+  safety reset
+date: 2026-03
+date_precision: month
+category: ai_incident
+system_type: tool_using_assistant
+model_or_agent: Amazon Q (AI coding assistant), as named in the source read
+vendor_or_deployer: Amazon
+sector: ecommerce_retail
+summary: Press reports in March 2026 said Amazon's retail site suffered four high-severity incidents in
+  one week, at least one traced internally to an engineer following inaccurate advice that an AI coding
+  assistant had inferred from an outdated wiki page. Reported effects ran to millions of lost orders.
+  Amazon publicly said only one incident involved AI tools and tightened code sign-off on critical retail
+  systems.
+what_happened: According to the Vectara case study, which summarises Fortune, CNBC and TechRadar reporting,
+  a 2 March 2026 change made by an engineer who followed guidance from Amazon Q produced about 1.6 million
+  errors and an estimated 120,000 lost orders; the guidance was said to have been inferred from an out-of-date
+  internal wiki page. A related incident on 5 March was reported to have cost 6.3 million orders, and
+  two further high-severity incidents occurred that week, with a roughly six-hour disruption that kept
+  shoppers from checkout, pricing and account pages. Internal documents were reported to acknowledge the
+  AI link, while Amazon's later public statements played it down, saying only one incident involved AI
+  tools. Amazon held an internal deep-dive meeting, placed 335 critical retail systems under a 90-day
+  code safety reset, and required senior-engineer sign-off before deployments. The case study does not
+  state how the order figures were calculated or which of the incidents Amazon accepts as AI-related.
+failure_modes:
+- hallucination-false-statements
+- unreliable-task-performance
+severity: 3
+harm_types:
+- financial_loss
+- operational_disruption
+- consumer_harm
+- reputational
+outcome:
+  types:
+  - policy_change
+  - investigation_opened
+  description: Reported internal review meeting, a 90-day code safety reset covering 335 critical retail
+    systems, and mandatory senior sign-off for deployments.
+root_cause:
+  attribution: third_party_analysis
+  description: Press reports of internal Amazon documents, as summarised by the case study, attribute
+    the first outage to an engineer acting on inaccurate assistant advice derived from a stale wiki page.
+    Amazon's public position is that only one incident involved AI tools; no public postmortem was read.
+source_urls:
+- url: https://github.com/vectara/awesome-agent-failures/blob/main/docs/case-studies/amazon-q-retail-outages.md
+  title: Amazon Q retail outages (case study)
+  publisher: Vectara (awesome-agent-failures repository)
+  source_type: other
+  accessed: '2026-12-14'
+  note: Third-party curated case study that summarises the user's account and press coverage; the only
+    source read in full for this entry.
+- url: https://fortune.com/2026/03/12/amazon-retail-site-outages-ai-agent-inaccurate-advice/
+  title: Fortune report on Amazon retail site outages and inaccurate AI agent advice (12 March 2026)
+  publisher: Fortune
+  source_type: news
+  accessed: '2026-12-14'
+  note: Cited by the Vectara case study; host not reachable from the research session, page text not read.
+- url: https://www.cnbc.com/2026/03/10/amazon-plans-deep-dive-internal-meeting-address-ai-related-outages.html
+  title: CNBC report on Amazon's internal deep-dive meeting on AI-related outages (10 March 2026)
+  publisher: CNBC
+  source_type: news
+  accessed: '2026-12-14'
+  note: Cited by the Vectara case study; host not reachable from the research session, page text not read.
+- url: https://fortune.com/2026/03/18/ai-coding-risks-amazon-agents-enterprise/
+  title: 'Fortune: AI coding risks, Amazon, agents and the enterprise (18 March 2026)'
+  publisher: Fortune
+  source_type: news
+  accessed: '2026-12-14'
+  note: Listed via web search; page text not read.
+verification_status: verified_single_secondary
+notes: Facts rest on one third-party summary of press reports of leaked internal documents; Amazon disputes
+  the framing. Order-loss figures are as reported and no currency value is given, so no loss_estimate;
+  if confirmed, the scale would justify severity 4. This is a human acting on AI advice rather than an
+  autonomous action, hence tool_using_assistant and the hallucination tag. The December 2025 Kiro / AWS
+  Cost Explorer outage (FT, February 2026) is a separate incident not covered here because no readable
+  source was available.
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

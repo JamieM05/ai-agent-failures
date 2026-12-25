@@ -4,6 +4,7 @@ title: Zillow Offers writes down USD 304m and winds down iBuying after price-for
 date: '2021-11-02'
 date_precision: day
 category: precedent_ml
+system_type: ml_model
 model_or_agent: Home-price forecasting used to price Zillow Offers purchases (company statements refer
   to forecasting future home prices; the Zestimate's exact role in offer pricing is not detailed in the
   cited sources)

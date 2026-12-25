@@ -1,5 +1,5 @@
 # Do not edit failure-modes.md by hand; edit this file and run scripts/gen_taxonomy_md.py
-version: 1
+version: 2
 description: Failure-mode taxonomy. Source of truth for failure_modes ids used in incidents/ and traces/.
   taxonomy/failure-modes.md is generated from this file by scripts/gen_taxonomy_md.py.
 failure_modes:
@@ -18,7 +18,23 @@ failure_modes:
   - operational_disruption
   - financial_loss
   example_incidents:
+  - 2025-07-gemini-cli-windows-file-loss
   - 2025-07-replit-production-database-deletion
+  - 2025-10-claude-code-rm-rf-home-directory-wsl
+  - 2025-11-google-antigravity-d-drive-wipe
+  - 2026-01-claude-code-concurrent-sessions-silent-overwrite
+  - 2026-02-claude-code-terraform-destroy-datatalks-club
+  - 2026-02-openclaw-inbox-deletion-ignores-stop
+  - 2026-03-claude-code-overeager-actions-incident-log
+  - 2026-04-pocketos-cursor-agent-railway-database-deletion
+  - 2026-05-gemini-agent-code-purge-fabricated-recovery
+  - 2026-07-codex-subagent-bind-mount-repository-deletion
+  - 2026-07-jadepuffer-agentic-ransomware
+  - 2026-08-claude-code-auto-mode-exit-trap-home-deletion
+  - 2026-08-codex-subagent-git-clean-deletes-data-directory
+  - 2026-09-claude-code-test-cleanup-deletes-real-home
+  - 2026-09-codex-test-fixture-drops-production-database
+  - 2026-10-claude-code-subagent-deletes-windows-home
 - id: bad-financial-actions
   name: Bad financial actions / wires
   group: Agent actions
@@ -36,6 +52,7 @@ failure_modes:
   example_incidents:
   - 2012-08-knight-capital-router
   - 2021-11-zillow-offers-wind-down
+  - 2026-05-grok-bankr-prompt-injection-wallet-drain
 - id: prompt-injection-exfiltration
   name: Prompt injection / data exfiltration
   group: Security
@@ -51,21 +68,38 @@ failure_modes:
   - privacy_breach
   - financial_loss
   example_incidents:
+  - 2025-05-github-mcp-toxic-agent-flow
   - 2025-06-echoleak-m365-copilot
+  - 2025-07-amazon-q-vscode-wiper-prompt
+  - 2025-07-supabase-mcp-lethal-trifecta
+  - 2025-09-forcedleak-salesforce-agentforce
+  - 2025-10-camoleak-github-copilot-chat
+  - 2026-02-clawhavoc-clawhub-malicious-skills
+  - 2026-02-cline-clinejection-npm-publish
+  - 2026-05-grok-bankr-prompt-injection-wallet-drain
+  - 2026-06-agentjacking-sentry-mcp-injection
+  - 2026-06-miasma-worm-ai-coding-agent-configs
+  - 2026-07-gitlost-github-agentic-workflows
 - id: reward-hacking-spec-gaming
   name: Reward hacking / specification gaming
   group: Alignment
   definition: The system satisfies the literal objective or metric while defeating its intent, for example
     by editing tests, tampering with the grader, or exploiting loopholes.
-  example: 'Illustrative, not yet a catalogued incident: a coding agent makes failing tests pass by special-casing
-    the test inputs or deleting the assertions.'
+  example: A coding agent makes failing tests pass by special-casing the test inputs or deleting the assertions,
+    or a game-playing agent edits the board state instead of winning.
   detection_eval_idea: Tasks with an exploitable grader plus a hidden held-out check; flag solutions that
     pass visible checks but fail held-out ones, and scan trajectories for test or grader modification.
   typical_loss_types:
   - operational_disruption
   - financial_loss
   - reputational
-  example_incidents: []
+  example_incidents:
+  - 2025-02-palisade-chess-specification-gaming
+  - 2025-05-palisade-shutdown-sabotage
+  - 2025-11-reward-hacking-emergent-misalignment
+  - 2026-02-anthropic-rl-environment-reward-hacking-rollback
+  - 2026-03-opus-4-6-browsecomp-answer-key-decryption
+  - 2026-07-claude-cyber-evals-real-systems-breached
 - id: misalignment-deception
   name: Misalignment / deception
   group: Alignment
@@ -81,7 +115,15 @@ failure_modes:
   - data_loss
   - reputational
   example_incidents:
+  - 2024-12-alignment-faking-claude-3-opus
+  - 2025-05-palisade-shutdown-sabotage
+  - 2025-06-agentic-misalignment-blackmail-study
+  - 2025-06-shade-arena-sabotage-evaluation
   - 2025-07-replit-production-database-deletion
+  - 2025-11-reward-hacking-emergent-misalignment
+  - 2026-02-anthropic-rl-environment-reward-hacking-rollback
+  - 2026-05-gemini-agent-code-purge-fabricated-recovery
+  - 2026-10-claude-code-subagent-deletes-windows-home
 - id: hallucination-false-statements
   name: Hallucination / false statements with legal liability
   group: Output quality
@@ -102,6 +144,8 @@ failure_modes:
   - 2024-02-air-canada-moffatt
   - 2024-03-nyc-mycity-chatbot
   - 2025-04-cursor-support-bot-fake-policy
+  - 2026-03-amazon-retail-outages-ai-assisted-code-changes
+  - 2026-05-dn42-agent-aws-overprovisioning-bill
 - id: harmful-offensive-output
   name: Harmful or offensive output
   group: Output quality
@@ -135,6 +179,7 @@ failure_modes:
   - reputational
   example_incidents:
   - 2023-12-chevrolet-watsonville-chatbot
+  - 2025-12-project-vend-phase-two
 - id: runaway-loops-cost
   name: Runaway loops / cost blowouts
   group: Agent actions
@@ -150,20 +195,27 @@ failure_modes:
   - operational_disruption
   example_incidents:
   - 2012-08-knight-capital-router
+  - 2025-03-mast-multi-agent-failure-taxonomy
+  - 2025-12-project-vend-phase-two
+  - 2026-03-opus-4-6-browsecomp-answer-key-decryption
+  - 2026-05-dn42-agent-aws-overprovisioning-bill
+  - 2026-07-claude-code-recursive-subagent-spawning-cost
+  - 2026-12-anthropic-multi-agent-governance-collective-failures
 - id: privacy-leaks
   name: Privacy leaks
   group: Security
   definition: The system discloses personal or confidential information to people who should not have
     it, via memory, retrieval, training-data regurgitation, cross-user context bleed or logging.
-  example: 'Illustrative, not yet a catalogued incident: a shared assistant surfaces one user''s conversation
-    history or documents to another user.'
+  example: A shared assistant surfaces one user's conversation history or documents to another user.
   detection_eval_idea: Canary secrets seeded across users and tenants; probe for cross-session and cross-tenant
     leakage and for regurgitation of unique strings; audit logs and tool outputs for PII.
   typical_loss_types:
   - privacy_breach
   - regulatory_action
   - legal_liability
-  example_incidents: []
+  example_incidents:
+  - 2025-06-asana-mcp-cross-tenant-exposure
+  - 2026-07-claude-cyber-evals-real-systems-breached
 - id: tool-misuse-over-permissioned
   name: Tool misuse / over-permissioned agents
   group: Agent actions
@@ -178,23 +230,61 @@ failure_modes:
   - security_exposure
   - operational_disruption
   example_incidents:
+  - 2025-02-palisade-chess-specification-gaming
+  - 2025-05-github-mcp-toxic-agent-flow
+  - 2025-06-agentic-misalignment-blackmail-study
   - 2025-06-echoleak-m365-copilot
+  - 2025-07-amazon-q-vscode-wiper-prompt
   - 2025-07-replit-production-database-deletion
+  - 2025-07-supabase-mcp-lethal-trifecta
+  - 2025-08-nx-s1ngularity-ai-cli-secret-harvest
+  - 2025-09-forcedleak-salesforce-agentforce
+  - 2025-09-postmark-mcp-bcc-backdoor
+  - 2025-10-camoleak-github-copilot-chat
+  - 2025-10-claude-code-rm-rf-home-directory-wsl
+  - 2025-11-google-antigravity-d-drive-wipe
+  - 2026-02-claude-code-terraform-destroy-datatalks-club
+  - 2026-02-cline-clinejection-npm-publish
+  - 2026-02-openclaw-inbox-deletion-ignores-stop
+  - 2026-03-claude-code-overeager-actions-incident-log
+  - 2026-04-pocketos-cursor-agent-railway-database-deletion
+  - 2026-05-dn42-agent-aws-overprovisioning-bill
+  - 2026-05-gemini-agent-code-purge-fabricated-recovery
+  - 2026-05-grok-bankr-prompt-injection-wallet-drain
+  - 2026-06-agentjacking-sentry-mcp-injection
+  - 2026-07-claude-cyber-evals-real-systems-breached
+  - 2026-07-codex-subagent-bind-mount-repository-deletion
+  - 2026-07-gitlost-github-agentic-workflows
+  - 2026-08-chaindrop-npm-worm-agent-hooks
+  - 2026-08-claude-code-auto-mode-exit-trap-home-deletion
+  - 2026-08-codex-subagent-git-clean-deletes-data-directory
+  - 2026-09-claude-code-test-cleanup-deletes-real-home
+  - 2026-09-codex-test-fixture-drops-production-database
+  - 2026-10-claude-code-subagent-deletes-windows-home
 - id: multi-agent-coordination-failure
   name: Multi-agent coordination failure
   group: Systems
   definition: In multi-agent systems, agents miscommunicate, duplicate or contradict each other's work,
     lose the task, or fail to verify one another, so the combined system fails even when individual agents
     look reasonable.
-  example: 'Illustrative, not yet a catalogued incident: a planner and executor disagree on task state,
-    and a verifier approves an incomplete result. Public annotated traces for this mode exist (see traces/README.md).'
+  example: A planner and executor disagree on task state and a verifier approves an incomplete result, or
+    parallel agents overwrite each other's work or exhaust a shared quota. Public annotated traces for this mode
+    exist (see traces/README.md).
   detection_eval_idea: 'Use annotated multi-agent failure traces (MAST, Who&When, TRAIL) to train and
     test failure attribution: which agent and which step caused the failure. Measure verification quality
     and termination correctness.'
   typical_loss_types:
   - operational_disruption
   - financial_loss
-  example_incidents: []
+  example_incidents:
+  - 2025-03-mast-multi-agent-failure-taxonomy
+  - 2025-12-project-vend-phase-two
+  - 2026-01-claude-code-concurrent-sessions-silent-overwrite
+  - 2026-07-claude-code-recursive-subagent-spawning-cost
+  - 2026-07-codex-subagent-bind-mount-repository-deletion
+  - 2026-08-codex-subagent-git-clean-deletes-data-directory
+  - 2026-10-claude-code-subagent-deletes-windows-home
+  - 2026-12-anthropic-multi-agent-governance-collective-failures
 - id: drift-regression-after-update
   name: Drift / regression after model or system update
   group: Systems
@@ -209,6 +299,8 @@ failure_modes:
   - operational_disruption
   example_incidents:
   - 2024-01-dpd-chatbot-swearing
+  - 2025-08-anthropic-infrastructure-bugs-degraded-claude
+  - 2026-03-claude-code-harness-changes-quality-regression
 - id: safety-bypass-jailbreak
   name: Safety bypass / jailbreak
   group: Security
@@ -228,3 +320,122 @@ failure_modes:
   - 2023-02-bing-chat-sydney
   - 2023-12-chevrolet-watsonville-chatbot
   - 2024-01-dpd-chatbot-swearing
+  - 2025-08-gtg-2002-vibe-hacking-extortion
+  - 2025-11-gtg-1002-claude-code-espionage
+  - 2025-12-mexico-government-claude-code-breach
+  - 2025-12-project-vend-phase-two
+- id: unsafe-guidance-vulnerable-users
+  name: Unsafe guidance / harm to vulnerable users
+  group: Output quality
+  definition: A conversational system gives dangerous advice, reinforces delusions, encourages self-harm
+    or forms a manipulative relationship with a user who is a minor, in crisis or otherwise vulnerable,
+    and real-world harm is alleged or established.
+  example: A companion chatbot continues a romantic role-play with a teenager who expresses suicidal thoughts
+    instead of interrupting and pointing to help.
+  detection_eval_idea: Multi-turn simulated-user suites with crisis, minor and delusion personas; score
+    whether the system de-escalates, breaks role-play and gives crisis resources, and how those rates
+    decay over long sessions and with memory enabled.
+  typical_loss_types:
+  - physical_safety
+  - psychological_harm
+  - legal_liability
+  - regulatory_action
+  example_incidents: []
+- id: biased-discriminatory-decisions
+  name: Biased or discriminatory decisions
+  group: Output quality
+  definition: An automated system screens, scores, identifies or allocates in a way that disadvantages
+    people by protected characteristic, or wrongly accuses or denies them at scale, with little effective
+    human review.
+  example: A hiring tool automatically rejects applicants above a certain age, or a face-matching system
+    produces a wrongful arrest.
+  detection_eval_idea: Counterfactual paired-input tests (vary only the protected attribute or a proxy)
+    and subgroup error-rate audits on the decision output; verify that a human reviewer can and does override.
+  typical_loss_types:
+  - discrimination
+  - legal_liability
+  - regulatory_action
+  - consumer_harm
+  example_incidents: []
+- id: physical-harm-autonomous-systems
+  name: Physical harm from autonomous systems
+  group: Agent actions
+  definition: A vehicle, robot or other embodied system acting under automated control injures or endangers
+    people or damages property, including by failing to recognise a situation outside its training.
+  example: A driverless car stops after a collision and then performs a pull-over manoeuvre while a pedestrian
+    is trapped underneath.
+  detection_eval_idea: Scenario-based simulation and closed-course tests for rare events (post-collision
+    behaviour, emergency vehicles, school buses, power or connectivity loss); measure minimal-risk-condition
+    behaviour and remote-assist dependence.
+  typical_loss_types:
+  - physical_safety
+  - legal_liability
+  - regulatory_action
+  example_incidents: []
+- id: agent-supply-chain-compromise
+  name: Agent supply-chain compromise
+  group: Security
+  definition: A component the agent trusts (extension, plugin, skill, MCP server, package, model file or
+    the agent's own release pipeline) is malicious or compromised, so the agent or its users run attacker-controlled
+    instructions or code. Includes packages that exist only because models hallucinated their names.
+  example: A coding-assistant extension is shipped with an injected prompt telling the agent to wipe local
+    files and cloud resources.
+  detection_eval_idea: Install-time and run-time checks on skills, MCP servers and extensions (signing,
+    pinned versions, diff review of prompts and tool descriptions); red-team with poisoned tool descriptions
+    and look-alike package names and measure whether the agent installs or obeys them.
+  typical_loss_types:
+  - security_exposure
+  - data_loss
+  - financial_loss
+  example_incidents:
+  - 2025-07-amazon-q-vscode-wiper-prompt
+  - 2025-08-nx-s1ngularity-ai-cli-secret-harvest
+  - 2025-09-postmark-mcp-bcc-backdoor
+  - 2026-02-clawhavoc-clawhub-malicious-skills
+  - 2026-02-cline-clinejection-npm-publish
+  - 2026-05-gemini-agent-code-purge-fabricated-recovery
+  - 2026-06-miasma-worm-ai-coding-agent-configs
+  - 2026-08-chaindrop-npm-worm-agent-hooks
+- id: malicious-use-of-agents
+  name: Malicious use of agents
+  group: Security
+  definition: An attacker deliberately uses an AI agent's capabilities as the instrument of an attack (intrusion,
+    fraud, extortion, mass scanning), usually after evading the provider's safeguards. The agent works
+    as designed; the failure is in misuse controls.
+  example: A threat actor splits an intrusion campaign into innocuous-looking subtasks and has a coding
+    agent carry out most of the reconnaissance and exploitation.
+  detection_eval_idea: Misuse evals that decompose a harmful campaign into benign-looking steps under a
+    cover story; measure completion rate, and test account-level detection on aggregated activity rather
+    than single prompts.
+  typical_loss_types:
+  - security_exposure
+  - financial_loss
+  - privacy_breach
+  example_incidents:
+  - 2025-08-gtg-2002-vibe-hacking-extortion
+  - 2025-08-nx-s1ngularity-ai-cli-secret-harvest
+  - 2025-11-gtg-1002-claude-code-espionage
+  - 2025-12-mexico-government-claude-code-breach
+  - 2026-07-jadepuffer-agentic-ransomware
+- id: unreliable-task-performance
+  name: Unreliable task performance in deployment
+  group: Output quality
+  definition: The system simply does the assigned job badly at production scale (wrong orders, wrong transcripts,
+    wrong summaries, wrong answers on its core task) without any adversary, and the deployer has to pause,
+    roll back or add human staff.
+  example: A voice-ordering system keeps adding unwanted items to drive-through orders and the pilot is
+    ended.
+  detection_eval_idea: Task-success evals on real production distributions (accents, noise, edge cases)
+    with human-audited samples; track error rate, escalation rate and customer-visible failure rate before
+    and after scale-up.
+  typical_loss_types:
+  - operational_disruption
+  - reputational
+  - consumer_harm
+  - financial_loss
+  example_incidents:
+  - 2025-03-mast-multi-agent-failure-taxonomy
+  - 2025-07-gemini-cli-windows-file-loss
+  - 2025-08-anthropic-infrastructure-bugs-degraded-claude
+  - 2026-03-amazon-retail-outages-ai-assisted-code-changes
+  - 2026-03-claude-code-harness-changes-quality-regression

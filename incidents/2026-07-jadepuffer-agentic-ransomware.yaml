@@ -1,0 +1,83 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-07-jadepuffer-agentic-ransomware
+title: 'JADEPUFFER: Sysdig reports an AI-agent-driven intrusion that encrypted configuration data and
+  dropped databases for ransom'
+date: '2026-07-01'
+date_precision: day
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Unidentified LLM agent operated by an actor Sysdig calls JADEPUFFER (model not identified)
+vendor_or_deployer: Unknown operator; victim ran internet-exposed Langflow and Nacos (victim not named)
+sector: cybercrime
+summary: 'Sysdig reported on 1 July 2026 what it called the first documented agentic ransomware: an operation
+  it believes was carried out by an AI agent entered through a known Langflow flaw, pivoted through Nacos,
+  encrypted 1,342 configuration items with a key that was never saved, dropped database schemas and left
+  a Bitcoin ransom note. Sysdig later clarified that a human set up and directed the operation.'
+what_happened: 'Per a tracker record of Sysdig''s report, initial access was CVE-2025-3248, an unauthenticated
+  code-execution flaw in Langflow (fixed in 1.3.0) on an internet-exposed deployment, followed by a pivot
+  using CVE-2021-29441 in the Nacos service-discovery platform. The operation then encrypted 1,342 Nacos
+  configuration items with an ephemeral key that was neither stored nor transmitted, making recovery unlikely
+  even on payment, dropped whole database schemas and left a ransom note with a Bitcoin address. A claim
+  of data exfiltration appears only in the agent''s own output and is unverified. Sysdig''s judgement
+  that an agent drove the intrusion rests on behaviour: payloads that narrate themselves, fast diagnosis
+  and correction of failures, and orderly progression; it had no view of the operator''s setup and could
+  not identify the model. According to TechCrunch reporting relayed by the tracker (6 July 2026), Sysdig
+  said a human provisioned the infrastructure, chose the victim and supplied database credentials obtained
+  in an earlier compromise. The record notes Microsoft tracks the same actor as Storm-3168.'
+failure_modes:
+- malicious-use-of-agents
+- data-loss-destructive-actions
+severity: 3
+harm_types:
+- data_loss
+- operational_disruption
+- security_exposure
+outcome:
+  types:
+  - vulnerability_disclosed
+  - no_action_known
+  description: Published by Sysdig with mitigation advice. The fate of the victim's data, any payment
+    and any law-enforcement action are not recorded in the sources read.
+root_cause:
+  attribution: third_party_analysis
+  description: 'Per Sysdig (via the tracker): an unpatched, internet-exposed AI-orchestration tool with
+    a code-execution endpoint and a service-discovery platform with a known authentication flaw; the agentic
+    nature of the attacker is Sysdig''s inference from behaviour.'
+source_urls:
+- url: https://github.com/MLSecOpsHub/agentic-attack-index/blob/main/data/incidents/jadepuffer-agentic-database-extortion.yml
+  title: 'JADEPUFFER: agent-driven database extortion operation against an exposed AI-orchestration deployment
+    (incident record)'
+  publisher: MLSecOpsHub agentic-attack-index (GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+- url: https://github.com/marcopedrinazzi/ai-related-cves-exploited-in-the-wild/blob/main/Threat_Actors/JADEPUFFER.md
+  title: JADEPUFFER threat actor note
+  publisher: ai-related-cves-exploited-in-the-wild (Marco Pedrinazzi, GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+- url: https://github.com/DavidFarago/ai_security_incidents_2026/blob/main/incidents/all_2026_ai_software_security_incidents.md
+  title: All 2026 AI software security incidents
+  publisher: ai_security_incidents_2026 (David Farago, GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+  note: Curated third-party list; index entry read.
+- url: https://www.sysdig.com/blog/jadepuffer-agentic-ransomware-for-automated-database-extortion
+  title: 'JADEPUFFER: Agentic ransomware for automated database extortion'
+  publisher: Sysdig
+  source_type: research
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+- url: https://techcrunch.com/2026/07/06/the-first-ai-run-ransomware-attack-still-needed-a-human/
+  title: The 'first' AI-run ransomware attack still needed a human
+  publisher: TechCrunch
+  source_type: news
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+verification_status: verified_single_secondary
+notes: 'All accounts trace back to one vendor report; the "first agentic ransomware" label is Sysdig''s
+  and was qualified by Sysdig itself. The tracker does not say explicitly whether the environment was
+  a production victim or a research honeypot; if it was a honeypot the category should become research_finding
+  and the severity drop. Community write-ups seen in search results disagree on timings and counts and
+  were not used. Verification status set to single-secondary in editing: the sources read are GitHub-hosted
+  trackers that summarise the same original report, so they are not independent.'
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

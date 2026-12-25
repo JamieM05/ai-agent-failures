@@ -1,0 +1,63 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2025-06-asana-mcp-cross-tenant-exposure
+title: Asana took its experimental MCP server offline after a logic flaw could expose one organisation's
+  data to MCP users in another
+date: '2025-06-04'
+date_precision: day
+category: ai_incident
+system_type: tool_using_assistant
+model_or_agent: Asana MCP server (experimental integration letting AI assistants query Asana data)
+vendor_or_deployer: Asana
+sector: enterprise_software
+summary: Asana identified on 4 June 2025 that a logic flaw in its experimental MCP server could expose
+  tasks, projects, comments and files across organisations to other MCP users. It took the feature offline
+  for roughly two weeks, fixed the code, reset connections and notified potentially affected customers.
+  It was a vendor bug, not an external attack.
+what_happened: The MCP server let customers connect AI assistants to their Asana workspace. According
+  to the OWASP MCP security guide's incident list, a flaw in the server's tenant isolation meant data
+  from one organisation (task, project, team, comment, discussion and file data) could be returned to
+  MCP users of a different organisation, limited, in the guide's words, to what each MCP user could already
+  access. Asana identified the problem on 4 June 2025, kept the MCP feature offline from about 5 to 17
+  June, corrected the code, reset all connections so customers had to reconnect manually, and sent notices
+  to potentially affected customers around 16-18 June. The guide classes it as a confirmed public incident
+  that was not reported as an external hack.
+failure_modes:
+- privacy-leaks
+severity: 3
+harm_types:
+- privacy_breach
+- security_exposure
+- operational_disruption
+outcome:
+  types:
+  - feature_disabled
+  - fix_deployed
+  description: MCP server taken offline for about two weeks, code fixed, connections reset and customers
+    notified.
+root_cause:
+  attribution: third_party_analysis
+  description: Described by the OWASP guide as a logic flaw / incomplete tenant isolation in the MCP integration;
+    Asana's own wording was not read.
+source_urls:
+- url: https://github.com/OWASP/MCP-Security-Testing-Guide/blob/main/06.%20Hacks,%20News,%20and%20Public%20Incidents.md
+  title: 'MCP Security Testing Guide: Hacks, News, and Public Incidents'
+  publisher: OWASP (GitHub)
+  source_type: other
+  accessed: '2026-12-14'
+- url: https://www.bleepingcomputer.com/news/security/asana-warns-mcp-ai-feature-exposed-customer-data-to-other-orgs/
+  title: Asana warns MCP AI feature exposed customer data to other orgs
+  publisher: BleepingComputer
+  source_type: news
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+- url: https://www.upguard.com/blog/asana-discloses-data-exposure-bug-in-mcp-server
+  title: Asana discloses data exposure bug in MCP server
+  publisher: UpGuard
+  source_type: news
+  accessed: '2026-12-14'
+  note: Cited by a source that was read; page text not read (host unreachable from the research session).
+verification_status: verified_single_secondary
+notes: 'Provisional: only the OWASP guide''s summary was read. The number of customers notified is not
+  given there. Not a prompt-injection case; filed under privacy-leaks because the fault was tenant isolation
+  in an agent-facing integration. Whether any data was actually viewed across tenants is not established.'
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

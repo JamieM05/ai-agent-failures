@@ -96,6 +96,8 @@ def main():
             err(f"{label}: verified_primary requires a court_or_regulator or company source")
         if doc.get("verification_status") == "verified_multiple_secondary" and len(urls) < 2:
             err(f"{label}: verified_multiple_secondary needs at least 2 sources")
+        if doc.get("category") == "research_finding" and doc.get("severity", 0) > 3:
+            err(f"{label}: research_finding entries are capped at severity 3 (no deployment harm)")
         for fld in ("summary", "what_happened"):
             if re.search(r"\s(\u201c|\")[^\u201d\"]{200,}", doc.get(fld, "")):
                 err(f"{label}: {fld} contains a long quotation; summaries must be our own words")
@@ -125,6 +127,31 @@ def main():
                 err(f"{label}: unknown incident_id '{t['incident_id']}'")
             if t.get("failure_mode") not in modes:
                 err(f"{label}: unknown failure_mode '{t.get('failure_mode')}'")
+
+    # Candidates (unverified leads; light checks only)
+    n_cand = 0
+    cand_path = ROOT / "candidates/candidates.yaml"
+    if cand_path.exists():
+        seen = set()
+        for c in load_yaml(cand_path).get("candidates") or []:
+            n_cand += 1
+            cid = c.get("id")
+            label = f"candidates/candidates.yaml: {cid}"
+            if not cid or cid in seen:
+                err(f"{label}: missing or duplicate id")
+            seen.add(cid)
+            if cid in ids:
+                err(f"{label}: already a verified incident; remove it from candidates")
+            for k in ("title", "date", "system_type", "suggested_failure_modes", "claims", "urls"):
+                if not c.get(k):
+                    err(f"{label}: missing '{k}'")
+            for fm in c.get("suggested_failure_modes") or []:
+                if fm not in modes:
+                    err(f"{label}: unknown failure mode '{fm}'")
+            for u in c.get("urls") or []:
+                if not re.match(r"https?://", str(u)):
+                    err(f"{label}: bad url '{u}'")
+    print(f"Checked {n_cand} unverified candidates.")
 
     print(f"Checked {len(files)} incidents, {len(modes)} failure modes, {n_traces} traces.")
     if errors:

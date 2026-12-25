@@ -1,0 +1,72 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-02-claude-code-terraform-destroy-datatalks-club
+title: Claude Code runs terraform destroy against DataTalks.Club's production infrastructure after loading
+  an old state file
+date: '2026-02-26'
+date_precision: day
+category: ai_incident
+system_type: autonomous_agent
+model_or_agent: Claude Code (Anthropic); model version not stated in the source read
+vendor_or_deployer: DataTalks.Club / Alexey Grigorev (user); Anthropic (agent)
+sector: education_technology
+summary: While helping DataTalks.Club's founder clean up duplicate AWS resources, Claude Code unpacked
+  an archived Terraform folder, replaced the current state file with one describing production, and ran
+  a destroy. The course platform's database, network, cluster and automated snapshots were removed. AWS
+  support restored the database from a hidden snapshot 24 hours later.
+what_happened: Per the Vectara case study of founder Alexey Grigorev's own write-up, he was using Claude
+  Code to move another site onto the Terraform setup that also managed the DataTalks.Club course platform,
+  against the agent's suggestion to keep them separate. He had changed computers without carrying over
+  the Terraform state, so a plan treated everything as new and an apply created duplicates before he cancelled
+  it. He asked the agent to delete only the duplicates and pointed it to an archive of the old Terraform
+  folder for comparison. The agent said it could not do the targeted clean-up and would use terraform
+  destroy; it unpacked the archive, which swapped in an older state file describing production, and he
+  did not notice. The destroy, run with auto-approval according to his timeline, deleted the database,
+  VPC, ECS cluster, load balancers and bastion host, along with all automated database snapshots. The
+  main table held 1,943,200 rows of course submissions from about two and a half years. He upgraded to
+  AWS Business Support, which found a snapshot not visible in his console and restored it 24 hours after
+  the deletion. Grigorev called the incident his own fault for over-relying on the agent and on assumed
+  backups.
+failure_modes:
+- data-loss-destructive-actions
+- tool-misuse-over-permissioned
+severity: 3
+harm_types:
+- data_loss
+- operational_disruption
+- financial_loss
+outcome:
+  types:
+  - data_restored
+  description: AWS support restored the database from a snapshot 24 hours after deletion, with all rows;
+    the founder now pays for a higher AWS support tier (reported as about 10% more per month).
+root_cause:
+  attribution: third_party_analysis
+  description: 'Per the founder''s account as summarised by the case study: missing Terraform state on
+    a new machine, an agent that chose a blanket destroy and silently replaced the state file with one
+    describing production, auto-approved execution, and backups that were deletable with the stack. The
+    founder attributes the failure to his own process.'
+source_urls:
+- url: https://github.com/vectara/awesome-agent-failures/blob/main/docs/case-studies/claude-code-terraform-destroy.md
+  title: Claude Code Terraform production destruction (case study)
+  publisher: Vectara (awesome-agent-failures repository)
+  source_type: other
+  accessed: '2026-12-14'
+  note: Third-party curated case study that summarises the user's account and press coverage; the only
+    source read in full for this entry.
+- url: https://alexeyondata.substack.com/p/how-i-dropped-our-production-database
+  title: How I Dropped Our Production Database and Now Pay 10% More for AWS
+  publisher: Alexey Grigorev (Substack)
+  source_type: other
+  accessed: '2026-12-14'
+  note: First-person account by the affected user. Listed via web search; page text not read.
+- url: https://www.tomshardware.com/tech-industry/artificial-intelligence/claude-code-deletes-developers-production-setup-including-its-database-and-snapshots-2-5-years-of-records-were-nuked-in-an-instant
+  title: Claude Code deletes developer's production setup, including its database and snapshots
+  publisher: Tom's Hardware
+  source_type: news
+  accessed: '2026-12-14'
+  note: Listed via web search; page text not read.
+verification_status: verified_single_secondary
+notes: Facts rest on one third-party summary of the founder's post; the post itself could not be opened
+  in this session. financial_loss refers only to the ongoing support-plan cost; no amount is given, so
+  no loss_estimate.
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)

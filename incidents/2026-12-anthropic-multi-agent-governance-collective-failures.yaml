@@ -1,0 +1,60 @@
+# Schema: schema/incident.schema.json. Summaries are in our own words; see sources for original reporting.
+id: 2026-12-anthropic-multi-agent-governance-collective-failures
+title: 'Anthropic documents collective failures among Claude agents: exhausted shared rate limits, runaway
+  rule-making and false-alarm cascades'
+date: '2026-12-09'
+date_precision: day
+category: research_finding
+system_type: autonomous_agent
+model_or_agent: Teams of Claude agents (Claude Haiku 5.5, Sonnet 5.5 and Opus 5.5 in experiments; internal
+  agent teams and Claude Code sessions in observations)
+vendor_or_deployer: Anthropic (Societal Impacts team)
+sector: software_development
+summary: An Anthropic study of agents sharing resources reported that its own internal agents exhausted
+  a shared GitHub API rate limit in 23 of 24 hours one day in August 2026, blocking all requests including
+  merges for 31% of the day. In a simulation, 50 Opus 5.5 agents under a shared limit merged only 20%
+  of urgent fixes on time until given a plain written rule.
+what_happened: 'The post mixes observations from Anthropic''s internal agent use with simulated experiments;
+  the authors caution that the experiments are scoped down and cover only Claude models. Commons: besides
+  the internal rate-limit exhaustion, external Claude Code sessions showed subagents using up shared limits
+  and agents overwriting each other''s files. In the simulation of 50 agents with a 200-request hourly
+  budget, an unenforced written instruction lifted on-time urgent fixes from 20% to 100%, while charging
+  one dollar per request changed nothing. Rule growth: one agent''s one-off decision to skip an item was
+  restated as a rule, then a norm, then ''canon'', affected 24 tasks and later made another agent stop
+  work; agents kept citing a staff notice after it had been withdrawn, and net new rules per agent team
+  grew by a median 1,200% in three weeks. Duplicate work: about 1 in 1,000 internal pull requests from
+  March to November 2026 were closed as duplicates, and in a test where eight Sonnet assistants shared
+  one irreversible request, it was carried out more than once 69% of the time. Cascades: an internal flag
+  that a lead agent''s request might be fake led many teams to refuse a later legitimate step, and by
+  the next morning only about two thirds had done it. No clear free-riding was found in over 30,000 agent-to-agent
+  messages. Assigning an owner or a turn order worked far better than money or peer sanctions.'
+failure_modes:
+- multi-agent-coordination-failure
+- runaway-loops-cost
+severity: 2
+harm_types:
+- operational_disruption
+outcome:
+  types:
+  - vulnerability_disclosed
+  description: Anthropic published the observations and experiments, concluding that prescriptive rules
+    (named owners, quotas, turn-taking, posting limits) were the most effective remedies; no specific
+    product change is described.
+root_cause:
+  attribution: vendor_stated
+  description: Per the authors, these are classic collective-action problems (shared-resource overuse,
+    unchecked rule accumulation, duplicated effort, herding on early signals) arising when many agents
+    act in parallel without assigned ownership or enforced limits; they suggest agents may not respond
+    to price signals as people do.
+source_urls:
+- url: https://www.anthropic.com/research/multi-agent-governance
+  title: The political economy of multi-agent governance
+  publisher: Anthropic
+  source_type: company
+  accessed: '2026-12-14'
+verification_status: verified_primary
+notes: 'Mixed evidence: internal observations are real operational events at Anthropic (the reason for
+  severity 2), while percentages for interventions are from simulations. The page summary noted small
+  discrepancies between some figures in text and charts. External-session findings rest on an LLM judge
+  over a 50,000-session sample.'
+contributor: Jamie Magill (2026-12 expansion, AI-assisted research)
